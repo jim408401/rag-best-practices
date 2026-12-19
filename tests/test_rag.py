@@ -7,7 +7,8 @@ import pytest
 
 from rag.chunker import chunk_documents, fixed_size_chunks, markdown_chunks, parse_sections
 from rag.config import ROOT, Config
-from rag.evaluation import is_refusal, load_qa, parse_judge, retrieval_metrics, summarize
+from rag.evaluation import (evidence_metrics, is_refusal, load_qa, mcnemar_p, parse_judge, retrieval_metrics,
+                            summarize, wilson_ci)
 from rag.llm import OllamaClient
 from rag.loader import Document, load_documents, parse_front_matter
 from rag.pipeline import NaiveRAG, build_index, build_prompt
@@ -148,8 +149,36 @@ def test_vector_search_and_roundtrip(tmp_path):
 # ---------- evaluation ----------
 def test_retrieval_metrics():
     m = retrieval_metrics(["a", "b", "c"], ["b", "z"])
-    assert m == {"hit": 1.0, "recall": 0.5, "rr": 0.5}
+    assert m == {"hit": 1.0, "hit1": 0.0, "recall": 0.5, "rr": 0.5}
+    assert retrieval_metrics(["b"], ["b"])["hit1"] == 1.0
     assert retrieval_metrics(["a"], ["z"])["rr"] == 0.0
+
+
+def test_evidence_metrics():
+    chunks = ["| 服務水準（SLA） | 無 |", "《產品》\n| 方案 | Pro |\n| SLA | 99.9% |"]
+    m = evidence_metrics(chunks, ["| SLA | 99.9% |", "Enterprise 3,000 次"])
+    assert m == {"evidence_recall": 0.5, "evidence_full": 0.0}
+    assert evidence_metrics(chunks, [])["evidence_recall"] is None
+    assert evidence_metrics(["每週最多 2\n天"], ["每週最多 2 天"])["evidence_full"] == 1.0  # 忽略空白差異
+
+
+def test_every_answerable_question_has_findable_evidence():
+    docs = {d.doc_id: d.text for d in load_documents(ROOT / "data" / "docs")}
+    for item in load_qa(ROOT / "data" / "eval" / "qa.jsonl"):
+        if item.type == "unanswerable":
+            continue
+        assert item.evidence, item.id
+        full = [docs[s] for s in item.sources]
+        assert evidence_metrics(full, item.evidence)["evidence_full"] == 1.0, item.id
+
+
+def test_statistics():
+    lo, hi = wilson_ci(44, 52)
+    assert 0.72 < lo < 0.75 and 0.91 < hi < 0.94
+    assert mcnemar_p(0, 0) == 1.0
+    assert mcnemar_p(1, 1) == 1.0
+    assert round(mcnemar_p(0, 6), 4) == 0.0312  # 6 題全部往同一邊翻 → 顯著
+    assert mcnemar_p(1, 4) > 0.05  # 1 比 4 → 還不夠
 
 
 def test_parse_judge_tolerates_noise():
@@ -226,6 +255,11 @@ def test_scripts_run_against_fake_ollama(ollama, tmp_path):
     rejudged = json.loads((tmp_path / "res" / "smoke-v2.json").read_text(encoding="utf-8"))
     assert [r["answer"] for r in rejudged["rows"]] == [r["answer"] for r in result["rows"]]
     assert rejudged["config"]["judge_version"] == "v2" and rejudged["config"]["judge_model"] == "fake-chat"
+    assert result["config"]["eval_set"] == "qa" and "evidence_recall" in result["summary"]
+    assert "hit@k" in rejudged["summary"]  # 重新評分保留原本的檢索指標
+
+    out = run("scripts.compare", str(tmp_path / "res" / "smoke.json"), str(tmp_path / "res" / "smoke-v2.json"))
+    assert "McNemar" in out and "| 正確率 |" in out
 
 
 # ---------- .env ----------

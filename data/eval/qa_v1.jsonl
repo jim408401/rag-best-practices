@@ -1,0 +1,52 @@
+{"id": "q01", "question": "特休年資滿 3 年未滿 5 年，每年有幾天特休？", "answer": "每年 14 天。", "sources": ["hr-annual-leave"], "evidence": ["| 滿 3 年未滿 5 年 | 每年 14 天 |"], "type": "single"}
+{"id": "q02", "question": "今年沒休完的特休可以留到什麼時候？", "answer": "可遞延至次年度 6 月 30 日前休畢，遞延後仍未休完則依日薪折發工資。", "sources": ["hr-annual-leave"], "evidence": ["可遞延至次年度 6 月 30 日前休畢"], "type": "single"}
+{"id": "q03", "question": "連續請 3 天特休要提前多久申請？", "answer": "須於 7 天前在 HRMS 提出申請。", "sources": ["hr-annual-leave"], "evidence": ["須於 7 天前提出申請"], "type": "single"}
+{"id": "q04", "question": "請病假會扣薪嗎？", "answer": "每年前 5 天病假全薪，第 6 天起至第 30 天為半薪。", "sources": ["hr-other-leaves"], "evidence": ["每年前 5 天病假給予全薪"], "type": "single"}
+{"id": "q05", "question": "祖母過世可以請幾天喪假？", "answer": "6 天，工資照給。", "sources": ["hr-other-leaves"], "evidence": ["| 祖父母、子女、配偶之父母 | 6 天 |"], "type": "single"}
+{"id": "q06", "question": "婚假有幾天？要在什麼期間內請完？", "answer": "8 天（工資照給），須於結婚登記日前 10 天起、登記後 3 個月內請畢，經主管同意可延長至 1 年內。", "sources": ["hr-other-leaves"], "evidence": ["結婚者給予婚假 8 天", "登記後 3 個月內請畢"], "type": "single"}
+{"id": "q07", "question": "現在每週最多可以遠端工作幾天？", "answer": "每週最多 2 天（依 2025 版遠端工作政策），不可累積至次週。", "sources": ["hr-remote-work-2025"], "evidence": ["每週最多可遠端工作 2 天"], "type": "single"}
+{"id": "q08", "question": "試用期的員工可以申請遠端工作嗎？", "answer": "不可以，試用期內員工不適用遠端工作政策，須全程進辦公室。", "sources": ["hr-remote-work-2025"], "evidence": ["試用期內員工不適用本政策"], "type": "single"}
+{"id": "q09", "question": "遠端工作要在哪裡登記？", "answer": "於前一個工作日 18:00 前在 Slack 頻道 #wfh-log 登記，並副知直屬主管。", "sources": ["hr-remote-work-2025"], "evidence": ["在 Slack 頻道 #wfh-log 登記"], "type": "single"}
+{"id": "q10", "question": "居家辦公設備補助多少錢？", "answer": "一次性 NT$3,000，檢據於 ExpenseHub 報銷。", "sources": ["hr-remote-work-2025"], "evidence": ["居家辦公設備補助 NT$3,000"], "type": "single"}
+{"id": "q11", "question": "年終考核拿到 S，調薪幅度是多少？", "answer": "8% 至 12%。", "sources": ["hr-performance-review"], "evidence": ["| S | 遠超預期 | 10% | 8%–12% |"], "type": "single"}
+{"id": "q12", "question": "績效考核拿到 D 會怎樣？", "answer": "不調薪，並進入為期 60 天的績效改善計畫（PIP）。", "sources": ["hr-performance-review"], "evidence": ["為期 60 天的績效改善計畫"], "type": "single"}
+{"id": "q13", "question": "對績效考核結果不滿意，要在多久內申訴？", "answer": "結果公布後 10 個工作天內，向人資長提出書面申訴。", "sources": ["hr-performance-review"], "evidence": ["結果公布後 10 個工作天內"], "type": "single"}
+{"id": "q14", "question": "新人報到當天幾點、到哪裡報到？", "answer": "上午 9:00 到台北總部 3 樓行政櫃台報到。", "sources": ["hr-onboarding"], "evidence": ["到職日上午 9:00", "台北總部 3 樓行政櫃台"], "type": "single"}
+{"id": "q15", "question": "資安意識訓練要在什麼時候前完成？沒完成會怎樣？", "answer": "到職後 14 天內完成，逾期帳號會被暫停直到完成為止。", "sources": ["hr-onboarding"], "evidence": ["須於到職後 14 天內在學習平台完成"], "type": "single"}
+{"id": "q16", "question": "國內出差的日支費是多少？", "answer": "每日 NT$600（2025 版辦法）。", "sources": ["finance-travel-2025"], "evidence": ["國內出差：每日 NT$600"], "type": "single"}
+{"id": "q17", "question": "出差回來後多久內要報帳？", "answer": "出差結束後 30 天內在 ExpenseHub 報帳；逾期須處長簽核，逾 90 天不予受理。", "sources": ["finance-travel-2025"], "evidence": ["出差結束後 30 天內"], "type": "single"}
+{"id": "q18", "question": "要採購一台 NT$150,000 的伺服器，需要什麼程序？", "answer": "至少三家廠商比價，並由處長（M2）核准。", "sources": ["finance-procurement"], "evidence": ["| NT$30,000 至 NT$300,000 | 至少三家廠商比價 | 處長（M2） |"], "type": "single"}
+{"id": "q19", "question": "公司密碼多久要換一次？", "answer": "每 180 天更換一次，且不得與最近 5 次使用過的密碼相同。", "sources": ["it-password-policy"], "evidence": ["每 180 天須更換一次密碼"], "type": "single"}
+{"id": "q20", "question": "VPN 出現錯誤代碼 E-1042 該怎麼辦？", "answer": "代表裝置憑證過期，到 IT 自助入口「憑證更新」重新下載憑證後重新啟動 SecureLink。", "sources": ["it-vpn-guide"], "evidence": ["| E-1042 | 裝置憑證過期 |"], "type": "single"}
+{"id": "q21", "question": "Linux 可以使用公司 VPN 嗎？", "answer": "Linux 不在正式支援範圍，正式支援 Windows 10 以上與 macOS 13 以上。", "sources": ["it-vpn-guide"], "evidence": ["Linux 不在正式支援範圍"], "type": "single"}
+{"id": "q22", "question": "IT 服務台 P2 事件的回應與解決時效是多少？", "answer": "首次回應 30 分鐘，解決時限 1 個工作天。", "sources": ["it-helpdesk-sla"], "evidence": ["| P2 | 部門層級服務受影響 | 30 分鐘 | 1 個工作天 |"], "type": "single"}
+{"id": "q23", "question": "公司筆電遺失要在多久內通報？要通報誰？", "answer": "發現後 24 小時內同時通報 IT 服務台與資安團隊（security@xingcheng.example）。", "sources": ["it-laptop-policy"], "evidence": ["須於發現後 24 小時內同時通報 IT 服務台與資安團隊"], "type": "single"}
+{"id": "q24", "question": "客戶個資外洩時，要在多久內通報主管機關？", "answer": "知悉後 72 小時內。", "sources": ["sec-incident-response"], "evidence": ["須於知悉後 72 小時內通報主管機關"], "type": "single"}
+{"id": "q25", "question": "Nebula 哪個方案支援 SSO 單一登入？", "answer": "只有 Enterprise 方案（SAML / OIDC）。", "sources": ["product-nebula-overview"], "evidence": ["| SSO 單一登入 | 不支援 | 不支援 | 支援（SAML / OIDC） |"], "type": "single"}
+{"id": "q26", "question": "Nebula Pro 方案的資料會保存多久？", "answer": "1 年。", "sources": ["product-nebula-faq"], "evidence": ["Pro 方案保存 1 年"], "type": "single"}
+{"id": "q27", "question": "Nebula Pro 方案的 API 每分鐘可以呼叫幾次？", "answer": "每分鐘 600 次。", "sources": ["product-nebula-faq"], "evidence": ["Pro 方案每分鐘 600 次"], "type": "single"}
+{"id": "q28", "question": "AI 報表摘要是哪個版本加入的？哪些方案可以用？", "answer": "v3.2（2025-09-15）加入，僅限 Pro 與 Enterprise 方案。", "sources": ["product-release-notes"], "evidence": ["新增「AI 報表摘要」", "僅限 Pro 與 Enterprise 方案"], "type": "single"}
+{"id": "q29", "question": "客戶年約簽約超過 14 天後想退款，怎麼計算？", "answer": "依未使用之完整月份按比例退款，並扣除退款金額 10% 作為手續費。", "sources": ["cs-refund-policy"], "evidence": ["扣除退款金額 10% 作為手續費"], "type": "single"}
+{"id": "q30", "question": "On-call 收到告警後要在多久內確認？", "answer": "15 分鐘內在 PagerDuty 確認（ack）。", "sources": ["eng-oncall-handbook"], "evidence": ["收到告警後須於 15 分鐘內在 PagerDuty 按下確認"], "type": "single"}
+{"id": "q31", "question": "CI 遷移到 GitHub Actions 的負責人是誰？期限是什麼時候？", "answer": "陳柏宇，期限 2026-02-28。", "sources": ["meeting-2025-11-eng-sync"], "evidence": ["CI 由 Jenkins 全面遷移至 GitHub Actions | 陳柏宇 | 2026-02-28"], "type": "single"}
+{"id": "q32", "question": "2025 年第三季營收是多少？", "answer": "NT$1.82 億元，年增 23%。", "sources": ["meeting-2025-q3-allhands"], "evidence": ["Q3 營收 NT$1.82 億元，年增 23%"], "type": "single"}
+{"id": "q33", "question": "公司的技術長是誰？", "answer": "王思涵。", "sources": ["company-overview"], "evidence": ["| 技術長（CTO） | 王思涵 |"], "type": "single"}
+{"id": "q34", "question": "修改付款模組的 PR 需要幾個人核准？", "answer": "需 2 位審查者核准，其中至少 1 位職級為 L4 以上。", "sources": ["eng-code-review"], "evidence": ["需 2 位審查者核准，其中至少 1 位職級為 L4 以上"], "type": "single"}
+{"id": "q35", "question": "資深工程師國內出差，每晚住宿費上限是多少？", "answer": "資深工程師為 L3，L1–L3 國內住宿上限為每晚 NT$2,800。", "sources": ["hr-job-levels", "finance-travel-2025"], "evidence": ["| L3 | 資深工程師 |", "| L1–L3 | NT$2,800 |"], "type": "multi"}
+{"id": "q36", "question": "處長飛美國出差（單程超過 6 小時）可以搭商務艙嗎？國外住宿上限多少？", "answer": "可以，處長為 M2，單程 6 小時以上且 M2 以上得搭商務艙；國外住宿上限每晚 USD 280。", "sources": ["hr-job-levels", "finance-travel-2025"], "evidence": ["| M2 | 處長 |", "M2 以上者，得搭乘商務艙", "| M2 以上 | NT$5,000 | USD 280 |"], "type": "multi"}
+{"id": "q37", "question": "修改付款模組的 PR，至少要有一位什麼職稱的人核准？", "answer": "至少一位 L4 以上，也就是主任工程師（Staff Engineer）或首席工程師。", "sources": ["eng-code-review", "hr-job-levels"], "evidence": ["其中至少 1 位職級為 L4 以上", "| L4 | 主任工程師（Staff Engineer） |"], "type": "multi"}
+{"id": "q38", "question": "2026 年的員工旅遊補助比 2025 年多多少？", "answer": "2025 年為 NT$8,000，2026 年調升為 NT$12,000，增加 NT$4,000。", "sources": ["hr-benefits", "meeting-2025-q3-allhands"], "evidence": ["| 員工旅遊補助 | 每人每年 NT$8,000", "員工旅遊補助調升為每人每年 NT$12,000"], "type": "multi"}
+{"id": "q39", "question": "45 歲的員工在 2026 年健康檢查可以補助多少？", "answer": "NT$8,000（40 歲以上每年 NT$8,000，2026 年健檢補助維持不變）。", "sources": ["hr-benefits", "meeting-2025-q3-allhands"], "evidence": ["年滿 40 歲以上員工每年補助 NT$8,000", "健康檢查補助維持不變"], "type": "multi"}
+{"id": "q40", "question": "筆電遺失而且裡面有客戶個資，最晚多久內要通報資安團隊？", "answer": "客戶個資屬極機密資料，須依資安事件應變程序於 1 小時內通報資安團隊（security@xingcheng.example 或分機 8119）。", "sources": ["it-laptop-policy", "sec-data-classification", "sec-incident-response"], "evidence": ["客戶個人資料", "須於 1 小時內通報資安團隊"], "type": "multi"}
+{"id": "q41", "question": "VPN 出現 E-3005 錯誤，要怎麼解決？", "answer": "E-3005 表示帳號被鎖定，可等 30 分鐘自動解鎖，或透過 IT 服務台（分機 8000 或 Slack #it-help）申請立即解鎖，須視訊驗證身分。", "sources": ["it-vpn-guide", "it-password-policy"], "evidence": ["| E-3005 | 帳號已被鎖定 |", "帳號將鎖定 30 分鐘"], "type": "multi"}
+{"id": "q42", "question": "Nebula Pro 客戶想要 SSO，應該升級成哪個方案？升級後的 SLA 和 API 上限是多少？", "answer": "升級為 Enterprise 方案，SLA 為 99.95%，API 每分鐘 3,000 次。", "sources": ["product-nebula-overview", "product-nebula-faq"], "evidence": ["| 服務水準（SLA） | 無 | 99.9% | 99.95% |", "Enterprise 方案每分鐘 3,000 次"], "type": "multi"}
+{"id": "q43", "question": "剛報到的研發新人，第一個月可以遠端工作或排 on-call 主值嗎？", "answer": "都不行。試用期 3 個月內不適用遠端工作政策，且試用期員工不排入 on-call 主值。", "sources": ["hr-onboarding", "hr-remote-work-2025", "eng-oncall-handbook"], "evidence": ["試用期為 3 個月", "試用期內員工不適用本政策", "試用期內員工不排入主值"], "type": "multi"}
+{"id": "q44", "question": "Nebula API v1 什麼時候停止服務？有可能延期嗎？", "answer": "2025-12-31 停止服務，研發處月會已決議不再延期。", "sources": ["product-release-notes", "meeting-2025-11-eng-sync"], "evidence": ["v1 將於 2025-12-31 停止服務", "Nebula API v1 依計畫於 2025-12-31 停止服務，不再延期"], "type": "multi"}
+{"id": "q45", "question": "產假可以請幾天？", "answer": "無法回答（資料中沒有產假的相關規定）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q46", "question": "公司的股票代號是多少？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q47", "question": "公司有停車補助嗎？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q48", "question": "Nebula 介面支援哪些語言？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q49", "question": "台中辦公室的地址在哪裡？", "answer": "無法回答（資料中只提到預計 2026 年第一季開幕，沒有地址）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q50", "question": "2026 年全公司的調薪預算是多少？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q51", "question": "員工餐廳的營業時間是幾點到幾點？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
+{"id": "q52", "question": "執行長的手機號碼是多少？", "answer": "無法回答（資料中沒有相關資訊）。", "sources": [], "evidence": [], "type": "unanswerable"}
