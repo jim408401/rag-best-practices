@@ -51,7 +51,16 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 ctx = content.split("【參考資料】", 1)[-1].split("【問題】", 1)[0]
                 reply = ctx.strip().split("\n\n")[0][:200]
-            self._send({"message": {"role": "assistant", "content": reply}})
+            if data.get("stream"):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/x-ndjson")
+                self.end_headers()
+                for i in range(0, len(reply), 5):
+                    line = {"message": {"role": "assistant", "content": reply[i:i + 5]}, "done": False}
+                    self.wfile.write((json.dumps(line, ensure_ascii=False) + "\n").encode())
+                self.wfile.write(b'{"message": {"role": "assistant", "content": ""}, "done": true}\n')
+            else:
+                self._send({"message": {"role": "assistant", "content": reply}})
         else:
             self.send_error(404)
 

@@ -1,3 +1,14 @@
 [browser]
 # 不把使用統計傳給 Streamlit，確保整個系統完全離線運作
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5FA"
+textColor = "#1F2937"
+font = "sans serif"
