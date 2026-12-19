@@ -161,7 +161,7 @@ status: active            # active / deprecated → 新舊版本陷阱
 | 平均延遲 | 每題檢索加生成的秒數 |
 
 **LLM-as-a-judge 的代價與注意事項：**
-- 評審本身也會出錯，尤其是小模型。建議固定一個**比被測模型更強**的評審模型（例如 `--judge-model qwen2.5:14b`），而且所有實驗都用同一個，分數才可比較。
+- 評審本身也會出錯，尤其是小模型。建議固定一個**比被測模型更強**的評審模型（例如用更大的模型搭配 `--judge-model <模型>`），而且所有實驗都用同一個，分數才可比較。
 - 每題多一次 LLM 呼叫，評估時間約變成兩倍。只想調檢索時，用 `--retrieval-only` 幾秒鐘就能跑完。
 - 抽查 `results/*.json` 裡的 `judge_reason`，確認評審判得合理。
 
@@ -185,7 +185,7 @@ status: active            # active / deprecated → 新舊版本陷阱
 pip install -r requirements.txt
 cp .env.example .env        # 模型、切塊、top-k 等設定都在這裡改
 ollama pull bge-m3          # embedding 模型
-ollama pull qwen2.5:7b      # 對話模型（可換成任何你已安裝的模型）
+ollama pull gemma4:e4b      # 對話模型（可換成任何你已安裝的模型）
 
 # 1. 建索引
 python -m scripts.build_index
@@ -196,7 +196,7 @@ python -m scripts.ask --sources
 
 # 3. 評估
 python -m scripts.evaluate --retrieval-only --name baseline-retrieval   # 只看檢索，幾秒鐘
-python -m scripts.evaluate --model qwen2.5:7b --name baseline            # 完整評估
+python -m scripts.evaluate --model gemma4:e4b --name baseline            # 完整評估
 ```
 
 把評估最後印出的 Markdown 表格列貼到 `README.md` 的「實驗紀錄」中，就完成了基準線。

@@ -2,7 +2,7 @@
 
 用法：
     python -m scripts.ask                      # 從本機已安裝的模型中選一個
-    python -m scripts.ask --model qwen2.5:7b   # 直接指定
+    python -m scripts.ask --model gemma4:e4b   # 直接指定
     python -m scripts.ask -q "特休怎麼算？"     # 問一題就結束
 
 互動模式指令：/model 換模型、/sources 切換是否顯示檢索片段、/exit 離開
@@ -22,7 +22,7 @@ from rag.vector_store import VectorStore
 def choose_model(client: OllamaClient, embed_model: str, current: str | None = None) -> str:
     models = [m for m in client.list_models() if not m.startswith(embed_model.split(":")[0])]
     if not models:
-        sys.exit("本機沒有可用的對話模型，請先 `ollama pull qwen2.5:7b`")
+        sys.exit("本機沒有可用的對話模型，請先 `ollama pull gemma4:e4b`")
     print("\n可用的對話模型：")
     for i, m in enumerate(models, 1):
         mark = " (目前)" if m == current else ""
