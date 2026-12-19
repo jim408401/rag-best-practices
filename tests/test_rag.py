@@ -151,3 +151,58 @@ def test_scripts_run_against_fake_ollama(ollama, tmp_path):
     result = json.loads((tmp_path / "res" / "smoke.json").read_text(encoding="utf-8"))
     assert len(result["rows"]) == 5 and result["summary"]["accuracy"] == 1.0
     assert "檢索" in run("scripts.ask", "--model", "fake-chat", "-q", "特休幾天？", "--sources")
+
+
+# ---------- .env ----------
+def test_dotenv_loader(tmp_path, monkeypatch):
+    from rag.config import load_dotenv
+
+    env = tmp_path / ".env"
+    env.write_text('# 註解\nexport RAG_TOP_K=7\nRAG_CHAT_MODEL="llama3.2:3b"  # 行尾註解\nOLLAMA_URL=http://keep\n',
+                   encoding="utf-8")
+    monkeypatch.delenv("RAG_TOP_K", raising=False)
+    monkeypatch.delenv("RAG_CHAT_MODEL", raising=False)
+    monkeypatch.setenv("OLLAMA_URL", "http://already-set")
+    load_dotenv(env)
+    cfg = Config()
+    assert cfg.top_k == 7 and cfg.chat_model == "llama3.2:3b"
+    assert cfg.ollama_url == "http://already-set"  # 終端機環境變數優先於 .env
+
+
+def test_relative_paths_resolve_from_root(monkeypatch):
+    monkeypatch.setenv("RAG_INDEX_DIR", "my-index")
+    assert Config().index_dir == ROOT / "my-index"
+
+
+# ---------- Streamlit UI ----------
+def test_streamlit_app(ollama, tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("OLLAMA_URL", ollama)
+    monkeypatch.setenv("RAG_EMBED_MODEL", "fake-embed")
+    monkeypatch.setenv("RAG_INDEX_DIR", str(tmp_path / "idx"))
+    monkeypatch.setenv("RAG_RESULTS_DIR", str(tmp_path / "res"))
+
+    (tmp_path / "res").mkdir()
+    row = {"id": "q01", "type": "single", "question": "Q", "answer": "A", "reference": "A", "correct": False,
+           "hit": 1.0, "rr": 1.0, "retrieved": ["d"], "gold": ["d"], "judge_reason": "r"}
+    (tmp_path / "res" / "baseline.json").write_text(json.dumps(
+        {"name": "baseline", "timestamp": "t", "config": {"chat_model": "m"}, "summary": {"accuracy": 0.0},
+         "rows": [row]}), encoding="utf-8")
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+    assert not at.exception
+    assert any("尚未建立索引" in w.value for w in at.warning)
+
+    at.sidebar.button[0].click().run()  # 重建索引
+    assert not at.exception
+    assert at.sidebar.selectbox[0].value == "fake-chat:latest"
+
+    at.chat_input[0].set_value("VPN 錯誤代碼 E-1042 怎麼處理？").run()
+    assert not at.exception
+    msgs = at.session_state.messages
+    assert msgs[-1]["role"] == "assistant" and msgs[-1]["hits"]
+    assert any(h["chunk_id"].startswith("it-vpn-guide") for h in msgs[-1]["hits"])
+    assert len(at.dataframe) == 2  # 評估分頁：實驗比較 + 逐題檢視
+    at.checkbox[0].check().run()  # 只看答錯
+    assert not at.exception
