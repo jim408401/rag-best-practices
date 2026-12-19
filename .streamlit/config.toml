@@ -1,0 +1,3 @@
+[browser]
+# 不把使用統計傳給 Streamlit，確保整個系統完全離線運作
+gatherUsageStats = false
