@@ -46,10 +46,11 @@ class RAGResult:
 
 def build_index(cfg: Config, client: OllamaClient) -> VectorStore:
     docs = load_documents(cfg.docs_dir)
-    chunks = chunk_documents(docs, cfg.chunk_size, cfg.chunk_overlap)
+    chunks = chunk_documents(docs, cfg.chunk_size, cfg.chunk_overlap, cfg.chunker)
     vectors = client.embed(cfg.embed_model, [c.text for c in chunks])
     meta = {
         "embed_model": cfg.embed_model,
+        "chunker": cfg.chunker,
         "chunk_size": cfg.chunk_size,
         "chunk_overlap": cfg.chunk_overlap,
         "num_docs": len(docs),

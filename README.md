@@ -53,7 +53,7 @@ app.py              Streamlit 網頁介面
 rag/
   config.py         所有可調參數與 .env 載入
   loader.py         讀 Markdown 與 front matter
-  chunker.py        固定字數 + 重疊切塊
+  chunker.py        切塊：fixed（固定字數）/ markdown（結構化）
   llm.py            Ollama HTTP client（embed / chat / list models）
   vector_store.py   numpy 暴力餘弦相似度檢索
   pipeline.py       檢索 → prompt → 生成
@@ -72,14 +72,17 @@ results/            每次實驗的完整結果（JSON）
 | 實驗 | 改變了什麼 | 評審 | Hit@3 | Recall@3 | MRR | Accuracy | 多跳 Accuracy | 拒答正確率 | 平均延遲(s) |
 |---|---|---|---|---|---|---|---|---|---|
 | baseline | 固定 300 字切塊 / overlap 50 / top-3 向量檢索 | v1 | 1.000 | 0.939 | 0.989 | 0.712 | 0.400 | 1.000 | 50.2* |
+| baseline | （同上，只換評審重新評分） | v2 | 1.000 | 0.939 | 0.989 | 0.846 | 0.400 | 1.000 | 50.2* |
+| markdown-chunking | 結構化切塊：依標題切、表格不拆、加上下文標頭（[說明](docs/02-structured-chunking.md)） | v2 | 待跑 | | | | | | |
 
 \* v1 的延遲包含評審呼叫的時間，之後的實驗只計 RAG 本身（檢索加生成）。
 
-**Baseline 觀察**（詳見 [錯誤分析](docs/01-naive-rag.md#9-baseline-結果分析)）：15 題判錯中，有 10 題其實是評審太嚴格，真正的失敗只有 5 題，而且全都是多跳題或表格被切斷。所以下一步先校準評審（v2），再針對切塊與多跳檢索改進。
+**Baseline 觀察**（詳見 [錯誤分析](docs/01-naive-rag.md#9-baseline-結果分析)）：15 題判錯中，大多是評審太嚴格，真正答錯的 6 題全部是多跳題（其中 q42 是表格被切斷）。改用 v2 評審後正確率為 0.846，剩下的錯誤集中在多跳題，所以接著針對切塊與多跳檢索改進。
 
 ## 文件
 
 - [路線圖](docs/00-roadmap.md)
 - [第 1 步：Naive RAG 基準線](docs/01-naive-rag.md)
+- [第 2.1 步：結構化切塊](docs/02-structured-chunking.md)
 
 > 資料集中的公司、人名、Email 與數字皆為虛構。

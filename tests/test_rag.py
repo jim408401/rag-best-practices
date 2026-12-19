@@ -5,7 +5,7 @@ import sys
 import numpy as np
 import pytest
 
-from rag.chunker import fixed_size_chunks
+from rag.chunker import chunk_documents, fixed_size_chunks, markdown_chunks, parse_sections
 from rag.config import ROOT, Config
 from rag.evaluation import is_refusal, load_qa, parse_judge, retrieval_metrics, summarize
 from rag.llm import OllamaClient
@@ -58,6 +58,75 @@ def test_chunks_cover_text_with_overlap():
 def test_chunker_rejects_bad_params():
     with pytest.raises(ValueError):
         fixed_size_chunks(Document("d", "abc"), size=100, overlap=100)
+
+
+MD = """# 測試辦法
+
+前言一段。
+
+## 一、費用
+
+| 職級 | 金額 |
+|---|---|
+| L1 | 100 |
+| L2 | 200 |
+| L3 | 300 |
+
+說明文字。
+
+## 二、其他
+
+### 細則
+
+- 第一條。
+- 第二條。
+"""
+
+
+def test_parse_sections_keeps_heading_path_and_tables():
+    sections = parse_sections(MD)
+    paths = [p for p, _ in sections]
+    assert paths == [["測試辦法"], ["測試辦法", "一、費用"], ["測試辦法", "二、其他", "細則"]]
+    kinds = [b.kind for b in sections[1][1]]
+    assert kinds == ["table", "paragraph"]
+
+
+def test_markdown_chunks_add_context_and_never_cross_sections():
+    chunks = markdown_chunks(Document("d", MD, {"title": "測試辦法"}), size=300)
+    assert [c.text.splitlines()[0] for c in chunks] == ["《測試辦法》", "《測試辦法》 一、費用", "《測試辦法》 二、其他 > 細則"]
+    assert "| L3 | 300 |" in chunks[1].text and "說明文字。" in chunks[1].text
+
+
+def test_large_table_is_split_by_rows_with_header_repeated():
+    chunks = markdown_chunks(Document("d", MD, {"title": "測試辦法"}), size=40)
+    table_chunks = [c for c in chunks if "| L" in c.text]
+    assert len(table_chunks) >= 2
+    for c in table_chunks:
+        assert "| 職級 | 金額 |" in c.text  # 每塊都帶表頭
+    rows = [line for c in table_chunks for line in c.text.splitlines() if line.startswith("| L")]
+    assert rows == ["| L1 | 100 |", "| L2 | 200 |", "| L3 | 300 |"]  # 不漏、不重複
+
+
+def test_long_paragraph_splits_on_sentences():
+    text = "# T\n\n" + "這是一句話。" * 30
+    chunks = markdown_chunks(Document("d", text, {"title": "T"}), size=50)
+    body = [c.text.split("\n", 1)[1] for c in chunks]
+    assert all(b.endswith("。") for b in body)
+    assert "".join(body) == "這是一句話。" * 30
+
+
+def test_markdown_fixes_the_q42_table_split():
+    """baseline 錯誤分析中的 q42：SLA 列必須和表頭在同一塊。"""
+    docs = [d for d in load_documents(ROOT / "data" / "docs") if d.doc_id == "product-nebula-overview"]
+    fixed = chunk_documents(docs, 300, 50, "fixed")
+    md = chunk_documents(docs, 300, 50, "markdown")
+    together = lambda cs: any("99.95%" in c.text and "| 項目 | Starter | Pro | Enterprise |" in c.text for c in cs)  # noqa: E731
+    assert not together(fixed) and together(md)
+
+
+def test_unknown_chunker():
+    with pytest.raises(ValueError):
+        chunk_documents([], 300, 50, "magic")
 
 
 # ---------- vector store ----------
