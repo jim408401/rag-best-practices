@@ -152,6 +152,12 @@ def test_scripts_run_against_fake_ollama(ollama, tmp_path):
     assert len(result["rows"]) == 5 and result["summary"]["accuracy"] == 1.0
     assert "檢索" in run("scripts.ask", "--model", "fake-chat", "-q", "特休幾天？", "--sources")
 
+    # 重新評分：沿用答案，只換評審
+    out = run("scripts.evaluate", "--rejudge", str(tmp_path / "res" / "smoke.json"), "--name", "smoke-v2")
+    rejudged = json.loads((tmp_path / "res" / "smoke-v2.json").read_text(encoding="utf-8"))
+    assert [r["answer"] for r in rejudged["rows"]] == [r["answer"] for r in result["rows"]]
+    assert rejudged["config"]["judge_version"] == "v2" and rejudged["config"]["judge_model"] == "fake-chat"
+
 
 # ---------- .env ----------
 def test_dotenv_loader(tmp_path, monkeypatch):
