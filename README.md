@@ -10,22 +10,45 @@
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env          # 環境變數設定檔，依需要修改
 ollama pull bge-m3            # embedding
 ollama pull qwen2.5:7b        # 對話模型，可換成任何已安裝的模型
 
 python -m scripts.build_index                         # 建索引
-python -m scripts.ask --sources                       # 互動問答（會列出本機模型讓你選）
+streamlit run app.py                                  # 網頁介面（http://localhost:8501）
+python -m scripts.ask --sources                       # 或用 CLI 互動問答
 python -m scripts.evaluate --model qwen2.5:7b         # 跑評估，結果存到 results/
-pytest                                                # 單元測試（使用假 Ollama，不需下載模型）
+pytest                                                # 測試（使用假 Ollama，不需下載模型）
 ```
 
-可用環境變數覆寫預設值：`OLLAMA_URL`、`RAG_EMBED_MODEL`、`RAG_CHAT_MODEL`。
+## 網頁介面
+
+`streamlit run app.py` 開啟後有兩個分頁：
+
+- **💬 問答**：側邊欄可從本機 Ollama 模型清單中選擇對話模型、調整 Top-k 與 Temperature、一鍵重建索引。每則回答都能展開看到檢索到的片段、相似度分數與延遲。
+- **📊 評估結果**：讀取 `results/*.json`，並排比較各次實驗的指標，也可以逐題篩選答錯的題目，看是檢索失敗還是生成失敗。
+
+## 環境變數
+
+所有設定都可以寫在 `.env`（範本：[`.env.example`](.env.example)，`.env` 不會進版控）。優先順序：CLI 參數或 UI 選擇 > 終端機環境變數 > `.env` > 程式預設值。
+
+| 變數 | 預設值 | 說明 |
+|---|---|---|
+| `OLLAMA_URL` | `http://localhost:11434` | Ollama 服務位址 |
+| `RAG_EMBED_MODEL` | `bge-m3` | Embedding 模型，換了要重建索引 |
+| `RAG_CHAT_MODEL` | `qwen2.5:7b` | 預設對話模型 |
+| `RAG_TEMPERATURE` | `0` | 生成溫度 |
+| `RAG_CHUNK_SIZE` / `RAG_CHUNK_OVERLAP` | `300` / `50` | 切塊字數與重疊 |
+| `RAG_TOP_K` | `3` | 檢索片段數 |
+| `RAG_DOCS_DIR` / `RAG_INDEX_DIR` / `RAG_EVAL_FILE` / `RAG_RESULTS_DIR` | 見 `.env.example` | 路徑，相對路徑以專案根目錄為準 |
 
 ## 專案結構
 
 ```
+app.py              Streamlit 網頁介面
+.env.example        環境變數範本
 rag/
-  config.py         所有可調參數（實驗只改這裡）
+  config.py         所有可調參數與 .env 載入
   loader.py         讀 Markdown 與 front matter
   chunker.py        固定字數 + 重疊切塊
   llm.py            Ollama HTTP client（embed / chat / list models）

@@ -1,5 +1,11 @@
 """集中管理所有可調參數。
 
+設定的優先順序（高 → 低）：
+    1. CLI 參數 / UI 上的選擇
+    2. 終端機的環境變數（例如 `OLLAMA_URL=... python -m scripts.ask`）
+    3. 專案根目錄的 `.env` 檔（範本見 `.env.example`）
+    4. 這裡寫的預設值
+
 每一個後續策略（語意切塊、混合檢索、Reranker…）都會在這裡新增參數，
 讓「一次只改一個變因」變得容易追蹤：比較兩次實驗時，只要 diff 這個設定即可。
 """
@@ -13,26 +19,61 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def load_dotenv(path: Path = ROOT / ".env") -> None:
+    """極簡 .env 載入器：`KEY=VALUE` 一行一個，支援 # 註解、引號與 export 前綴。
+
+    不覆寫已存在的環境變數，所以在終端機臨時指定的值永遠優先。
+    （正式專案可以改用 python-dotenv，這裡手刻是為了零依賴、看得懂。）
+    """
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.removeprefix("export ").strip()
+        value = value.split(" #", 1)[0].strip().strip("'\"")
+        os.environ.setdefault(key, value)
+
+
+load_dotenv()
+
+
+def _path(raw: str) -> Path:
+    """相對路徑一律以專案根目錄為基準，不受執行時所在資料夾影響。"""
+    p = Path(raw).expanduser()
+    return p if p.is_absolute() else ROOT / p
+
+
+def _env(name: str, default, cast=str):
+    def factory():
+        raw = os.getenv(name)
+        return default if raw in (None, "") else cast(raw)
+
+    return field(default_factory=factory)
+
+
 @dataclass
 class Config:
     # --- 資料位置 ---
-    docs_dir: Path = ROOT / "data" / "docs"
-    index_dir: Path = field(default_factory=lambda: Path(os.getenv("RAG_INDEX_DIR", ROOT / "index")))
-    eval_file: Path = ROOT / "data" / "eval" / "qa.jsonl"
-    results_dir: Path = field(default_factory=lambda: Path(os.getenv("RAG_RESULTS_DIR", ROOT / "results")))
+    docs_dir: Path = _env("RAG_DOCS_DIR", ROOT / "data" / "docs", _path)
+    index_dir: Path = _env("RAG_INDEX_DIR", ROOT / "index", _path)
+    eval_file: Path = _env("RAG_EVAL_FILE", ROOT / "data" / "eval" / "qa.jsonl", _path)
+    results_dir: Path = _env("RAG_RESULTS_DIR", ROOT / "results", _path)
 
     # --- Ollama ---
-    ollama_url: str = field(default_factory=lambda: os.getenv("OLLAMA_URL", "http://localhost:11434"))
-    embed_model: str = field(default_factory=lambda: os.getenv("RAG_EMBED_MODEL", "bge-m3"))
-    chat_model: str = field(default_factory=lambda: os.getenv("RAG_CHAT_MODEL", "qwen2.5:7b"))
-    temperature: float = 0.0  # 評估時固定為 0，讓結果可重現
+    ollama_url: str = _env("OLLAMA_URL", "http://localhost:11434")
+    embed_model: str = _env("RAG_EMBED_MODEL", "bge-m3")
+    chat_model: str = _env("RAG_CHAT_MODEL", "qwen2.5:7b")
+    temperature: float = _env("RAG_TEMPERATURE", 0.0, float)  # 評估時固定為 0，讓結果可重現
 
     # --- 切塊（Naive：固定字數 + 重疊）---
-    chunk_size: int = 300
-    chunk_overlap: int = 50
+    chunk_size: int = _env("RAG_CHUNK_SIZE", 300, int)
+    chunk_overlap: int = _env("RAG_CHUNK_OVERLAP", 50, int)
 
     # --- 檢索 ---
-    top_k: int = 3
+    top_k: int = _env("RAG_TOP_K", 3, int)
 
     def to_dict(self) -> dict:
         return {k: str(v) if isinstance(v, Path) else v for k, v in asdict(self).items()}

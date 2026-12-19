@@ -183,13 +183,15 @@ status: active            # active / deprecated → 新舊版本陷阱
 ```bash
 # 0. 安裝
 pip install -r requirements.txt
+cp .env.example .env        # 模型、切塊、top-k 等設定都在這裡改
 ollama pull bge-m3          # embedding 模型
 ollama pull qwen2.5:7b      # 對話模型（可換成任何你已安裝的模型）
 
 # 1. 建索引
 python -m scripts.build_index
 
-# 2. 問答（不帶 --model 會列出本機模型讓你選；互動中輸入 /model 可切換）
+# 2. 問答：網頁介面（側邊欄選模型）或 CLI（不帶 --model 會列出本機模型讓你選）
+streamlit run app.py
 python -m scripts.ask --sources
 
 # 3. 評估
@@ -207,3 +209,11 @@ python -m scripts.evaluate --model qwen2.5:7b --name baseline            # 完�
 - 「我把檢索指標和生成指標分開量，這樣答錯時能判斷是 retrieval 還是 generation 的問題。」
 - 「評估集刻意包含多跳題、無答案題和新舊版本衝突，因為這些是企業知識庫真正會出事的地方。」
 - 「之後每個優化都只改一個變因，用同一份評估集和同一個評審模型比較，避免把隨機性誤認為進步。」
+
+---
+
+## 附錄：UI 與設定檔的設計考量
+
+- **為什麼選 Streamlit？** 純 Python、幾十行就能做出聊天介面，適合 PoC 與內部 demo。代價是每次互動都會重新執行整個腳本，不適合高並發的正式服務；第 3 步會把 RAG 包成 FastAPI 服務，UI 只負責呼叫 API。
+- **UI 和 CLI 共用 `rag/` 套件**：UI 只負責呈現，不重寫任何檢索或生成邏輯。這樣 UI 上看到的行為和 `scripts.evaluate` 量到的分數一致。
+- **為什麼要 `.env`？** 把「會因環境而不同的值」（服務位址、模型名稱）和程式碼分開，這是 [Twelve-Factor App](https://12factor.net/config) 的原則。`.env` 不進版控，避免把個人設定或未來的 API 金鑰推上 GitHub；`.env.example` 進版控，讓別人知道有哪些設定可以調。
