@@ -182,21 +182,21 @@ status: active            # active / deprecated → 新舊版本陷阱
 
 ```bash
 # 0. 安裝
-pip install -r requirements.txt
+uv sync                       # 安裝 Python 與所有套件（含 pytest）
 cp .env.example .env        # 模型、切塊、top-k 等設定都在這裡改
 ollama pull bge-m3          # embedding 模型
 ollama pull gemma4:e4b      # 對話模型（可換成任何你已安裝的模型）
 
 # 1. 建索引
-python -m scripts.build_index
+uv run python -m scripts.build_index
 
 # 2. 問答：網頁介面（側邊欄選模型）或 CLI（不帶 --model 會列出本機模型讓你選）
-streamlit run app.py
-python -m scripts.ask --sources
+uv run streamlit run app.py
+uv run python -m scripts.ask --sources
 
 # 3. 評估
-python -m scripts.evaluate --retrieval-only --name baseline-retrieval   # 只看檢索，幾秒鐘
-python -m scripts.evaluate --model gemma4:e4b --name baseline            # 完整評估
+uv run python -m scripts.evaluate --retrieval-only --name baseline-retrieval   # 只看檢索，幾秒鐘
+uv run python -m scripts.evaluate --model gemma4:e4b --name baseline            # 完整評估
 ```
 
 把評估最後印出的 Markdown 表格列貼到 `README.md` 的「實驗紀錄」中，就完成了基準線。
@@ -216,4 +216,5 @@ python -m scripts.evaluate --model gemma4:e4b --name baseline            # 完�
 
 - **為什麼選 Streamlit？** 純 Python、幾十行就能做出聊天介面，適合 PoC 與內部 demo。代價是每次互動都會重新執行整個腳本，不適合高並發的正式服務；第 3 步會把 RAG 包成 FastAPI 服務，UI 只負責呼叫 API。
 - **UI 和 CLI 共用 `rag/` 套件**：UI 只負責呈現，不重寫任何檢索或生成邏輯。這樣 UI 上看到的行為和 `scripts.evaluate` 量到的分數一致。
+- **為什麼用 uv？** uv 是用 Rust 寫的 Python 套件管理器，安裝速度通常比 pip 快 10 倍以上；`uv.lock` 鎖定每個套件的確切版本，任何人 `uv sync` 都會得到一模一樣的環境，實驗結果才可重現。
 - **為什麼要 `.env`？** 把「會因環境而不同的值」（服務位址、模型名稱）和程式碼分開，這是 [Twelve-Factor App](https://12factor.net/config) 的原則。`.env` 不進版控，避免把個人設定或未來的 API 金鑰推上 GitHub；`.env.example` 進版控，讓別人知道有哪些設定可以調。

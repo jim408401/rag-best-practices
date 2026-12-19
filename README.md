@@ -8,22 +8,24 @@
 
 ## 快速開始
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env          # 環境變數設定檔，依需要修改
-ollama pull bge-m3            # embedding
-ollama pull gemma4:e4b        # 對話模型，可換成任何已安裝的模型
+需要先安裝 [uv](https://docs.astral.sh/uv/)（macOS：`brew install uv` 或 `curl -LsSf https://astral.sh/uv/install.sh | sh`）。uv 會自動下載對應的 Python 版本並建立 `.venv`，不需要自己建虛擬環境。
 
-python -m scripts.build_index                         # 建索引
-streamlit run app.py                                  # 網頁介面（http://localhost:8501）
-python -m scripts.ask --sources                       # 或用 CLI 互動問答
-python -m scripts.evaluate --model gemma4:e4b         # 跑評估，結果存到 results/
-pytest                                                # 測試（使用假 Ollama，不需下載模型）
+```bash
+uv sync                                                # 安裝 Python 與所有套件（含 pytest）
+cp .env.example .env                                   # 環境變數設定檔，依需要修改
+ollama pull bge-m3                                     # embedding
+ollama pull gemma4:e4b                                 # 對話模型，可換成任何已安裝的模型
+
+uv run python -m scripts.build_index                   # 建索引
+uv run streamlit run app.py                            # 網頁介面（http://localhost:8501）
+uv run python -m scripts.ask --sources                 # 或用 CLI 互動問答
+uv run python -m scripts.evaluate --model gemma4:e4b   # 跑評估，結果存到 results/
+uv run pytest                                          # 測試（使用假 Ollama，不需下載模型）
 ```
 
 ## 網頁介面
 
-`streamlit run app.py` 開啟後有兩個分頁：
+`uv run streamlit run app.py` 開啟後有兩個分頁：
 
 - **💬 問答**：側邊欄可從本機 Ollama 模型清單中選擇對話模型、調整 Top-k 與 Temperature、一鍵重建索引。每則回答都能展開看到檢索到的片段、相似度分數與延遲。
 - **📊 評估結果**：讀取 `results/*.json`，並排比較各次實驗的指標，也可以逐題篩選答錯的題目，看是檢索失敗還是生成失敗。
@@ -45,6 +47,7 @@ pytest                                                # 測試（使用假 Ollam
 ## 專案結構
 
 ```
+pyproject.toml      專案與相依套件（uv 管理，鎖定版本在 uv.lock）
 app.py              Streamlit 網頁介面
 .env.example        環境變數範本
 rag/
