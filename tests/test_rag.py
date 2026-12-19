@@ -267,17 +267,35 @@ def test_streamlit_app(ollama, tmp_path, monkeypatch):
 
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
     assert not at.exception
-    assert any("尚未建立索引" in w.value for w in at.warning)
+    assert any("尚未建立索引" in w.value for w in at.sidebar.warning)
 
     at.sidebar.button[0].click().run()  # 重建索引
     assert not at.exception
     assert at.sidebar.selectbox[0].value == "fake-chat:latest"
 
+    # 打字提問：串流回答 + 來源
     at.chat_input[0].set_value("VPN 錯誤代碼 E-1042 怎麼處理？").run()
     assert not at.exception
     msgs = at.session_state.messages
-    assert msgs[-1]["role"] == "assistant" and msgs[-1]["hits"]
+    assert msgs[-1]["role"] == "assistant" and msgs[-1]["content"]
     assert any(h["chunk_id"].startswith("it-vpn-guide") for h in msgs[-1]["hits"])
-    assert len(at.dataframe) == 2  # 評估分頁：實驗比較 + 逐題檢視
-    at.checkbox[0].check().run()  # 只看答錯
+    assert "首字" in msgs[-1]["meta"]
+
+    # 清除對話後，點範例問題也能提問
+    at.sidebar.button[1].click().run()
+    assert at.session_state.messages == []
+    at.button(key="ex0").click().run()
     assert not at.exception
+    assert at.session_state.messages[0]["content"] == "現在每週最多可以遠端工作幾天？"
+    assert at.session_state.messages[1]["role"] == "assistant"
+
+    # 評估頁
+    at.sidebar.radio[0].set_value("📊 評估結果").run()
+    assert not at.exception
+    assert len(at.metric) == 6 and len(at.dataframe) == 1
+    assert any("q01" in e.label for e in at.expander)
+
+    # 文件庫
+    at.sidebar.radio[0].set_value("📚 文件庫").run()
+    assert not at.exception
+    assert len(at.code) >= 1  # Chunk 分頁
