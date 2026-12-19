@@ -56,7 +56,7 @@ def run_eval(args, cfg: Config, client: OllamaClient) -> tuple[list[dict], dict]
             verdict, reason = judge(client, args.judge_model, item.question, item.answer, answer)
 
         row = {
-            "id": item.id, "type": item.type, "question": item.question,
+            "id": item.id, "type": item.type, "tags": item.tags, "question": item.question,
             "reference": item.answer, "answer": answer, "gold": item.sources,
             "retrieved": retrieved, "retrieved_chunks": [c.chunk_id for c, _ in hits],
             "correct": verdict, "judge_reason": reason,
@@ -112,6 +112,8 @@ def main() -> None:
     if args.retrieval_only:
         for k in [k for k in summary if k.startswith(("accuracy", "refusal"))]:
             summary[k] = None
+        for v in summary.get("by_tag", {}).values():
+            v["accuracy"] = None
     if args.rejudge:  # 重新評分只改正確率；舊結果沒有的檢索指標維持原樣
         summary = {**json.loads(Path(args.rejudge).read_text(encoding="utf-8"))["summary"],
                    **{k: v for k, v in summary.items() if k.startswith(("accuracy", "refusal")) or k == "n"}}
@@ -129,7 +131,12 @@ def main() -> None:
 
     print("\n=== Summary ===")
     for k, v in summary.items():
-        print(f"{k:>22}: {v}")
+        if k != "by_tag":
+            print(f"{k:>22}: {v}")
+    if summary.get("by_tag"):
+        print("\n=== 依題目標籤 ===")
+        for tag, v in summary["by_tag"].items():
+            print(f"{tag:>12}（{v['n']:>2} 題）正確率 {v['accuracy']}  證據完整 {v['evidence_full']}")
     fmt = lambda v: "-" if v is None else f"{v:.3f}"  # noqa: E731
     g = summary.get
     ci = g("accuracy_ci95")

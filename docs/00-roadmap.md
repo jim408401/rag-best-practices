@@ -5,6 +5,7 @@
 | 步驟 | 內容 | 狀態 |
 |---|---|---|
 | 1 | 資料集、評估集、Naive RAG baseline（[說明](01-naive-rag.md)） | ✅ 完成 |
+| 1.5 | [評估集 v2](03-evaluation-v2.md)：86 份文件、151 題、證據層級指標、McNemar 檢定 | ✅ |
 | 2 | 依 baseline 錯誤分析排序，一次加一個：<br>2.1 [結構化切塊](02-structured-chunking.md) ✅ → 2.2 過濾已廢止文件 → 2.3 多跳檢索（問題拆解／query 改寫）→ 2.4 Reranker → 2.5 BM25 混合檢索 | 🚧 |
 | 3 | 企業級能力：文件權限控管、引用驗證、可觀測性、FastAPI + Docker、prompt injection 防護 | ⏳ |
 | 4 | Agentic RAG：讓 LLM 決定是否檢索、檢索哪裡、多輪查詢與自我檢查 | ⏳ |

@@ -25,7 +25,7 @@ METRICS = [
 
 
 def eval_set(run: dict) -> str:
-    return run["config"].get("eval_set") or Path(run["config"].get("eval_file", "qa.jsonl")).stem
+    return run["config"].get("eval_set") or "qa_v1"  # 舊結果沒有記錄評估集，一律視為 v1
 
 
 def paired(a: dict, b: dict, key: str) -> tuple[int, int, list, list]:

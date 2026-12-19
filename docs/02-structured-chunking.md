@@ -78,13 +78,15 @@ chunk #1 有 99.95%，但表頭（Starter / Pro / Enterprise）留在 chunk #0�
 | 實驗 | 切塊 | chunk 數 | Hit@3 | Recall@3 | MRR | Accuracy | 單跳 | 多跳 |
 |---|---|---|---|---|---|---|---|---|
 | baseline（v2 評審） | fixed 300 / overlap 50 | 48 | 1.000 | 0.939 | 0.989 | 0.846 | 0.941 | 0.400 |
-| markdown | 依結構，上限 300 | 94 | 待跑 | | | | | |
+
+> 上表為評估集 v1。因為 v1 已飽和，結構化切塊的正式比較改在[評估集 v2](03-evaluation-v2.md) 上進行，結果記錄在 README。
 
 執行方式：
 
 ```bash
 uv run python -m scripts.build_index --chunker markdown
-uv run python -m scripts.evaluate --model gemma4:e4b --name markdown-chunking
+uv run python -m scripts.evaluate --model gemma4:e4b --name markdown-chunking-v2
+uv run python -m scripts.compare results/baseline-v2.json results/markdown-chunking-v2.json
 ```
 
 > 開發時用假的「字元 bigram」embedding 做過只看檢索的對照（不代表真實分數，只確認方向）：Hit@3 從 0.750 提高到 0.841，MRR 從 0.629 提高到 0.686。主要是上下文標頭讓字面比對更容易命中。

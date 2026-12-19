@@ -36,7 +36,7 @@ def test_dataset_is_consistent():
     assert len(docs) >= 20
     for d in docs.values():
         assert {"title", "department", "access", "status"} <= d.metadata.keys(), d.doc_id
-    items = load_qa(ROOT / "data" / "eval" / "qa.jsonl")
+    items = load_qa(ROOT / "data" / "eval" / "qa_v2.jsonl")
     assert len({i.id for i in items}) == len(items)
     for item in items:
         assert item.type in {"single", "multi", "unanswerable"}
@@ -44,6 +44,7 @@ def test_dataset_is_consistent():
         assert (item.type == "unanswerable") == (not item.sources)
         if item.type == "multi":
             assert len(item.sources) >= 2
+        assert set(item.tags) <= {"table", "version", "conflict", "temporal", "paraphrase", "distractor", "numeric"}
 
 
 # ---------- chunker ----------
@@ -164,7 +165,7 @@ def test_evidence_metrics():
 
 def test_every_answerable_question_has_findable_evidence():
     docs = {d.doc_id: d.text for d in load_documents(ROOT / "data" / "docs")}
-    for item in load_qa(ROOT / "data" / "eval" / "qa.jsonl"):
+    for item in load_qa(ROOT / "data" / "eval" / "qa_v2.jsonl"):
         if item.type == "unanswerable":
             continue
         assert item.evidence, item.id
@@ -255,7 +256,7 @@ def test_scripts_run_against_fake_ollama(ollama, tmp_path):
     rejudged = json.loads((tmp_path / "res" / "smoke-v2.json").read_text(encoding="utf-8"))
     assert [r["answer"] for r in rejudged["rows"]] == [r["answer"] for r in result["rows"]]
     assert rejudged["config"]["judge_version"] == "v2" and rejudged["config"]["judge_model"] == "fake-chat"
-    assert result["config"]["eval_set"] == "qa" and "evidence_recall" in result["summary"]
+    assert result["config"]["eval_set"] == "qa_v2" and "evidence_recall" in result["summary"]
     assert "hit@k" in rejudged["summary"]  # 重新評分保留原本的檢索指標
 
     out = run("scripts.compare", str(tmp_path / "res" / "smoke.json"), str(tmp_path / "res" / "smoke-v2.json"))
