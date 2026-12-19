@@ -71,7 +71,7 @@ with st.sidebar:
         m = store.meta
         st.caption(f"{m.get('num_docs')} 份文件 · {m.get('num_chunks')} 個 chunk\n\n"
                    f"embedding：`{m.get('embed_model')}`\n\n"
-                   f"chunk {m.get('chunk_size')} 字 / overlap {m.get('chunk_overlap')}")
+                   f"切塊：{m.get('chunker', 'fixed')}，{m.get('chunk_size')} 字 / overlap {m.get('chunk_overlap')}")
     else:
         st.warning("尚未建立索引")
 

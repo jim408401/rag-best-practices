@@ -68,8 +68,10 @@ class Config:
     chat_model: str = _env("RAG_CHAT_MODEL", "gemma4:e4b")
     temperature: float = _env("RAG_TEMPERATURE", 0.0, float)  # 評估時固定為 0，讓結果可重現
 
-    # --- 切塊（Naive：固定字數 + 重疊）---
-    chunk_size: int = _env("RAG_CHUNK_SIZE", 300, int)
+    # --- 切塊 ---
+    chunker: str = _env("RAG_CHUNKER", "fixed")  # fixed（baseline）| markdown（第 2.1 步）
+    chunk_size: int = _env("RAG_CHUNK_SIZE", 300, int)  # markdown 策略下是「上限」
+    # overlap 只對 fixed 有效
     chunk_overlap: int = _env("RAG_CHUNK_OVERLAP", 50, int)
 
     # --- 檢索 ---
