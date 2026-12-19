@@ -59,7 +59,7 @@ class Config:
     # --- 資料位置 ---
     docs_dir: Path = _env("RAG_DOCS_DIR", ROOT / "data" / "docs", _path)
     index_dir: Path = _env("RAG_INDEX_DIR", ROOT / "index", _path)
-    eval_file: Path = _env("RAG_EVAL_FILE", ROOT / "data" / "eval" / "qa.jsonl", _path)
+    eval_file: Path = _env("RAG_EVAL_FILE", ROOT / "data" / "eval" / "qa_v2.jsonl", _path)
     results_dir: Path = _env("RAG_RESULTS_DIR", ROOT / "results", _path)
 
     # --- Ollama ---

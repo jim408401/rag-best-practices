@@ -4,7 +4,7 @@
 
 - 不使用 LangChain / LlamaIndex，核心邏輯全部手刻（約 400 行 Python），每一層都看得懂。
 - LLM 與 embedding 皆使用本地端 [Ollama](https://ollama.com)，可自由選擇模型，資料不出本機。
-- 內建中文虛構企業知識庫（26 份文件）與 52 題評估集，所有改進都用數字說話。
+- 內建中文虛構企業知識庫（86 份文件，含舊版規章、部門例外、會議紀錄等干擾）與 151 題評估集，所有改進都用數字與顯著性檢定說話。
 
 ## 快速開始
 
@@ -61,21 +61,31 @@ rag/
   pipeline.py       檢索 → prompt → 生成
   evaluation.py     Hit@k / Recall@k / MRR / LLM-as-a-judge
 scripts/            build_index、ask、evaluate、compare 四個 CLI
-data/docs/          星澄科技（虛構）內部文件
-data/eval/qa.jsonl  評估集（含每題的證據句）；qa_v1.jsonl 為第一版 52 題
+data/docs/          星澄科技（虛構）內部文件，86 份
+data/eval/qa_v2.jsonl  評估集 v2：151 題，含證據句與標籤；qa_v1.jsonl 為第一版 52 題
 docs/               每一步的原理說明
 results/            每次實驗的完整結果（JSON）
 ```
 
 ## 實驗紀錄
 
-固定條件：評估集 `qa.jsonl`（52 題）、embedding `bge-m3`、對話與評審模型 `gemma4:e4b`、MacBook Air 本機執行。
+固定條件：embedding `bge-m3`、對話與評審模型 `gemma4:e4b`、MacBook Air 本機執行。**不同評估集的分數不能直接比較。**
+
+### 評估集 v2（86 份文件、151 題）← 目前使用
+
+| 實驗 | 改變了什麼 | Hit@1 | 證據完整率 | Accuracy（95% CI） | 多跳 | 拒答 | 延遲(s) |
+|---|---|---|---|---|---|---|---|
+| baseline | 固定 300 字切塊 / overlap 50 / top-3 向量檢索 | 待跑 | | | | | |
+| markdown-chunking | 結構化切塊（[說明](docs/02-structured-chunking.md)） | 待跑 | | | | | |
+
+為什麼要換評估集：v1 的檢索已經滿分、多跳題只有 10 題，量不出大多數策略的效果。詳見 [評估集 v2](docs/03-evaluation-v2.md)。
+
+### 評估集 v1（26 份文件、52 題）— 已飽和，僅供參考
 
 | 實驗 | 改變了什麼 | 評審 | Hit@3 | Recall@3 | MRR | Accuracy | 多跳 Accuracy | 拒答正確率 | 平均延遲(s) |
 |---|---|---|---|---|---|---|---|---|---|
 | baseline | 固定 300 字切塊 / overlap 50 / top-3 向量檢索 | v1 | 1.000 | 0.939 | 0.989 | 0.712 | 0.400 | 1.000 | 50.2* |
 | baseline | （同上，只換評審重新評分） | v2 | 1.000 | 0.939 | 0.989 | 0.846 | 0.400 | 1.000 | 50.2* |
-| markdown-chunking | 結構化切塊：依標題切、表格不拆、加上下文標頭（[說明](docs/02-structured-chunking.md)） | v2 | 待跑 | | | | | | |
 
 \* v1 的延遲包含評審呼叫的時間，之後的實驗只計 RAG 本身（檢索加生成）。
 
@@ -86,5 +96,6 @@ results/            每次實驗的完整結果（JSON）
 - [路線圖](docs/00-roadmap.md)
 - [第 1 步：Naive RAG 基準線](docs/01-naive-rag.md)
 - [第 2.1 步：結構化切塊](docs/02-structured-chunking.md)
+- [評估集 v2：先把量尺做好](docs/03-evaluation-v2.md)
 
 > 資料集中的公司、人名、Email 與數字皆為虛構。

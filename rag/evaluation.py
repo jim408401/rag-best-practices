@@ -59,6 +59,7 @@ class QAItem:
     sources: list[str]
     type: str  # single | multi | unanswerable
     evidence: list[str] = field(default_factory=list)  # 原文中能支持答案的關鍵句（逐字）
+    tags: list[str] = field(default_factory=list)  # table / version / conflict / temporal / paraphrase / distractor / numeric
 
 
 def load_qa(path: Path) -> list[QAItem]:
@@ -150,4 +151,13 @@ def summarize(rows: list[dict]) -> dict:
     for t in ("single", "multi", "unanswerable"):
         subset = [r for r in rows if r["type"] == t]
         summary[f"accuracy_{t}"] = mean(float(r["correct"]) for r in subset)
+    tags = sorted({t for r in rows for t in r.get("tags", [])})
+    summary["by_tag"] = {
+        t: {
+            "n": len(sub := [r for r in rows if t in r.get("tags", [])]),
+            "accuracy": mean(float(r["correct"]) for r in sub),
+            "evidence_full": mean(r["evidence_full"] for r in sub if r.get("evidence_full") is not None),
+        }
+        for t in tags
+    }
     return summary

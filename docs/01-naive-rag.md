@@ -122,7 +122,7 @@ status: active            # active / deprecated → 新舊版本陷阱
 | 會議紀錄覆寫規章 | 福利總覽寫旅遊補助 8,000，全員大會宣布 2026 年起 12,000 | 時間與優先序判斷 |
 | 相似詞 | 病假／事假／喪假；P1–P4；Starter／Pro／Enterprise | 細粒度區分 |
 
-### 4.2 評估集（`data/eval/qa.jsonl`，52 題）
+### 4.2 評估集（`data/eval/qa_v1.jsonl`，52 題；之後擴充為 [v2](03-evaluation-v2.md)）
 
 ```json
 {"id": "q35", "question": "資深工程師國內出差，每晚住宿費上限是多少？",
