@@ -1,9 +1,9 @@
 """互動式問答 CLI，可選擇 Ollama 模型。
 
 用法：
-    python -m scripts.ask                      # 從本機已安裝的模型中選一個
-    python -m scripts.ask --model gemma4:e4b   # 直接指定
-    python -m scripts.ask -q "特休怎麼算？"     # 問一題就結束
+    uv run python -m scripts.ask                      # 從本機已安裝的模型中選一個
+    uv run python -m scripts.ask --model gemma4:e4b   # 直接指定
+    uv run python -m scripts.ask -q "特休怎麼算？"     # 問一題就結束
 
 互動模式指令：/model 換模型、/sources 切換是否顯示檢索片段、/exit 離開
 """

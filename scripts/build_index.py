@@ -1,8 +1,8 @@
 """建立向量索引：讀文件 → 切塊 → embedding → 存檔。
 
 用法：
-    python -m scripts.build_index
-    python -m scripts.build_index --embed-model bge-m3 --chunk-size 300 --chunk-overlap 50
+    uv run python -m scripts.build_index
+    uv run python -m scripts.build_index --embed-model bge-m3 --chunk-size 300 --chunk-overlap 50
 """
 
 from __future__ import annotations

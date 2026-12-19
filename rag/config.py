@@ -2,7 +2,7 @@
 
 設定的優先順序（高 → 低）：
     1. CLI 參數 / UI 上的選擇
-    2. 終端機的環境變數（例如 `OLLAMA_URL=... python -m scripts.ask`）
+    2. 終端機的環境變數（例如 `OLLAMA_URL=... uv run python -m scripts.ask`）
     3. 專案根目錄的 `.env` 檔（範本見 `.env.example`）
     4. 這裡寫的預設值
 

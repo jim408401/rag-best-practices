@@ -52,7 +52,7 @@ class VectorStore:
     def load(cls, path: Path) -> "VectorStore":
         path = Path(path)
         if not (path / "vectors.npy").exists():
-            raise FileNotFoundError(f"找不到索引 {path}，請先執行 python -m scripts.build_index")
+            raise FileNotFoundError(f"找不到索引 {path}，請先執行 uv run python -m scripts.build_index")
         vectors = np.load(path / "vectors.npy")
         with open(path / "chunks.jsonl", encoding="utf-8") as f:
             chunks = [Chunk(**json.loads(line)) for line in f]

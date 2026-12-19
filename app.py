@@ -1,7 +1,7 @@
 """Streamlit 網頁介面：問答、模型切換、檢索來源檢視、評估結果瀏覽。
 
 啟動：
-    streamlit run app.py
+    uv run streamlit run app.py
 
 UI 只負責「呈現」，所有 RAG 邏輯都呼叫 rag/ 套件，和 CLI 共用同一套程式碼，
 所以 UI 上看到的結果和 `scripts.evaluate` 量到的分數是一致的。
@@ -146,7 +146,7 @@ with tab_chat:
 with tab_eval:
     files = sorted(cfg.results_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
     if not files:
-        st.info("還沒有評估結果。執行 `python -m scripts.evaluate --model <模型> --name baseline` 後會出現在這裡。")
+        st.info("還沒有評估結果。執行 `uv run python -m scripts.evaluate --model <模型> --name baseline` 後會出現在這裡。")
     else:
         runs = [json.loads(f.read_text(encoding="utf-8")) for f in files]
         st.subheader("實驗比較")
