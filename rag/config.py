@@ -65,7 +65,7 @@ class Config:
     # --- Ollama ---
     ollama_url: str = _env("OLLAMA_URL", "http://localhost:11434")
     embed_model: str = _env("RAG_EMBED_MODEL", "bge-m3")
-    chat_model: str = _env("RAG_CHAT_MODEL", "qwen2.5:7b")
+    chat_model: str = _env("RAG_CHAT_MODEL", "gemma4:e4b")
     temperature: float = _env("RAG_TEMPERATURE", 0.0, float)  # 評估時固定為 0，讓結果可重現
 
     # --- 切塊（Naive：固定字數 + 重疊）---

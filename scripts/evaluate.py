@@ -1,8 +1,8 @@
 """在評估集上跑完整 RAG，輸出檢索與生成指標。
 
 用法：
-    python -m scripts.evaluate --model qwen2.5:7b --name baseline
-    python -m scripts.evaluate --model qwen2.5:7b --retrieval-only   # 只算檢索指標，幾秒鐘跑完
+    python -m scripts.evaluate --model gemma4:e4b --name baseline
+    python -m scripts.evaluate --model gemma4:e4b --retrieval-only   # 只算檢索指標，幾秒鐘跑完
 
 結果存到 results/<name>.json，並印出可以直接貼進 README 的 Markdown 表格列。
 建議：評審模型（--judge-model）固定使用同一個，不同實驗之間的分數才可比較。

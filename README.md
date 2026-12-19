@@ -12,12 +12,12 @@
 pip install -r requirements.txt
 cp .env.example .env          # 環境變數設定檔，依需要修改
 ollama pull bge-m3            # embedding
-ollama pull qwen2.5:7b        # 對話模型，可換成任何已安裝的模型
+ollama pull gemma4:e4b        # 對話模型，可換成任何已安裝的模型
 
 python -m scripts.build_index                         # 建索引
 streamlit run app.py                                  # 網頁介面（http://localhost:8501）
 python -m scripts.ask --sources                       # 或用 CLI 互動問答
-python -m scripts.evaluate --model qwen2.5:7b         # 跑評估，結果存到 results/
+python -m scripts.evaluate --model gemma4:e4b         # 跑評估，結果存到 results/
 pytest                                                # 測試（使用假 Ollama，不需下載模型）
 ```
 
@@ -36,7 +36,7 @@ pytest                                                # 測試（使用假 Ollam
 |---|---|---|
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama 服務位址 |
 | `RAG_EMBED_MODEL` | `bge-m3` | Embedding 模型，換了要重建索引 |
-| `RAG_CHAT_MODEL` | `qwen2.5:7b` | 預設對話模型 |
+| `RAG_CHAT_MODEL` | `gemma4:e4b` | 預設對話模型 |
 | `RAG_TEMPERATURE` | `0` | 生成溫度 |
 | `RAG_CHUNK_SIZE` / `RAG_CHUNK_OVERLAP` | `300` / `50` | 切塊字數與重疊 |
 | `RAG_TOP_K` | `3` | 檢索片段數 |
