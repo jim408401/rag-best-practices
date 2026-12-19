@@ -1,0 +1,80 @@
+"""Naive RAG 主流程：檢索 → 組 prompt → 生成。
+
+    question ──embed──► query vector ──cosine top-k──► chunks ──prompt──► LLM ──► answer
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+from .chunker import Chunk, chunk_documents
+from .config import Config
+from .llm import OllamaClient
+from .loader import load_documents
+from .vector_store import VectorStore
+
+SYSTEM_PROMPT = """你是「星澄科技」的內部知識助理。請只根據【參考資料】回答使用者的問題。
+規則：
+1. 答案必須來自參考資料，不可以自行編造或使用外部知識。
+2. 如果參考資料中找不到答案，請直接回答「根據現有資料無法回答」。
+3. 回答請使用繁體中文，簡潔明確，並在句末用 [來源: 文件ID] 標註出處。"""
+
+
+def build_prompt(question: str, hits: list[tuple[Chunk, float]]) -> list[dict]:
+    context = "\n\n".join(f"[文件ID: {c.doc_id}]\n{c.text}" for c, _ in hits)
+    user = f"【參考資料】\n{context}\n\n【問題】\n{question}"
+    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+
+
+@dataclass
+class RAGResult:
+    question: str
+    answer: str
+    hits: list[tuple[Chunk, float]]
+    timings: dict = field(default_factory=dict)
+
+    @property
+    def retrieved_doc_ids(self) -> list[str]:
+        """依排名去重後的文件 ID，評估 Recall / MRR 用。"""
+        seen: list[str] = []
+        for c, _ in self.hits:
+            if c.doc_id not in seen:
+                seen.append(c.doc_id)
+        return seen
+
+
+def build_index(cfg: Config, client: OllamaClient) -> VectorStore:
+    docs = load_documents(cfg.docs_dir)
+    chunks = chunk_documents(docs, cfg.chunk_size, cfg.chunk_overlap)
+    vectors = client.embed(cfg.embed_model, [c.text for c in chunks])
+    meta = {
+        "embed_model": cfg.embed_model,
+        "chunk_size": cfg.chunk_size,
+        "chunk_overlap": cfg.chunk_overlap,
+        "num_docs": len(docs),
+        "num_chunks": len(chunks),
+    }
+    return VectorStore(chunks, vectors, meta)
+
+
+class NaiveRAG:
+    def __init__(self, cfg: Config, client: OllamaClient, store: VectorStore):
+        if store.meta.get("embed_model") not in (None, cfg.embed_model):
+            raise ValueError(
+                f"索引是用 {store.meta['embed_model']} 建的，查詢卻用 {cfg.embed_model}；"
+                "向量空間不同無法比較，請重建索引。"
+            )
+        self.cfg, self.client, self.store = cfg, client, store
+
+    def retrieve(self, question: str, k: int | None = None) -> list[tuple[Chunk, float]]:
+        qvec = self.client.embed(self.cfg.embed_model, [question])[0]
+        return self.store.search(qvec, k or self.cfg.top_k)
+
+    def ask(self, question: str) -> RAGResult:
+        t0 = time.perf_counter()
+        hits = self.retrieve(question)
+        t1 = time.perf_counter()
+        answer = self.client.chat(self.cfg.chat_model, build_prompt(question, hits), self.cfg.temperature)
+        t2 = time.perf_counter()
+        return RAGResult(question, answer, hits, {"retrieve_s": t1 - t0, "generate_s": t2 - t1})
