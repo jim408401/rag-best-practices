@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 from rag.config import Config
-from rag.evaluation import (JUDGE_PROMPT, JUDGE_VERSION, is_refusal, load_qa, parse_judge,
+from rag.evaluation import (JUDGE_PROMPT, JUDGE_VERSION, evidence_metrics, is_refusal, load_qa, parse_judge,
                             retrieval_metrics, summarize)
 from rag.llm import OllamaClient
 from rag.pipeline import NaiveRAG
@@ -47,7 +47,7 @@ def run_eval(args, cfg: Config, client: OllamaClient) -> tuple[list[dict], dict]
             retrieved = list(dict.fromkeys(c.doc_id for c, _ in hits))
         else:
             res = rag.ask(item.question)
-            answer, retrieved = res.answer, res.retrieved_doc_ids
+            answer, retrieved, hits = res.answer, res.retrieved_doc_ids, res.hits
         latency = time.perf_counter() - t0  # 只算 RAG 本身，不含評審時間
 
         if args.retrieval_only:
@@ -58,14 +58,16 @@ def run_eval(args, cfg: Config, client: OllamaClient) -> tuple[list[dict], dict]
         row = {
             "id": item.id, "type": item.type, "question": item.question,
             "reference": item.answer, "answer": answer, "gold": item.sources,
-            "retrieved": retrieved, "correct": verdict, "judge_reason": reason,
+            "retrieved": retrieved, "retrieved_chunks": [c.chunk_id for c, _ in hits],
+            "correct": verdict, "judge_reason": reason,
             "refused": is_refusal(answer), "latency_s": round(latency, 3),
             **retrieval_metrics(retrieved, item.sources),
+            **evidence_metrics([c.text for c, _ in hits], item.evidence),
         }
         rows.append(row)
         mark = "✅" if verdict else ("·" if args.retrieval_only else "❌")
         print(f"[{n:>2}/{len(items)}] {mark} hit={row['hit']:.0f} {item.id} {item.question[:30]}")
-    return rows, {**cfg.to_dict(), "index": store.meta}
+    return rows, {**cfg.to_dict(), "eval_set": cfg.eval_file.stem, "index": store.meta}
 
 
 def run_rejudge(args, client: OllamaClient) -> tuple[list[dict], dict]:
@@ -110,6 +112,9 @@ def main() -> None:
     if args.retrieval_only:
         for k in [k for k in summary if k.startswith(("accuracy", "refusal"))]:
             summary[k] = None
+    if args.rejudge:  # 重新評分只改正確率；舊結果沒有的檢索指標維持原樣
+        summary = {**json.loads(Path(args.rejudge).read_text(encoding="utf-8"))["summary"],
+                   **{k: v for k, v in summary.items() if k.startswith(("accuracy", "refusal")) or k == "n"}}
 
     out = {
         "name": args.name,
@@ -126,10 +131,14 @@ def main() -> None:
     for k, v in summary.items():
         print(f"{k:>22}: {v}")
     fmt = lambda v: "-" if v is None else f"{v:.3f}"  # noqa: E731
-    print("\n| 實驗 | Hit@k | Recall@k | MRR | Accuracy | 拒答正確率 | 平均延遲(s) |")
-    print("|---|---|---|---|---|---|---|")
-    print(f"| {args.name} | {fmt(summary['hit@k'])} | {fmt(summary['recall@k'])} | {fmt(summary['mrr'])} "
-          f"| {fmt(summary['accuracy'])} | {fmt(summary['refusal_acc'])} | {fmt(summary['avg_latency_s'])} |")
+    g = summary.get
+    ci = g("accuracy_ci95")
+    acc = fmt(g("accuracy")) + (f" ({ci[0]:.2f}–{ci[1]:.2f})" if ci and g("accuracy") is not None else "")
+    print("\n| 實驗 | Hit@1 | Hit@k | 證據召回 | 證據完整 | MRR | Accuracy (95% CI) | 多跳 | 拒答 | 延遲(s) |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    print(f"| {args.name} | {fmt(g('hit@1'))} | {fmt(g('hit@k'))} | {fmt(g('evidence_recall'))} "
+          f"| {fmt(g('evidence_full'))} | {fmt(g('mrr'))} | {acc} | {fmt(g('accuracy_multi'))} "
+          f"| {fmt(g('refusal_acc'))} | {fmt(g('avg_latency_s'))} |")
     print(f"\n詳細結果：{path}")
 
 

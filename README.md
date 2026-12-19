@@ -20,6 +20,7 @@ uv run python -m scripts.build_index                   # 建索引
 uv run streamlit run app.py                            # 網頁介面（http://localhost:8501）
 uv run python -m scripts.ask --sources                 # 或用 CLI 互動問答
 uv run python -m scripts.evaluate --model gemma4:e4b   # 跑評估，結果存到 results/
+uv run python -m scripts.compare results/A.json results/B.json   # 比較兩個實驗（McNemar 檢定）
 uv run pytest                                          # 測試（使用假 Ollama，不需下載模型）
 ```
 
@@ -59,9 +60,9 @@ rag/
   vector_store.py   numpy 暴力餘弦相似度檢索
   pipeline.py       檢索 → prompt → 生成
   evaluation.py     Hit@k / Recall@k / MRR / LLM-as-a-judge
-scripts/            build_index、ask、evaluate 三個 CLI
+scripts/            build_index、ask、evaluate、compare 四個 CLI
 data/docs/          星澄科技（虛構）內部文件
-data/eval/qa.jsonl  評估集：單跳 34、多跳 10、無答案 8
+data/eval/qa.jsonl  評估集（含每題的證據句）；qa_v1.jsonl 為第一版 52 題
 docs/               每一步的原理說明
 results/            每次實驗的完整結果（JSON）
 ```

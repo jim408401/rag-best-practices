@@ -320,7 +320,15 @@ def eval_page() -> None:
     if not files:
         st.info("還沒有評估結果。執行 `uv run python -m scripts.evaluate --model <模型> --name baseline` 後會出現在這裡。")
         return
-    runs = {r["name"]: r for r in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
+    all_runs = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+
+    def eval_set(r: dict) -> str:
+        return r["config"].get("eval_set") or "qa_v1"  # 舊結果沒有記錄評估集，一律視為 v1
+
+    sets = list(dict.fromkeys(eval_set(r) for r in all_runs))
+    chosen_set = st.radio("評估集", sets, horizontal=True,
+                          help="不同評估集（不同考卷）的分數不能直接比較，所以分開顯示") if len(sets) > 1 else sets[0]
+    runs = {r["name"]: r for r in all_runs if eval_set(r) == chosen_set}
     names = list(runs)
 
     c1, c2 = st.columns(2)
@@ -342,9 +350,17 @@ def eval_page() -> None:
     metric(cols[0], "正確率", "accuracy")
     metric(cols[1], "多跳正確率", "accuracy_multi")
     metric(cols[2], "拒答正確率", "refusal_acc")
-    metric(cols[3], "Recall@k", "recall@k")
-    metric(cols[4], "MRR", "mrr")
+    if s.get("evidence_recall") is not None:
+        metric(cols[3], "證據召回率", "evidence_recall")
+        metric(cols[4], "Hit@1", "hit@1")
+    else:
+        metric(cols[3], "Recall@k", "recall@k")
+        metric(cols[4], "MRR", "mrr")
     metric(cols[5], "平均延遲", "avg_latency_s", pct=False, inverse=True)
+    ci = s.get("accuracy_ci95")
+    if ci and s.get("accuracy") is not None:
+        st.caption(f"正確率 95% 信賴區間：{ci[0] * 100:.1f}% – {ci[1] * 100:.1f}%（共 {s.get('n')} 題）。"
+                   "兩個實驗差距小於這個範圍時，請用 `scripts.compare` 做 McNemar 檢定再下結論。")
 
     cfg_r = run.get("config", {})
     st.markdown(
@@ -361,12 +377,13 @@ def eval_page() -> None:
         "實驗": n, "評審": r["config"].get("judge_version", "v1"),
         "切塊": r["config"].get("index", {}).get("chunker", "fixed"),
         "正確率": r["summary"].get("accuracy"), "單跳": r["summary"].get("accuracy_single"),
-        "多跳": r["summary"].get("accuracy_multi"), "Recall@k": r["summary"].get("recall@k"),
+        "多跳": r["summary"].get("accuracy_multi"), "Hit@1": r["summary"].get("hit@1"),
+        "證據召回": r["summary"].get("evidence_recall"), "Recall@k": r["summary"].get("recall@k"),
         "MRR": r["summary"].get("mrr"),
     } for n, r in runs.items()])
     bar = lambda label: st.column_config.ProgressColumn(label, min_value=0, max_value=1, format="%.3f")  # noqa: E731
     st.dataframe(table, hide_index=True, width="stretch",
-                 column_config={k: bar(k) for k in ["正確率", "單跳", "多跳", "Recall@k", "MRR"]})
+                 column_config={k: bar(k) for k in ["正確率", "單跳", "多跳", "Hit@1", "證據召回", "Recall@k", "MRR"]})
 
     st.markdown("#### 逐題檢視")
     f1, f2, f3 = st.columns([2, 1, 2], vertical_alignment="bottom")
