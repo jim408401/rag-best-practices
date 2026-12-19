@@ -1,0 +1,152 @@
+{
+  "name": "smoke",
+  "timestamp": "2026-12-19T13:01:28",
+  "config": {
+    "docs_dir": "/home/user/rag-best-practices/data/docs",
+    "index_dir": "/home/user/rag-best-practices/index",
+    "eval_file": "/home/user/rag-best-practices/data/eval/qa.jsonl",
+    "results_dir": "/home/user/rag-best-practices/results",
+    "ollama_url": "http://127.0.0.1:34721",
+    "embed_model": "fake-embed",
+    "chat_model": "fake-chat",
+    "temperature": 0.0,
+    "chunk_size": 400,
+    "chunk_overlap": 50,
+    "top_k": 4,
+    "judge_model": "fake-chat",
+    "index": {
+      "embed_model": "fake-embed",
+      "chunk_size": 400,
+      "chunk_overlap": 50,
+      "num_docs": 26,
+      "num_chunks": 37
+    }
+  },
+  "summary": {
+    "n": 5,
+    "hit@k": 0.4,
+    "recall@k": 0.4,
+    "mrr": 0.3,
+    "accuracy": 1.0,
+    "refusal_acc": null,
+    "avg_latency_s": 0.0064,
+    "accuracy_single": 1.0,
+    "accuracy_multi": null,
+    "accuracy_unanswerable": null
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "特休年資滿 3 年未滿 5 年，每年有幾天特休？",
+      "reference": "每年 14 天。",
+      "answer": "[文件ID: hr-annual-leave]\n# 特別休假辦法",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-benefits",
+        "hr-other-leaves"
+      ],
+      "correct": true,
+      "judge_reason": "fake",
+      "refused": false,
+      "latency_s": 0.008,
+      "hit": 1.0,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "今年沒休完的特休可以留到什麼時候？",
+      "reference": "可遞延至次年度 6 月 30 日前休畢，遞延後仍未休完則依日薪折發工資。",
+      "answer": "[文件ID: hr-performance-review]\n# 績效考核與調薪辦法",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-performance-review",
+        "it-vpn-guide",
+        "hr-benefits",
+        "company-overview"
+      ],
+      "correct": true,
+      "judge_reason": "fake",
+      "refused": false,
+      "latency_s": 0.01,
+      "hit": 0.0,
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "連續請 3 天特休要提前多久申請？",
+      "reference": "須於 7 天前在 HRMS 提出申請。",
+      "answer": "[文件ID: hr-other-leaves]\n# 病假、事假與婚喪假規定",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-other-leaves",
+        "hr-annual-leave",
+        "it-vpn-guide",
+        "hr-benefits"
+      ],
+      "correct": true,
+      "judge_reason": "fake",
+      "refused": false,
+      "latency_s": 0.006,
+      "hit": 1.0,
+      "recall": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "請病假會扣薪嗎？",
+      "reference": "每年前 5 天病假全薪，第 6 天起至第 30 天為半薪。",
+      "answer": "[文件ID: hr-onboarding]\n拿到的東西",
+      "gold": [
+        "hr-other-leaves"
+      ],
+      "retrieved": [
+        "hr-onboarding",
+        "sec-incident-response",
+        "product-nebula-overview",
+        "meeting-2025-11-eng-sync"
+      ],
+      "correct": true,
+      "judge_reason": "fake",
+      "refused": false,
+      "latency_s": 0.003,
+      "hit": 0.0,
+      "recall": 0.0,
+      "rr": 0.0
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "祖母過世可以請幾天喪假？",
+      "reference": "6 天，工資照給。",
+      "answer": "[文件ID: sec-data-classification]\n# 資料分級與處理規範",
+      "gold": [
+        "hr-other-leaves"
+      ],
+      "retrieved": [
+        "sec-data-classification",
+        "hr-job-levels",
+        "it-vpn-guide"
+      ],
+      "correct": true,
+      "judge_reason": "fake",
+      "refused": false,
+      "latency_s": 0.005,
+      "hit": 0.0,
+      "recall": 0.0,
+      "rr": 0.0
+    }
+  ]
+}
