@@ -15,7 +15,7 @@ import argparse
 import json
 from pathlib import Path
 
-from rag.evaluation import mcnemar_p
+from rag.evaluation import mcnemar_p, summarize
 
 METRICS = [
     ("accuracy", "正確率"), ("accuracy_single", "單跳"), ("accuracy_multi", "多跳"),
@@ -52,6 +52,15 @@ def main() -> None:
 
     if eval_set(a) != eval_set(b):
         print(f"⚠️  兩個實驗用的是不同評估集（{eval_set(a)} vs {eval_set(b)}），分數不能直接比較。\n")
+
+    # 只跑了部分題目（--tags / --ids）時，兩邊都只取共同題目重新計算，才是公平比較
+    ids_a, ids_b = {r["id"] for r in a["rows"]}, {r["id"] for r in b["rows"]}
+    if ids_a != ids_b:
+        common = ids_a & ids_b
+        print(f"ℹ️  題目不同（{len(ids_a)} vs {len(ids_b)} 題），只比較共同的 {len(common)} 題。\n")
+        for run in (a, b):
+            run["rows"] = [r for r in run["rows"] if r["id"] in common]
+            run["summary"] = summarize(run["rows"])
 
     print(f"| 指標 | {a['name']} | {b['name']} | 差異 |\n|---|---|---|---|")
     for key, label in METRICS:

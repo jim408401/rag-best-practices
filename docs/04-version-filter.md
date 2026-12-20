@@ -73,6 +73,8 @@ uv run python -m scripts.compare results/baseline-v2.json results/version-exclud
 uv run python -m scripts.compare results/baseline-v2.json results/version-annotate.json
 ```
 
+> **想快一點**：加上 `--tags version` 只跑 11 題版本題（約 5 分鐘），`scripts.compare` 會自動只比較兩邊共同的題目。但完整的 151 題才能確認其他題型沒有退步。
+
 > 開發時用假 embedding 做過只看檢索的對照（不代表真實分數）：`exclude` 讓 Hit@1 從 0.376 提高到 0.421、證據完整率從 0.361 提高到 0.384，方向符合預期。
 
 （正式結果待補）

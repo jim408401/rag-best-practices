@@ -373,3 +373,15 @@ def test_deprecated_docs_never_gold():
     assert len(dep) == 8
     for line in open(ROOT / "data" / "eval" / "qa_v2.jsonl", encoding="utf-8"):
         assert not set(json.loads(line)["sources"]) & dep
+
+
+def test_select_items_tags_and_ids():
+    from argparse import Namespace
+    from rag.config import ROOT
+    from rag.evaluation import load_qa
+    from scripts.evaluate import select_items
+    items = load_qa(ROOT / "data" / "eval" / "qa_v2.jsonl")
+    v = select_items(items, Namespace(tags="version", ids=None, limit=None))
+    assert v and all("version" in q.tags for q in v)
+    assert len(select_items(items, Namespace(tags="multi", ids=None, limit=None))) == 44
+    assert [q.id for q in select_items(items, Namespace(tags=None, ids="q01,q17", limit=None))] == ["q01", "q17"]
