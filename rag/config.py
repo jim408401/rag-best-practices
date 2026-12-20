@@ -81,6 +81,11 @@ class Config:
     #   exclude  = 檢索時直接排除（metadata 過濾，檢索端解法）
     #   annotate = 照常檢索，但在 prompt 標示版本狀態並要求以現行版為準（生成端解法）
     version_filter: str = _env("RAG_VERSION_FILTER", "off")
+    # 第 2.3 步：多跳檢索
+    #   off       = 只用原問題檢索一次（baseline）
+    #   decompose = 先請 LLM 把問題拆成子問題，每個子問題各檢索一次，再用 RRF 合併
+    multi_hop: str = _env("RAG_MULTI_HOP", "off")
+    multi_hop_k: int = _env("RAG_MULTI_HOP_K", 5, int)  # 合併後最多送幾段給模型
 
     def to_dict(self) -> dict:
         return {k: str(v) if isinstance(v, Path) else v for k, v in asdict(self).items()}
