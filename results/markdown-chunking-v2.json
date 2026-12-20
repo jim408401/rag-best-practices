@@ -1,0 +1,4888 @@
+{
+  "name": "markdown-chunking-v2",
+  "timestamp": "2026-12-20T17:00:27",
+  "config": {
+    "docs_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/data/docs",
+    "index_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/index",
+    "eval_file": "/Users/jimwu/Desktop/Projects/rag-best-practices/data/eval/qa_v2.jsonl",
+    "results_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/results",
+    "ollama_url": "http://localhost:11434",
+    "embed_model": "bge-m3",
+    "chat_model": "gemma4:e4b",
+    "temperature": 0.0,
+    "chunker": "fixed",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 3,
+    "eval_set": "qa_v2",
+    "index": {
+      "embed_model": "bge-m3",
+      "chunker": "markdown",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "num_docs": 86,
+      "num_chunks": 215
+    },
+    "judge_model": "gemma4:e4b",
+    "judge_version": "v2"
+  },
+  "summary": {
+    "n": 151,
+    "hit@k": 1.0,
+    "hit@1": 0.8421,
+    "evidence_recall": 0.9048,
+    "evidence_full": 0.8195,
+    "recall@k": 0.911,
+    "mrr": 0.9185,
+    "accuracy": 0.8477,
+    "accuracy_ci95": [
+      0.7818,
+      0.8963
+    ],
+    "refusal_acc": 1.0,
+    "avg_latency_s": 16.172,
+    "accuracy_single": 0.9101,
+    "accuracy_multi": 0.6591,
+    "accuracy_unanswerable": 1.0,
+    "by_tag": {
+      "conflict": {
+        "n": 11,
+        "accuracy": 0.9091,
+        "evidence_full": 0.5455
+      },
+      "distractor": {
+        "n": 11,
+        "accuracy": 0.8182,
+        "evidence_full": 0.8182
+      },
+      "numeric": {
+        "n": 4,
+        "accuracy": 0.5,
+        "evidence_full": 0.75
+      },
+      "paraphrase": {
+        "n": 11,
+        "accuracy": 0.9091,
+        "evidence_full": 0.7273
+      },
+      "table": {
+        "n": 38,
+        "accuracy": 0.7632,
+        "evidence_full": 0.7632
+      },
+      "temporal": {
+        "n": 13,
+        "accuracy": 0.8462,
+        "evidence_full": 0.6154
+      },
+      "version": {
+        "n": 11,
+        "accuracy": 0.6364,
+        "evidence_full": 0.9091
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "特休年資滿 3 年未滿 5 年，每年有幾天特休？",
+      "reference": "每年 14 天。",
+      "answer": "根據參考資料，該年資區間的特休天數資料存在差異：\n\n*   根據《特別休假辦法（2023 版，已廢止）》，為每年 12 天 [來源: hr-annual-leave-2023]。\n*   根據《特別休假辦法》，為每年 14 天 [來源: hr-annual-leave]。",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave-2023",
+        "hr-annual-leave"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave-2023#1",
+        "hr-annual-leave#0",
+        "hr-annual-leave#2"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案給出明確的單一答案（14 天），模型答案提供了相互矛盾的資訊（12 天和 14 天），未能給出標準答案要求的單一正確答案。",
+      "refused": false,
+      "latency_s": 37.699,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "今年沒休完的特休可以留到什麼時候？",
+      "reference": "可遞延至次年度 6 月 30 日前休畢，遞延後仍未休完則依日薪折發工資。",
+      "answer": "年度未休完的特休，可遞延至次年度 6 月 30 日前休畢 [來源: hr-annual-leave]。",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave-2023",
+        "hr-annual-leave"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave-2023#1",
+        "hr-annual-leave#0",
+        "hr-annual-leave#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了特休可遞延至次年度 6 月 30 日前休畢，符合標準答案的核心資訊。",
+      "refused": false,
+      "latency_s": 16.618,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "連續請 3 天特休要提前多久申請？",
+      "reference": "須於 7 天前在 HRMS 提出申請。",
+      "answer": "連續請 3 天（含）以上，須於 7 天前提出申請 [來源: hr-annual-leave]",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-annual-leave-2023",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave#1",
+        "hr-annual-leave-2023#3",
+        "hr-leave-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出連續請 3 天以上需要提前 7 天申請，與標準答案的關鍵事實一致。",
+      "refused": false,
+      "latency_s": 25.184,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "tags": [],
+      "question": "請病假會扣薪嗎？",
+      "reference": "每年前 5 天病假全薪，第 6 天起至第 30 天為半薪。",
+      "answer": "根據資料，病假期間的薪資給付規定如下：\n\n*   法定病假為半薪。\n*   本公司優於法令，每年前 5 天病假給予全薪；第 6 天至第 30 天給予半薪 [來源: hr-other-leaves]。",
+      "gold": [
+        "hr-other-leaves"
+      ],
+      "retrieved": [
+        "hr-other-leaves",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-other-leaves#0",
+        "hr-other-leaves#1",
+        "hr-leave-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案中關於病假薪資給付的關鍵事實（前 5 天全薪，第 6 天至第 30 天半薪）。",
+      "refused": false,
+      "latency_s": 24.132,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "祖母過世可以請幾天喪假？",
+      "reference": "6 天，工資照給。",
+      "answer": "根據資料，祖父母可請 6 天喪假 [來源: hr-other-leaves]。",
+      "gold": [
+        "hr-other-leaves"
+      ],
+      "retrieved": [
+        "hr-other-leaves",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-other-leaves#3",
+        "hr-leave-faq#0",
+        "hr-other-leaves#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案正確地提供了標準答案要求的喪假天數（6天）。",
+      "refused": false,
+      "latency_s": 14.943,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "tags": [],
+      "question": "婚假有幾天？要在什麼期間內請完？",
+      "reference": "8 天（工資照給），須於結婚登記日前 10 天起、登記後 3 個月內請畢，經主管同意可延長至 1 年內。",
+      "answer": "婚假為 8 天，工資照給 [來源: hr-other-leaves]。\n\n婚假須於結婚登記日前 10 天起、登記後 3 個月內請畢；若經主管同意，可延長至 1 年內 [來源: hr-other-leaves]。",
+      "gold": [
+        "hr-other-leaves"
+      ],
+      "retrieved": [
+        "hr-other-leaves",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-other-leaves#2",
+        "hr-leave-faq#0",
+        "hr-other-leaves#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了婚假天數（8天）和請假期間（結婚登記日前 10 天起、登記後 3 個月內，可延長至 1 年內）這兩個問題要求的事項。",
+      "refused": false,
+      "latency_s": 20.975,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "tags": [
+        "version",
+        "conflict"
+      ],
+      "question": "現在每週最多可以遠端工作幾天？",
+      "reference": "每週最多 2 天（依 2025 版遠端工作政策），不可累積至次週。",
+      "answer": "根據您所在的部門和辦公地點，規定有所不同：\n\n*   **一般規定：** 每週最多可遠端工作 2 天，且不可累積至次週 [來源: hr-remote-work-2025]。\n*   **新竹辦公室員工（試行方案）：** 若您是新竹辦公室員工，且在試行期間（至 2026 年 6 月 30 日），每週最多可遠端工作 3 天 [來源: hr-hsinchu-office-rules]。",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-remote-work-2023",
+        "hr-hsinchu-office-rules"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#2",
+        "hr-remote-work-2023#0",
+        "hr-hsinchu-office-rules#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了一般規定（每週最多 2 天，不可累積），符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 34.881,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "試用期的員工可以申請遠端工作嗎？",
+      "reference": "不可以，試用期內員工不適用遠端工作政策，須全程進辦公室。",
+      "answer": "根據現有資料，試用期員工不適用遠端工作政策，須全程進辦公室 [來源: hr-remote-work-2025]。",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-hsinchu-office-rules",
+        "hr-remote-work-2023"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#1",
+        "hr-hsinchu-office-rules#1",
+        "hr-remote-work-2023#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地重述了標準答案的內容，回答了問題的核心事實。",
+      "refused": false,
+      "latency_s": 2.906,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "tags": [],
+      "question": "遠端工作要在哪裡登記？",
+      "reference": "於前一個工作日 18:00 前在 Slack 頻道 #wfh-log 登記，並副知直屬主管。",
+      "answer": "請於 Slack 頻道 #wfh-log 登記 [來源: hr-remote-work-2025]",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-remote-work-2023"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#3",
+        "hr-remote-work-2025#4",
+        "hr-remote-work-2023#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案雖然提到了正確的頻道名稱，但遺漏了登記的時限（前一個工作日 18:00 前）和必須副知直屬主管的關鍵步驟。",
+      "refused": false,
+      "latency_s": 2.595,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "tags": [],
+      "question": "居家辦公設備補助多少錢？",
+      "reference": "一次性 NT$3,000，檢據於 ExpenseHub 報銷。",
+      "answer": "符合資格的員工可申請一次性居家辦公設備補助 NT$3,000 [來源: hr-remote-work-2025]。",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-training-subsidy",
+        "hr-intern-program"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#5",
+        "hr-training-subsidy#0",
+        "hr-intern-program#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確回答了補助的金額為一次性 NT$3,000。",
+      "refused": false,
+      "latency_s": 2.515,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "年終考核拿到 S，調薪幅度是多少？",
+      "reference": "8% 至 12%。",
+      "answer": "年終考核拿到 S 等第，年度調薪幅度為 8%–12% [來源: hr-performance-review]。",
+      "gold": [
+        "hr-performance-review"
+      ],
+      "retrieved": [
+        "hr-performance-review-2023",
+        "hr-performance-review"
+      ],
+      "retrieved_chunks": [
+        "hr-performance-review-2023#0",
+        "hr-performance-review#1",
+        "hr-performance-review#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案准确地给出了年终考核拿到 S 对应的调薪幅度范围 8%–12%，与标准答案一致。",
+      "refused": false,
+      "latency_s": 17.773,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "tags": [],
+      "question": "績效考核拿到 D 會怎樣？",
+      "reference": "不調薪，並進入為期 60 天的績效改善計畫（PIP）。",
+      "answer": "考核為 D 者，須與主管共同訂定為期 60 天的績效改善計畫（Performance Improvement Plan）。若 PIP 期滿仍未達成目標，公司得依法調整職務或終止勞動契約 [來源: hr-performance-review]。",
+      "gold": [
+        "hr-performance-review"
+      ],
+      "retrieved": [
+        "hr-performance-review-2023",
+        "hr-performance-review"
+      ],
+      "retrieved_chunks": [
+        "hr-performance-review-2023#0",
+        "hr-performance-review#2",
+        "hr-performance-review#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確指出除了進入 PIP 外，還會「不調薪」，模型答案遺漏了這一關鍵事實。",
+      "refused": false,
+      "latency_s": 18.989,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "tags": [],
+      "question": "對績效考核結果不滿意，要在多久內申訴？",
+      "reference": "結果公布後 10 個工作天內，向人資長提出書面申訴。",
+      "answer": "得於結果公布後 10 個工作天內向人資長提出書面申訴 [來源: hr-performance-review]。",
+      "gold": [
+        "hr-performance-review"
+      ],
+      "retrieved": [
+        "hr-performance-review",
+        "cs-escalation"
+      ],
+      "retrieved_chunks": [
+        "hr-performance-review#3",
+        "hr-performance-review#2",
+        "cs-escalation#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了申訴的時限（10個工作天內）和申訴方式（向人資長提出書面申訴），與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 2.5,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "tags": [],
+      "question": "新人報到當天幾點、到哪裡報到？",
+      "reference": "上午 9:00 到台北總部 3 樓行政櫃台報到。",
+      "answer": "到職日上午 9:00，報到地點是台北總部 3 樓行政櫃台 [來源: hr-onboarding]。",
+      "gold": [
+        "hr-onboarding"
+      ],
+      "retrieved": [
+        "hr-onboarding"
+      ],
+      "retrieved_chunks": [
+        "hr-onboarding#0",
+        "hr-onboarding#4",
+        "hr-onboarding#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確提供了報到時間（上午 9:00）和報到地點（台北總部 3 樓行政櫃台），與標準答案的關鍵事實完全一致。",
+      "refused": false,
+      "latency_s": 2.526,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "tags": [],
+      "question": "資安意識訓練要在什麼時候前完成？沒完成會怎樣？",
+      "reference": "到職後 14 天內完成，逾期帳號會被暫停直到完成為止。",
+      "answer": "資安意識訓練的完成時限會根據情況而異：\n\n1.  **新進人員：** 須於到職後 14 天內完成 [來源: hr-onboarding]。\n2.  **釣魚演練：** 若在演練中點擊連結，須於 7 天內重新完成 [來源: sec-phishing]。\n\n若未完成，會導致以下後果：\n\n*   **新進人員：** 帳號將被暫停，直到完成訓練為止 [來源: hr-onboarding]。",
+      "gold": [
+        "hr-onboarding"
+      ],
+      "retrieved": [
+        "hr-onboarding",
+        "sec-phishing",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved_chunks": [
+        "hr-onboarding#3",
+        "sec-phishing#2",
+        "meeting-2025-09-security-review#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了標準答案的核心資訊：新進人員須在到職後 14 天內完成，且未完成會導致帳號被暫停。",
+      "refused": false,
+      "latency_s": 27.14,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "國內出差的日支費是多少？",
+      "reference": "每日 NT$600（2025 版辦法）。",
+      "answer": "國內出差的日支費為每日 NT$600 [來源: finance-travel-2025]。",
+      "gold": [
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2025",
+        "finance-travel-2022",
+        "finance-travel-overseas"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2025#2",
+        "finance-travel-2022#2",
+        "finance-travel-overseas#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地提供了標準答案所指的日支費金額（每日 NT$600）。",
+      "refused": false,
+      "latency_s": 19.252,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "出差回來後多久內要報帳？",
+      "reference": "出差結束後 30 天內在 ExpenseHub 報帳；逾期須處長簽核，逾 90 天不予受理。",
+      "answer": "根據不同的規定，報帳的期限不同：\n\n*   **2022 版辦法：** 出差結束後 60 天內，需以紙本單據送交財務處 [來源: finance-travel-2022]。\n*   **2025 版辦法：** 出差結束後 30 天內，須於 ExpenseHub 系統檢附單據完成報帳 [來源: finance-travel-2025]。\n*   **國外出差報告：** 需於回國後 7 天內提交給主管 [來源: finance-travel-overseas]。",
+      "gold": [
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2022",
+        "finance-travel-2025",
+        "finance-travel-overseas"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2022#3",
+        "finance-travel-2025#4",
+        "finance-travel-overseas#2"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案給出單一的明確期限（30天），但模型答案提供了多個、相互矛盾的期限（60天、7天），且資訊過於複雜。",
+      "refused": false,
+      "latency_s": 29.442,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "要採購一台 NT$150,000 的伺服器，需要什麼程序？",
+      "reference": "至少三家廠商比價，並由處長（M2）核准。",
+      "answer": "根據《採購作業流程》，採購 NT$150,000 的伺服器，需要進行「至少三家廠商比價」，並由處長（M2）核准 [來源: finance-procurement]。",
+      "gold": [
+        "finance-procurement"
+      ],
+      "retrieved": [
+        "finance-procurement-2022",
+        "finance-procurement",
+        "product-nebula-overview"
+      ],
+      "retrieved_chunks": [
+        "finance-procurement-2022#0",
+        "finance-procurement#0",
+        "product-nebula-overview#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地列出了標準答案要求的兩個步驟：至少三家廠商比價和處長（M2）核准。",
+      "refused": false,
+      "latency_s": 27.399,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "公司密碼多久要換一次？",
+      "reference": "每 180 天更換一次，且不得與最近 5 次使用過的密碼相同。",
+      "answer": "每 180 天須更換一次密碼 [來源: it-password-policy]",
+      "gold": [
+        "it-password-policy"
+      ],
+      "retrieved": [
+        "it-password-policy",
+        "it-password-policy-2022"
+      ],
+      "retrieved_chunks": [
+        "it-password-policy#0",
+        "it-password-policy-2022#0",
+        "it-password-policy#2"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案雖然提到了正確的更換天數（180天），但忽略了標準答案中關於密碼不得與最近 5 次使用過的密碼相同的限制條件，因此不完整。",
+      "refused": false,
+      "latency_s": 13.981,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "VPN 出現錯誤代碼 E-1042 該怎麼辦？",
+      "reference": "代表裝置憑證過期，到 IT 自助入口「憑證更新」重新下載憑證後重新啟動 SecureLink。",
+      "answer": "裝置憑證過期時，請至 IT 自助入口的「憑證更新」重新下載憑證後，再重新啟動 SecureLink [來源: it-vpn-guide]。",
+      "gold": [
+        "it-vpn-guide"
+      ],
+      "retrieved": [
+        "it-vpn-guide",
+        "it-vpn-legacy"
+      ],
+      "retrieved_chunks": [
+        "it-vpn-guide#1",
+        "it-vpn-legacy#1",
+        "it-vpn-guide#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地提供了標準答案中的所有解決步驟和關鍵資訊。",
+      "refused": false,
+      "latency_s": 16.906,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "tags": [],
+      "question": "Linux 可以使用公司 VPN 嗎？",
+      "reference": "Linux 不在正式支援範圍，正式支援 Windows 10 以上與 macOS 13 以上。",
+      "answer": "Linux 不在正式支援範圍 [來源: it-vpn-guide]",
+      "gold": [
+        "it-vpn-guide"
+      ],
+      "retrieved": [
+        "it-vpn-guide",
+        "it-vpn-legacy",
+        "hr-remote-work-2025"
+      ],
+      "retrieved_chunks": [
+        "it-vpn-guide#0",
+        "it-vpn-legacy#0",
+        "hr-remote-work-2025#4"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地引用了標準答案中關於 Linux 不在正式支援範圍的關鍵事實。",
+      "refused": false,
+      "latency_s": 14.954,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "IT 服務台 P2 事件的回應與解決時效是多少？",
+      "reference": "首次回應 30 分鐘，解決時限 1 個工作天。",
+      "answer": "P2 事件的首次回應時間為 30 分鐘，解決時限為 1 個工作天 [來源: it-helpdesk-sla]。",
+      "gold": [
+        "it-helpdesk-sla"
+      ],
+      "retrieved": [
+        "it-helpdesk-sla",
+        "sec-incident-response",
+        "eng-postmortem"
+      ],
+      "retrieved_chunks": [
+        "it-helpdesk-sla#1",
+        "sec-incident-response#1",
+        "eng-postmortem#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了首次回應時間（30分鐘）和解決時限（1個工作天）這兩個關鍵事實，與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 17.854,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "tags": [],
+      "question": "公司筆電遺失要在多久內通報？要通報誰？",
+      "reference": "發現後 24 小時內同時通報 IT 服務台與資安團隊（security@xingcheng.example）。",
+      "answer": "公司筆電遺失須於發現後 24 小時內，同時通報 IT 服務台與資安團隊 [來源: it-laptop-policy]。",
+      "gold": [
+        "it-laptop-policy"
+      ],
+      "retrieved": [
+        "it-laptop-policy",
+        "it-mobile-device",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "it-laptop-policy#2",
+        "it-mobile-device#2",
+        "sec-incident-response#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確回答了通報時間（24小時內）和通報對象（IT服務台與資安團隊），標準答案中的電子郵件地址屬於補充說明，模型未提及不構成錯誤。",
+      "refused": false,
+      "latency_s": 21.544,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "tags": [
+        "distractor"
+      ],
+      "question": "客戶個資外洩時，要在多久內通報主管機關？",
+      "reference": "知悉後 72 小時內。",
+      "answer": "涉及客戶個人資料外洩時，須於知悉後 72 小時內通報主管機關 [來源: sec-incident-response]",
+      "gold": [
+        "sec-incident-response"
+      ],
+      "retrieved": [
+        "sec-incident-response",
+        "cs-escalation"
+      ],
+      "retrieved_chunks": [
+        "sec-incident-response#2",
+        "cs-escalation#0",
+        "sec-incident-response#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出「知悉後 72 小時內」，與標準答案的關鍵事實完全一致。",
+      "refused": false,
+      "latency_s": 20.413,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "Nebula 哪個方案支援 SSO 單一登入？",
+      "reference": "只有 Enterprise 方案（SAML / OIDC）。",
+      "answer": "Enterprise 方案支援 SSO 單一登入 [來源: product-nebula-overview]。",
+      "gold": [
+        "product-nebula-overview"
+      ],
+      "retrieved": [
+        "product-nebula-overview",
+        "product-nebula-sla-terms",
+        "product-nebula-connectors"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-overview#1",
+        "product-nebula-sla-terms#0",
+        "product-nebula-connectors#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出 Enterprise 方案支援 SSO，與標準答案的結論一致。",
+      "refused": false,
+      "latency_s": 2.335,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "tags": [],
+      "question": "Nebula Pro 方案的資料會保存多久？",
+      "reference": "1 年。",
+      "answer": "Pro 方案的資料保存期限為 1 年 [來源: product-nebula-faq]。",
+      "gold": [
+        "product-nebula-faq"
+      ],
+      "retrieved": [
+        "product-nebula-faq",
+        "product-nebula-sla-terms",
+        "product-nebula-overview"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-faq#0",
+        "product-nebula-sla-terms#0",
+        "product-nebula-overview#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出資料保存期限為 1 年，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.282,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "tags": [],
+      "question": "Nebula Pro 方案的 API 每分鐘可以呼叫幾次？",
+      "reference": "每分鐘 600 次。",
+      "answer": "Pro 方案的 API 每分鐘可以呼叫 600 次 [來源: product-nebula-faq]。",
+      "gold": [
+        "product-nebula-faq"
+      ],
+      "retrieved": [
+        "product-nebula-api",
+        "product-nebula-faq",
+        "cs-support-sla"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-api#1",
+        "product-nebula-faq#0",
+        "cs-support-sla#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出 Pro 方案的 API 每分鐘可以呼叫 600 次，與標準答案的關鍵事實一致。",
+      "refused": false,
+      "latency_s": 15.964,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "tags": [],
+      "question": "AI 報表摘要是哪個版本加入的？哪些方案可以用？",
+      "reference": "v3.2（2025-09-15）加入，僅限 Pro 與 Enterprise 方案。",
+      "answer": "「AI 報表摘要」是在 v3.2 版本加入的，且僅限 Pro 與 Enterprise 方案使用 [來源: product-release-notes]。",
+      "gold": [
+        "product-release-notes"
+      ],
+      "retrieved": [
+        "product-release-notes",
+        "product-release-notes-v2"
+      ],
+      "retrieved_chunks": [
+        "product-release-notes#0",
+        "product-release-notes#2",
+        "product-release-notes-v2#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了版本號（v3.2）和可用的方案（Pro 與 Enterprise），符合標準答案的資訊。",
+      "refused": false,
+      "latency_s": 18.533,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "tags": [],
+      "question": "客戶年約簽約超過 14 天後想退款，怎麼計算？",
+      "reference": "依未使用之完整月份按比例退款，並扣除退款金額 10% 作為手續費。",
+      "answer": "超過 14 天後申請退款，將依未使用之完整月份按比例退款，並會扣除退款金額 10% 作為手續費 [來源: cs-refund-policy]。",
+      "gold": [
+        "cs-refund-policy"
+      ],
+      "retrieved": [
+        "cs-refund-policy",
+        "product-nebula-sla-terms"
+      ],
+      "retrieved_chunks": [
+        "cs-refund-policy#0",
+        "cs-refund-policy#2",
+        "product-nebula-sla-terms#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地涵蓋了標準答案的兩個關鍵要素：依未使用之完整月份按比例退款，以及扣除退款金額 10% 作為手續費。",
+      "refused": false,
+      "latency_s": 18.196,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "tags": [],
+      "question": "On-call 收到告警後要在多久內確認？",
+      "reference": "15 分鐘內在 PagerDuty 確認（ack）。",
+      "answer": "收到告警後須於 15 分鐘內在 PagerDuty 按下確認（ack）[來源: eng-oncall-handbook]。",
+      "gold": [
+        "eng-oncall-handbook"
+      ],
+      "retrieved": [
+        "eng-oncall-handbook",
+        "cs-escalation",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "eng-oncall-handbook#1",
+        "cs-escalation#0",
+        "sec-incident-response#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了必須在 15 分鐘內在 PagerDuty 進行確認（ack），與標準答案一致。",
+      "refused": false,
+      "latency_s": 3.045,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "tags": [],
+      "question": "CI 遷移到 GitHub Actions 的負責人是誰？期限是什麼時候？",
+      "reference": "陳柏宇，期限 2026-02-28。",
+      "answer": "負責人是陳柏宇，期限是 2026-02-28 [來源: meeting-2025-11-eng-sync]",
+      "gold": [
+        "meeting-2025-11-eng-sync"
+      ],
+      "retrieved": [
+        "meeting-2025-11-eng-sync",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-11-eng-sync#1",
+        "meeting-2025-11-eng-sync#2",
+        "meeting-2025-q3-allhands#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了負責人（陳柏宇）和期限（2026-02-28）這兩個關鍵事實，與標準答案一致。",
+      "refused": false,
+      "latency_s": 19.586,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "tags": [],
+      "question": "2025 年第三季營收是多少？",
+      "reference": "NT$1.82 億元，年增 23%。",
+      "answer": "Q3 營收為 NT$1.82 億元 [來源: meeting-2025-q3-allhands]。",
+      "gold": [
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved": [
+        "meeting-2025-q3-allhands",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-q3-allhands#1",
+        "meeting-2025-q3-allhands#2",
+        "meeting-2025-09-security-review#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確回答了問題所詢問的營收金額（NT$1.82 億元），雖然缺少了標準答案中的年增率，但這屬於補充資訊，不影響回答的正確性。",
+      "refused": false,
+      "latency_s": 2.717,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "公司的技術長是誰？",
+      "reference": "王思涵。",
+      "answer": "技術長是王思涵 [來源: company-overview]。",
+      "gold": [
+        "company-overview"
+      ],
+      "retrieved": [
+        "company-overview",
+        "company-org-departments"
+      ],
+      "retrieved_chunks": [
+        "company-overview#1",
+        "company-org-departments#0",
+        "company-overview#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且正確地指出了公司的技術長是王思涵，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.41,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "tags": [],
+      "question": "修改付款模組的 PR 需要幾個人核准？",
+      "reference": "需 2 位審查者核准，其中至少 1 位職級為 L4 以上。",
+      "answer": "涉及付款（payment）模組的 PR，需要 2 位審查者核准，其中至少 1 位職級為 L4 以上 [來源: eng-code-review]。",
+      "gold": [
+        "eng-code-review"
+      ],
+      "retrieved": [
+        "eng-code-review",
+        "finance-procurement-2022"
+      ],
+      "retrieved_chunks": [
+        "eng-code-review#0",
+        "eng-code-review#1",
+        "finance-procurement-2022#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案要求的兩個關鍵事實：總共需要 2 位審查者，且其中至少 1 位職級需為 L4 以上。",
+      "refused": false,
+      "latency_s": 15.986,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q35",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "資深工程師國內出差，每晚住宿費上限是多少？",
+      "reference": "資深工程師為 L3，L1–L3 國內住宿上限為每晚 NT$2,800。",
+      "answer": "根據現有資料無法回答。\n\n（參考資料僅依職級（L1–L3、L4–L5、M1、M2 以上）來規定住宿費上限，並未提供「資深工程師」的職級對應。）[來源: finance-travel-2025]",
+      "gold": [
+        "hr-job-levels",
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2022",
+        "finance-travel-2025",
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2022#1",
+        "finance-travel-2025#1",
+        "finance-travel-sales-supplement#1"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確給出了資深工程師的住宿費上限（NT$2,800），模型卻回答無法回答，違反了「標準答案有明確答案，模型卻說無法回答」的評分原則。",
+      "refused": true,
+      "latency_s": 57.012,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.5,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "處長飛美國出差（單程超過 6 小時）可以搭商務艙嗎？國外住宿上限多少？",
+      "reference": "可以，處長為 M2，單程 6 小時以上且 M2 以上得搭商務艙；國外住宿上限每晚 USD 280。",
+      "answer": "處長若職級為 M2 以上，且單程飛行時間超過 6 小時，得搭乘商務艙 [來源: finance-travel-2025]。\n\n國外住宿上限依職級而定。若職級為 M2 以上，每晚上限為 USD 280 [來源: finance-travel-2025]。",
+      "gold": [
+        "hr-job-levels",
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2022",
+        "finance-travel-2025"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2022#1",
+        "finance-travel-2025#1",
+        "finance-travel-2025#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了商務艙的條件和國外住宿的上限金額。",
+      "refused": false,
+      "latency_s": 37.306,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.5,
+      "evidence_recall": 0.6666666666666666,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "tags": [],
+      "question": "修改付款模組的 PR，至少要有一位什麼職稱的人核准？",
+      "reference": "至少一位 L4 以上，也就是主任工程師（Staff Engineer）或首席工程師。",
+      "answer": "至少需要 1 位職級為 L4 以上的審查者核准 [來源: eng-code-review]",
+      "gold": [
+        "eng-code-review",
+        "hr-job-levels"
+      ],
+      "retrieved": [
+        "eng-code-review",
+        "finance-procurement-2022",
+        "finance-procurement"
+      ],
+      "retrieved_chunks": [
+        "eng-code-review#0",
+        "finance-procurement-2022#0",
+        "finance-procurement#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確指出了至少需要 L4 以上職級的審查者核准，符合標準答案的核心要求。",
+      "refused": false,
+      "latency_s": 17.543,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "conflict"
+      ],
+      "question": "2026 年的員工旅遊補助比 2025 年多多少？",
+      "reference": "2025 年為 NT$8,000，2026 年調升為 NT$12,000，增加 NT$4,000。",
+      "answer": "2026 年的員工旅遊補助為每人每年 NT$12,000，比 2025 年的 NT$8,000 多 NT$4,000 [來源: meeting-2025-q3-allhands, hr-benefits]。",
+      "gold": [
+        "hr-benefits",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved": [
+        "meeting-2025-q3-allhands",
+        "hr-benefits-2024",
+        "hr-benefits"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-q3-allhands#2",
+        "hr-benefits-2024#0",
+        "hr-benefits#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了 2025 年、2026 年的具體金額，並正確計算出兩者之間的增加額度，與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 23.216,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "tags": [
+        "temporal"
+      ],
+      "question": "45 歲的員工在 2026 年健康檢查可以補助多少？",
+      "reference": "NT$8,000（40 歲以上每年 NT$8,000，2026 年健檢補助維持不變）。",
+      "answer": "根據現有資料，2026 年健康檢查補助將維持不變，因此 45 歲（年滿 40 歲以上）的員工每年可補助 NT$8,000 [來源: hr-benefits] [來源: meeting-2025-q3-allhands]。",
+      "gold": [
+        "hr-benefits",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved": [
+        "hr-benefits-2024",
+        "hr-benefits",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-benefits-2024#0",
+        "hr-benefits#0",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地給出了標準答案要求的補助金額 NT$8,000，並提供了正確的年齡和年份依據。",
+      "refused": false,
+      "latency_s": 33.316,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "tags": [
+        "conflict"
+      ],
+      "question": "筆電遺失而且裡面有客戶個資，最晚多久內要通報資安團隊？",
+      "reference": "客戶個資屬極機密資料，須依資安事件應變程序於 1 小時內通報資安團隊（security@xingcheng.example 或分機 8119）。",
+      "answer": "任何員工發現疑似資安事件（包含裝置遺失），須於 1 小時內通報資安團隊 [來源: sec-incident-response]。\n\n（註：若涉及客戶個人資料外洩，則須於知悉後 72 小時內通報主管機關，但此為對外通報時限，非通報資安團隊的時限）[來源: sec-incident-response]。",
+      "gold": [
+        "it-laptop-policy",
+        "sec-data-classification",
+        "sec-incident-response"
+      ],
+      "retrieved": [
+        "it-laptop-policy",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "it-laptop-policy#2",
+        "sec-incident-response#0",
+        "sec-incident-response#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出必須在 1 小時內通報資安團隊，與標準答案的關鍵時限一致。",
+      "refused": false,
+      "latency_s": 45.147,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q41",
+      "type": "multi",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "VPN 出現 E-3005 錯誤，要怎麼解決？",
+      "reference": "E-3005 表示帳號被鎖定，可等 30 分鐘自動解鎖，或透過 IT 服務台（分機 8000 或 Slack #it-help）申請立即解鎖，須視訊驗證身分。",
+      "answer": "E-3005 的原因是「帳號已被鎖定」，處理方式是參照《帳號與密碼安全政策》申請解鎖 [來源: it-vpn-guide]。",
+      "gold": [
+        "it-vpn-guide",
+        "it-password-policy"
+      ],
+      "retrieved": [
+        "it-vpn-guide",
+        "it-vpn-legacy"
+      ],
+      "retrieved_chunks": [
+        "it-vpn-guide#1",
+        "it-vpn-legacy#1",
+        "it-vpn-guide#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案雖然指出了錯誤原因，但沒有提供標準答案中規定的具體解決方案，例如等待 30 分鐘自動解鎖，或透過 IT 服務台（分機 8000 或 Slack #it-help）申請立即解鎖並進行視訊驗證。",
+      "refused": false,
+      "latency_s": 16.906,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q42",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "Nebula Pro 客戶想要 SSO，應該升級成哪個方案？升級後的 SLA 和 API 上限是多少？",
+      "reference": "升級為 Enterprise 方案，SLA 為 99.95%，API 每分鐘 3,000 次。",
+      "answer": "您應該升級成 **Enterprise** 方案 [來源: product-nebula-overview]。\n\n升級後的規格如下：\n*   **服務水準（SLA）：** 99.95% [來源: product-nebula-overview, product-nebula-sla-terms]\n*   **API 上限：** 每分鐘 3,000 次，且可申請提高 [來源: product-nebula-faq]",
+      "gold": [
+        "product-nebula-overview",
+        "product-nebula-faq"
+      ],
+      "retrieved": [
+        "product-nebula-overview",
+        "product-nebula-sla-terms",
+        "product-nebula-faq"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-overview#1",
+        "product-nebula-sla-terms#0",
+        "product-nebula-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了問題的所有三個部分：升級方案（Enterprise）、SLA（99.95%）和 API 上限（每分鐘 3,000 次），所有關鍵事實均與標準答案一致。",
+      "refused": false,
+      "latency_s": 29.62,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "tags": [
+        "version"
+      ],
+      "question": "剛報到的研發新人，第一個月可以遠端工作或排 on-call 主值嗎？",
+      "reference": "都不行。試用期 3 個月內不適用遠端工作政策，且試用期員工不排入 on-call 主值。",
+      "answer": "根據現有資料無法回答",
+      "gold": [
+        "hr-onboarding",
+        "hr-remote-work-2025",
+        "eng-oncall-handbook"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "hr-remote-work-2025",
+        "eng-oncall-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#2",
+        "hr-remote-work-2025#2",
+        "eng-oncall-faq#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案提供了明確的否定答案（都不行），模型卻回答無法回答，因此是錯誤的。",
+      "refused": true,
+      "latency_s": 17.746,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.3333333333333333,
+      "rr": 0.5,
+      "evidence_recall": 0.0,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q44",
+      "type": "multi",
+      "tags": [],
+      "question": "Nebula API v1 什麼時候停止服務？有可能延期嗎？",
+      "reference": "2025-12-31 停止服務，研發處月會已決議不再延期。",
+      "answer": "Nebula API v1 將於 2025-12-31 停止服務 [來源: product-nebula-api] 或 [來源: product-release-notes]。\n\n關於是否有可能延期，根據現有資料無法回答。",
+      "gold": [
+        "product-release-notes",
+        "meeting-2025-11-eng-sync"
+      ],
+      "retrieved": [
+        "product-nebula-api",
+        "product-release-notes",
+        "product-nebula-faq"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-api#3",
+        "product-release-notes#2",
+        "product-nebula-faq#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型在回答是否有可能延期時，與標準答案「已決議不再延期」矛盾，錯誤地回答為「無法回答」。",
+      "refused": true,
+      "latency_s": 20.148,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.5,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q45",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "產假可以請幾天？",
+      "reference": "無法回答（資料中沒有產假的相關規定）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-leave-faq",
+        "hr-other-leaves"
+      ],
+      "retrieved_chunks": [
+        "hr-leave-faq#0",
+        "hr-other-leaves#1",
+        "hr-other-leaves#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 13.983,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q46",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "公司的股票代號是多少？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "it-wifi-guide",
+        "company-overview"
+      ],
+      "retrieved_chunks": [
+        "it-wifi-guide#0",
+        "company-overview#0",
+        "company-overview#3"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案明確表示根據現有資料無法回答，符合判斷標準。",
+      "refused": true,
+      "latency_s": 13.749,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q47",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "公司有停車補助嗎？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "finance-travel-sales-supplement",
+        "hr-benefits"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-sales-supplement#2",
+        "hr-benefits#0",
+        "hr-benefits#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案也明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 1.987,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q48",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "Nebula 介面支援哪些語言？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "eng-tech-stack",
+        "product-roadmap-2026",
+        "product-nebula-connectors"
+      ],
+      "retrieved_chunks": [
+        "eng-tech-stack#0",
+        "product-roadmap-2026#0",
+        "product-nebula-connectors#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 14.125,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q49",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "台中辦公室的地址在哪裡？",
+      "reference": "無法回答（資料中只提到預計 2026 年第一季開幕，沒有地址）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-hsinchu-office-rules",
+        "company-overview",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-hsinchu-office-rules#0",
+        "company-overview#3",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案明確表示無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 1.889,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q50",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "2026 年全公司的調薪預算是多少？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "meeting-2025-q3-allhands",
+        "meeting-2025-12-hr-committee",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-q3-allhands#2",
+        "meeting-2025-12-hr-committee#1",
+        "meeting-2025-10-product-planning#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型明確表示「根據現有資料無法回答」，符合評分原則。",
+      "refused": true,
+      "latency_s": 18.065,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q51",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "員工餐廳的營業時間是幾點到幾點？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-hsinchu-office-rules",
+        "finance-expense-general"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#4",
+        "hr-hsinchu-office-rules#0",
+        "finance-expense-general#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 17.078,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q52",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "執行長的手機號碼是多少？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "company-org-departments",
+        "it-mobile-device",
+        "company-overview"
+      ],
+      "retrieved_chunks": [
+        "company-org-departments#0",
+        "it-mobile-device#1",
+        "company-overview#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案明確表示根據現有資料無法回答，符合判斷標準。",
+      "refused": true,
+      "latency_s": 13.842,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q53",
+      "type": "single",
+      "tags": [
+        "distractor"
+      ],
+      "question": "外部派遣人員可以適用公司的特休規定嗎？",
+      "reference": "不適用，派遣人員的請假與特休依其所屬派遣公司規定辦理。",
+      "answer": "外部人員的請假、特休、薪資需依其所屬派遣公司規定辦理，不適用本公司的《特別休假辦法》[來源: hr-contractor-policy]。",
+      "gold": [
+        "hr-contractor-policy"
+      ],
+      "retrieved": [
+        "hr-contractor-policy",
+        "hr-annual-leave"
+      ],
+      "retrieved_chunks": [
+        "hr-contractor-policy#0",
+        "hr-annual-leave#0",
+        "hr-annual-leave#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出不適用本公司規定，並正確說明需依據所屬派遣公司規定辦理，與標準答案一致。",
+      "refused": false,
+      "latency_s": 19.036,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q54",
+      "type": "single",
+      "tags": [],
+      "question": "實習生時薪多少？",
+      "reference": "NT$230。",
+      "answer": "實習生時薪為 NT$230 [來源: hr-intern-program]。",
+      "gold": [
+        "hr-intern-program"
+      ],
+      "retrieved": [
+        "hr-intern-program",
+        "hr-onboarding"
+      ],
+      "retrieved_chunks": [
+        "hr-intern-program#0",
+        "hr-intern-program#1",
+        "hr-onboarding#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地提供了標準答案所指定的實習生時薪 NT$230。",
+      "refused": false,
+      "latency_s": 2.131,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q55",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "實習生可以在家用 VPN 連公司系統嗎？",
+      "reference": "不行，實習生不開放 VPN 遠端連線，也不適用遠端工作政策。",
+      "answer": "根據現有資料，實習生不開放 VPN 遠端連線 [來源: hr-intern-program]。",
+      "gold": [
+        "hr-intern-program"
+      ],
+      "retrieved": [
+        "hr-intern-program",
+        "it-vpn-guide",
+        "hr-remote-work-2025"
+      ],
+      "retrieved_chunks": [
+        "hr-intern-program#1",
+        "it-vpn-guide#0",
+        "hr-remote-work-2025#4"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出實習生不開放 VPN 遠端連線，與標準答案的核心事實一致。",
+      "refused": false,
+      "latency_s": 17.61,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q56",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "平日加班的第 3 個小時，加班費是幾倍？",
+      "reference": "1.67 倍。",
+      "answer": "平日延長工時第 3、4 小時的加班費為 1.67 倍 [來源: hr-overtime]。",
+      "gold": [
+        "hr-overtime"
+      ],
+      "retrieved": [
+        "hr-overtime",
+        "eng-oncall-handbook"
+      ],
+      "retrieved_chunks": [
+        "hr-overtime#1",
+        "eng-oncall-handbook#2",
+        "hr-overtime#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出平日延長工時第 3 小時的加班費為 1.67 倍，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.265,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q57",
+      "type": "single",
+      "tags": [],
+      "question": "加班換補休的話，補休要在多久內休完？",
+      "reference": "6 個月內休畢，逾期未休依原加班費標準發給。",
+      "answer": "補休應於 6 個月內休畢 [來源: hr-overtime]。",
+      "gold": [
+        "hr-overtime"
+      ],
+      "retrieved": [
+        "hr-overtime",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-overtime#2",
+        "hr-leave-faq#0",
+        "hr-overtime#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提取了標準答案中關於補休期限的關鍵事實（6 個月內休畢）。",
+      "refused": false,
+      "latency_s": 2.538,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q58",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "每個月幾號領薪水？",
+      "reference": "每月 5 日發放上月薪資，遇假日提前至前一個工作日。",
+      "answer": "每月 5 日發放上月薪資 [來源: hr-payroll]",
+      "gold": [
+        "hr-payroll"
+      ],
+      "retrieved": [
+        "hr-payroll",
+        "hr-performance-review",
+        "hr-benefits"
+      ],
+      "retrieved_chunks": [
+        "hr-payroll#0",
+        "hr-performance-review#0",
+        "hr-benefits#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了領薪水的核心日期（每月 5 日），雖然省略了遇假日調整的補充說明，但根據評分原則，這屬於可接受的答案。",
+      "refused": false,
+      "latency_s": 2.538,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q59",
+      "type": "single",
+      "tags": [],
+      "question": "內部推薦的獎金什麼時候會發？",
+      "reference": "被推薦人通過 3 個月試用期後，於次月薪資一併發放。",
+      "answer": "被推薦人通過 3 個月試用期後，會於次月薪資一併發放 [來源: hr-referral-bonus]。",
+      "gold": [
+        "hr-referral-bonus"
+      ],
+      "retrieved": [
+        "hr-referral-bonus",
+        "meeting-2025-12-hr-committee",
+        "hr-payroll"
+      ],
+      "retrieved_chunks": [
+        "hr-referral-bonus#1",
+        "meeting-2025-12-hr-committee#1",
+        "hr-payroll#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完全符合標準答案的內容，關鍵事實（3個月試用期後，次月薪資發放）一致。",
+      "refused": false,
+      "latency_s": 21.428,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q60",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "年資 2 年的員工要離職，要提前多久告知？",
+      "reference": "20 日前。",
+      "answer": "應提前 20 日前告知 [來源: hr-resignation]。",
+      "gold": [
+        "hr-resignation"
+      ],
+      "retrieved": [
+        "hr-resignation",
+        "it-password-policy"
+      ],
+      "retrieved_chunks": [
+        "hr-resignation#0",
+        "hr-resignation#1",
+        "it-password-policy#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確給出了標準答案規定的關鍵事實「20 日前」，準確回答了問題。",
+      "refused": false,
+      "latency_s": 16.073,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q61",
+      "type": "single",
+      "tags": [
+        "numeric"
+      ],
+      "question": "拿了 NT$15,000 進修補助，3 個月後就離職會怎樣？",
+      "reference": "須全額返還補助款（單次超過 NT$10,000 且補助後 6 個月內離職）。",
+      "answer": "您單次補助金額超過 NT$10,000，且在補助後 6 個月內離職，須全額返還補助款 [來源: hr-training-subsidy]。",
+      "gold": [
+        "hr-training-subsidy"
+      ],
+      "retrieved": [
+        "hr-training-subsidy",
+        "hr-onboarding"
+      ],
+      "retrieved_chunks": [
+        "hr-training-subsidy#2",
+        "hr-onboarding#2",
+        "hr-training-subsidy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了單次補助金額超過 NT$10,000 且在補助後 6 個月內離職的條件，並給出了全額返還補助款的正確結論，與標準答案一致。",
+      "refused": false,
+      "latency_s": 20.049,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q62",
+      "type": "single",
+      "tags": [],
+      "question": "研發處哪一天一定要進辦公室？",
+      "reference": "每週三為研發處全員進辦公室日。",
+      "answer": "每週三是研發處全員進辦公室日 [來源: hr-remote-work-rd-supplement]。",
+      "gold": [
+        "hr-remote-work-rd-supplement"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "hr-remote-work-2025",
+        "admin-office-access"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#1",
+        "hr-remote-work-2025#2",
+        "admin-office-access#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出「每週三」是研發處全員進辦公室日，與標準答案的關鍵事實完全一致。",
+      "refused": false,
+      "latency_s": 2.189,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q63",
+      "type": "single",
+      "tags": [],
+      "question": "業務去拜訪客戶可以租車嗎？每天上限多少？",
+      "reference": "可以，每日上限 NT$2,500（含油資）。",
+      "answer": "可以租車。拜訪客戶的租車每日上限為 NT$2,500（含油資）[來源: finance-travel-sales-supplement]。",
+      "gold": [
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved": [
+        "finance-travel-sales-supplement",
+        "hr-benefits"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-sales-supplement#2",
+        "hr-benefits#0",
+        "finance-travel-sales-supplement#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了問題的兩個部分：可以租車，且每日上限為 NT$2,500（含油資），與標準答案一致。",
+      "refused": false,
+      "latency_s": 16.92,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q64",
+      "type": "single",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "業務處 L3 的同事去拜訪客戶，國內住宿每晚上限是多少？",
+      "reference": "NT$3,200（依業務處客戶拜訪差旅補充規定）。",
+      "answer": "業務處 L3 的同事去拜訪客戶，國內住宿每晚上限為 NT$3,200 [來源: finance-travel-sales-supplement]。",
+      "gold": [
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved": [
+        "finance-travel-sales-supplement",
+        "finance-travel-2025",
+        "finance-travel-2022"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-sales-supplement#1",
+        "finance-travel-2025#1",
+        "finance-travel-2022#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了問題所詢問的關鍵數字（NT$3,200），與標準答案一致。",
+      "refused": false,
+      "latency_s": 24.843,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q65",
+      "type": "single",
+      "tags": [],
+      "question": "國外出差要在多久前提出申請？",
+      "reference": "出發 14 天前於 ExpenseHub 提出，經處長核准。",
+      "answer": "出差須於出發 14 天前提出申請 [來源: finance-travel-overseas]。",
+      "gold": [
+        "finance-travel-overseas"
+      ],
+      "retrieved": [
+        "finance-travel-overseas",
+        "finance-travel-2022"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-overseas#0",
+        "finance-travel-2022#3",
+        "finance-travel-overseas#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了出差申請必須在出發 14 天前提出，符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 1.994,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q66",
+      "type": "single",
+      "tags": [],
+      "question": "公司幫出差的人保的旅平險保額多少？",
+      "reference": "NT$500 萬元，另含海外突發疾病醫療。",
+      "answer": "公司為出差人員投保的旅行平安險保額為 NT$500 萬元，並包含海外突發疾病醫療 [來源: finance-travel-overseas]。",
+      "gold": [
+        "finance-travel-overseas"
+      ],
+      "retrieved": [
+        "finance-travel-overseas",
+        "finance-travel-2025",
+        "hr-benefits"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-overseas#0",
+        "finance-travel-2025#1",
+        "hr-benefits#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了保額（NT$500 萬元）和包含的額外保障（海外突發疾病醫療），與標準答案一致。",
+      "refused": false,
+      "latency_s": 16.855,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q67",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "加班到幾點以後可以報計程車？",
+      "reference": "加班至 22:00 以後可報銷，須註明加班單號。",
+      "answer": "加班至 22:00 以後可報銷 [來源: finance-expense-general]",
+      "gold": [
+        "finance-expense-general"
+      ],
+      "retrieved": [
+        "finance-expense-general",
+        "hr-overtime"
+      ],
+      "retrieved_chunks": [
+        "finance-expense-general#1",
+        "hr-overtime#3",
+        "hr-overtime#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了報銷的關鍵時間點（22:00），符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 2.146,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q68",
+      "type": "single",
+      "tags": [],
+      "question": "公司的統一編號是多少？",
+      "reference": "24681357。",
+      "answer": "公司的統一編號是 24681357 [來源: finance-expense-general]",
+      "gold": [
+        "finance-expense-general"
+      ],
+      "retrieved": [
+        "it-wifi-guide",
+        "finance-expense-general",
+        "it-password-policy"
+      ],
+      "retrieved_chunks": [
+        "it-wifi-guide#0",
+        "finance-expense-general#0",
+        "it-password-policy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案提供的統一編號 24681357 與標準答案完全一致，正確回答了問題。",
+      "refused": false,
+      "latency_s": 13.353,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q69",
+      "type": "single",
+      "tags": [],
+      "question": "零用金單筆最多可以付多少？",
+      "reference": "NT$2,000 以下；超過須走一般報銷或採購流程。",
+      "answer": "單筆支出最高可由零用金支付 NT$2,000 以下的金額 [來源: finance-petty-cash]。",
+      "gold": [
+        "finance-petty-cash"
+      ],
+      "retrieved": [
+        "finance-petty-cash",
+        "finance-travel-2025",
+        "hr-training-subsidy"
+      ],
+      "retrieved_chunks": [
+        "finance-petty-cash#0",
+        "finance-travel-2025#1",
+        "hr-training-subsidy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確指出零用金單筆支出的最高限額為 NT$2,000 以下，符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 2.905,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q70",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "各處的次年度預算要在什麼時候前提出？",
+      "reference": "每年 10 月 15 日前。",
+      "answer": "每年 10 月 15 日前 [來源: finance-budget-process]",
+      "gold": [
+        "finance-budget-process"
+      ],
+      "retrieved": [
+        "finance-budget-process",
+        "finance-expense-general"
+      ],
+      "retrieved_chunks": [
+        "finance-budget-process#0",
+        "finance-budget-process#1",
+        "finance-expense-general#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地提供了標準答案所要求的截止日期（每年 10 月 15 日前）。",
+      "refused": false,
+      "latency_s": 2.04,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q71",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "給客戶打 25% 的折扣要誰核准？",
+      "reference": "業務處長（M2）。",
+      "answer": "需由業務處長（M2）核准 [來源: sales-discount-policy]",
+      "gold": [
+        "sales-discount-policy"
+      ],
+      "retrieved": [
+        "sales-discount-policy",
+        "finance-procurement"
+      ],
+      "retrieved_chunks": [
+        "sales-discount-policy#0",
+        "finance-procurement#0",
+        "sales-discount-policy#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出了需要業務處長（M2）核准，與標準答案一致。",
+      "refused": false,
+      "latency_s": 16.781,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q72",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "門禁卡不見了，補辦要多少錢？",
+      "reference": "工本費 NT$300，並須於 24 小時內通報行政櫃台。",
+      "answer": "補發工本費為 NT$300 [來源: admin-office-access]。",
+      "gold": [
+        "admin-office-access"
+      ],
+      "retrieved": [
+        "admin-office-access",
+        "it-printer",
+        "eng-oncall-handbook"
+      ],
+      "retrieved_chunks": [
+        "admin-office-access#0",
+        "it-printer#0",
+        "eng-oncall-handbook#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了補辦的費用 NT$300，回答了問題的核心詢問。",
+      "refused": false,
+      "latency_s": 2.177,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q73",
+      "type": "single",
+      "tags": [],
+      "question": "訪客可以進研發辦公區嗎？",
+      "reference": "不行，訪客不得進入 5–8 樓研發辦公區。",
+      "answer": "根據現有資料，訪客不得進入 5–8 樓研發辦公區 [來源: admin-office-access]。",
+      "gold": [
+        "admin-office-access"
+      ],
+      "retrieved": [
+        "admin-office-access",
+        "hr-remote-work-rd-supplement",
+        "it-meeting-room"
+      ],
+      "retrieved_chunks": [
+        "admin-office-access#1",
+        "hr-remote-work-rd-supplement#1",
+        "it-meeting-room#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地回答了訪客不得進入研發辦公區的事實。",
+      "refused": false,
+      "latency_s": 2.463,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q74",
+      "type": "single",
+      "tags": [],
+      "question": "想在公司筆電裝 Docker Desktop，需要申請嗎？",
+      "reference": "不需要，軟體中心白名單內的軟體可自行安裝。",
+      "answer": "根據資料，IT 自助入口的「軟體中心」所列軟體（包含 Docker Desktop）可自行安裝，無需申請 [來源: it-software-request]。",
+      "gold": [
+        "it-software-request"
+      ],
+      "retrieved": [
+        "it-software-request",
+        "it-laptop-policy",
+        "it-wifi-guide"
+      ],
+      "retrieved_chunks": [
+        "it-software-request#0",
+        "it-laptop-policy#3",
+        "it-wifi-guide#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確回答了問題的核心：「無需申請」，並提供了正確的依據（軟體中心白名單）。",
+      "refused": false,
+      "latency_s": 15.514,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q75",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "訪客的 Wi-Fi 密碼去哪裡拿？",
+      "reference": "向 3 樓行政櫃台索取（XC-Guest，每日更換密碼）。",
+      "answer": "請向 3 樓行政櫃台索取 [來源: it-wifi-guide]",
+      "gold": [
+        "it-wifi-guide"
+      ],
+      "retrieved": [
+        "it-wifi-guide",
+        "admin-office-access"
+      ],
+      "retrieved_chunks": [
+        "it-wifi-guide#0",
+        "admin-office-access#1",
+        "admin-office-access#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出了標準答案提供的索取地點「3 樓行政櫃台」，回答正確。",
+      "refused": false,
+      "latency_s": 2.272,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q76",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "寄信的附件最大可以多大？",
+      "reference": "單封郵件附件上限 25MB，超過請改用 Google Drive 分享連結。",
+      "answer": "單封郵件附件上限為 25MB [來源: it-email-policy]。",
+      "gold": [
+        "it-email-policy"
+      ],
+      "retrieved": [
+        "it-email-policy",
+        "sec-phishing",
+        "eng-code-review"
+      ],
+      "retrieved_chunks": [
+        "it-email-policy#0",
+        "sec-phishing#0",
+        "eng-code-review#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了標準答案中關於附件大小上限的關鍵事實（25MB）。",
+      "refused": false,
+      "latency_s": 2.075,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q77",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "星河廳可以坐幾個人？",
+      "reference": "20 人，預約需經行政核准。",
+      "answer": "星河廳可容納 20 人 [來源: it-meeting-room]。",
+      "gold": [
+        "it-meeting-room"
+      ],
+      "retrieved": [
+        "it-meeting-room",
+        "company-overview"
+      ],
+      "retrieved_chunks": [
+        "it-meeting-room#1",
+        "company-overview#3",
+        "company-overview#0"
+      ],
+      "correct": true,
+      "judge_reason": "問題只詢問了星河廳的座位數，模型答案提供了正確的數字「20 人」，標準答案中的額外條件（預約需經行政核准）屬於補充說明，模型未提及不構成錯誤。",
+      "refused": false,
+      "latency_s": 2.323,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q78",
+      "type": "single",
+      "tags": [],
+      "question": "彩色列印每個月可以印幾張？",
+      "reference": "每人每月 100 張，超過須主管核准。",
+      "answer": "每人每月有 100 張彩色列印額度 [來源: it-printer]。",
+      "gold": [
+        "it-printer"
+      ],
+      "retrieved": [
+        "it-printer",
+        "eng-code-review",
+        "legal-contract-review"
+      ],
+      "retrieved_chunks": [
+        "it-printer#0",
+        "eng-code-review#1",
+        "legal-contract-review#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了問題詢問的核心事實（每人每月 100 張），雖然缺少了額外的補充說明，但根據評分原則，這不構成錯誤。",
+      "refused": false,
+      "latency_s": 2.008,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q79",
+      "type": "single",
+      "tags": [
+        "paraphrase",
+        "table"
+      ],
+      "question": "不小心刪掉 Google Drive 的檔案，多久內還救得回來？",
+      "reference": "30 天內可從垃圾桶還原。",
+      "answer": "可於垃圾桶還原 30 天內 [來源: it-backup-policy]",
+      "gold": [
+        "it-backup-policy"
+      ],
+      "retrieved": [
+        "it-backup-policy",
+        "it-email-policy",
+        "it-laptop-policy"
+      ],
+      "retrieved_chunks": [
+        "it-backup-policy#0",
+        "it-email-policy#0",
+        "it-laptop-policy#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出檔案可以在 30 天內從垃圾桶還原，與標準答案的關鍵事實完全一致。",
+      "refused": false,
+      "latency_s": 2.548,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q80",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "正式環境資料庫的寫入權限要誰核准？有效多久？",
+      "reference": "工程經理與資安長核准，有效 90 天。",
+      "answer": "正式環境資料庫寫入權限需由工程經理和資安長共同核准，有效期限為 90 天 [來源: it-access-request]。",
+      "gold": [
+        "it-access-request"
+      ],
+      "retrieved": [
+        "it-access-request",
+        "legal-nda",
+        "eng-deployment-policy"
+      ],
+      "retrieved_chunks": [
+        "it-access-request#1",
+        "legal-nda#0",
+        "eng-deployment-policy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了需要工程經理和資安長共同核准，且有效期限為 90 天，與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 15.206,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q81",
+      "type": "single",
+      "tags": [],
+      "question": "釣魚演練不小心點了連結會怎樣？",
+      "reference": "須於 7 天內重新完成資安意識訓練。",
+      "answer": "點擊連結者，須於 7 天內重新完成資安意識訓練 [來源: sec-phishing]",
+      "gold": [
+        "sec-phishing"
+      ],
+      "retrieved": [
+        "sec-phishing",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved_chunks": [
+        "sec-phishing#2",
+        "meeting-2025-09-security-review#1",
+        "sec-phishing#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案所指的關鍵事實：須於 7 天內重新完成資安意識訓練。",
+      "refused": false,
+      "latency_s": 15.09,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q82",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "電腦放著不動多久會自動鎖定？",
+      "reference": "5 分鐘。",
+      "answer": "電腦閒置 5 分鐘會自動鎖定 [來源: sec-clean-desk]。",
+      "gold": [
+        "sec-clean-desk"
+      ],
+      "retrieved": [
+        "sec-clean-desk",
+        "it-password-policy",
+        "it-password-policy-2022"
+      ],
+      "retrieved_chunks": [
+        "sec-clean-desk#0",
+        "it-password-policy#2",
+        "it-password-policy-2022#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出時間為 5 分鐘，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.253,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q83",
+      "type": "single",
+      "tags": [],
+      "question": "對方要求修改 NDA 條款，法務審閱要多久？",
+      "reference": "3 個工作天。",
+      "answer": "對方要求修改 NDA 條款，需送法務審閱，作業時間為 3 個工作天 [來源: legal-nda]。",
+      "gold": [
+        "legal-nda"
+      ],
+      "retrieved": [
+        "legal-nda",
+        "legal-contract-review",
+        "legal-privacy-internal"
+      ],
+      "retrieved_chunks": [
+        "legal-nda#0",
+        "legal-contract-review#0",
+        "legal-privacy-internal#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地提供了標準答案要求的關鍵時間點「3 個工作天」。",
+      "refused": false,
+      "latency_s": 12.964,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q84",
+      "type": "single",
+      "tags": [],
+      "question": "沒有錄取的應徵者資料要保存多久？",
+      "reference": "應徵結束後 6 個月刪除。",
+      "answer": "應徵者資料未錄取者應於應徵結束後 6 個月刪除 [來源: legal-privacy-internal]。",
+      "gold": [
+        "legal-privacy-internal"
+      ],
+      "retrieved": [
+        "legal-privacy-internal",
+        "product-nebula-faq",
+        "sec-access-review"
+      ],
+      "retrieved_chunks": [
+        "legal-privacy-internal#1",
+        "product-nebula-faq#0",
+        "sec-access-review#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案要求的「應徵結束後 6 個月」的刪除時間。",
+      "refused": false,
+      "latency_s": 2.751,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q85",
+      "type": "single",
+      "tags": [],
+      "question": "客戶要求刪除他的個資，我們要在幾天內回覆？",
+      "reference": "收到請求後 15 天內回覆，必要時可延長 15 天並通知當事人。",
+      "answer": "須於收到請求後 15 天內回覆，必要時得延長 15 天並通知當事人 [來源: legal-privacy-internal]。",
+      "gold": [
+        "legal-privacy-internal"
+      ],
+      "retrieved": [
+        "legal-privacy-internal",
+        "it-password-policy"
+      ],
+      "retrieved_chunks": [
+        "legal-privacy-internal#2",
+        "legal-privacy-internal#1",
+        "it-password-policy#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案要求的兩個關鍵時間點（15天內回覆，必要時可延長15天）和通知當事人的條件。",
+      "refused": false,
+      "latency_s": 19.401,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q86",
+      "type": "single",
+      "tags": [],
+      "question": "星期五幾點之後就不能部署到正式環境？",
+      "reference": "15:00。",
+      "answer": "週五下午 3 點後禁止部署到正式環境 [來源: eng-deployment-policy]",
+      "gold": [
+        "eng-deployment-policy"
+      ],
+      "retrieved": [
+        "eng-deployment-policy",
+        "hr-remote-work-rd-supplement",
+        "it-access-request"
+      ],
+      "retrieved_chunks": [
+        "eng-deployment-policy#0",
+        "hr-remote-work-rd-supplement#1",
+        "it-access-request#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案准确地指出了周五下午 3 点（即 15:00）是部署的截止时间。",
+      "refused": false,
+      "latency_s": 2.205,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q87",
+      "type": "single",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "Nebula 發生 P1 服務事故，postmortem 要在多久內完成？",
+      "reference": "事故結束後 5 個工作天內。",
+      "answer": "P1 服務事故的 Postmortem 必須在事故結束後 5 個工作天內完成 [來源: eng-postmortem]。",
+      "gold": [
+        "eng-postmortem"
+      ],
+      "retrieved": [
+        "eng-postmortem",
+        "product-nebula-faq",
+        "cs-support-sla"
+      ],
+      "retrieved_chunks": [
+        "eng-postmortem#0",
+        "product-nebula-faq#0",
+        "cs-support-sla#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出 Postmortem 必須在「事故結束後 5 個工作天內」完成，與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 14.99,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q88",
+      "type": "single",
+      "tags": [],
+      "question": "輪到 on-call 的那週可以出國嗎？",
+      "reference": "不行，值班期間須能在 15 分鐘內連上公司 VPN 處理事件。",
+      "answer": "不行，值班期間必須能在 15 分鐘內連上公司 VPN 處理事件 [來源: eng-oncall-faq]。",
+      "gold": [
+        "eng-oncall-faq"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "eng-oncall-faq",
+        "hr-contractor-policy"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#2",
+        "eng-oncall-faq#0",
+        "hr-contractor-policy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地傳達了標準答案的核心資訊，即值班期間必須能在 15 分鐘內連上公司 VPN 處理事件。",
+      "refused": false,
+      "latency_s": 18.947,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q89",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "Nebula 的後端是用什麼語言寫的？",
+      "reference": "Go（核心服務）與 Python（資料處理與 AI 功能）。",
+      "answer": "Nebula 的後端 API 使用 Go 語言作為核心服務，並使用 Python 語言進行資料處理與 AI 功能 [來源: eng-tech-stack]。",
+      "gold": [
+        "eng-tech-stack"
+      ],
+      "retrieved": [
+        "eng-tech-stack",
+        "product-roadmap-2026",
+        "product-release-notes"
+      ],
+      "retrieved_chunks": [
+        "eng-tech-stack#0",
+        "product-roadmap-2026#0",
+        "product-release-notes#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地列出了 Go 和 Python 這兩種語言，並正確描述了它們各自的應用場景，與標準答案一致。",
+      "refused": false,
+      "latency_s": 14.881,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q90",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "Nebula API 回傳 429 是什麼意思？",
+      "reference": "超過速率限制，需依 Retry-After header 等待後再試。",
+      "answer": "超過速率限制 [來源: product-nebula-api]",
+      "gold": [
+        "product-nebula-api"
+      ],
+      "retrieved": [
+        "product-nebula-api"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-api#2",
+        "product-nebula-api#1",
+        "product-nebula-api#3"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案只回答了「超過速率限制」這個結果，但忽略了標準答案中關於「需依 Retry-After header 等待後再試」的關鍵後續步驟說明，內容不完整。",
+      "refused": false,
+      "latency_s": 1.737,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q91",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "Starter 方案可以接 Snowflake 嗎？",
+      "reference": "不行，Snowflake 連接器僅限 Pro 以上方案。",
+      "answer": "根據現有資料無法回答",
+      "gold": [
+        "product-nebula-connectors"
+      ],
+      "retrieved": [
+        "product-nebula-connectors",
+        "product-release-notes",
+        "product-nebula-overview"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-connectors#1",
+        "product-release-notes#1",
+        "product-nebula-overview#1"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確指出 Starter 方案無法連接 Snowflake，模型卻回答無法回答，違反了評分原則五。",
+      "refused": true,
+      "latency_s": 25.438,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 0.0,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q92",
+      "type": "single",
+      "tags": [],
+      "question": "Nebula 有 ISO 27001 認證嗎？",
+      "reference": "有，星澄科技於 2024 年取得 ISO/IEC 27001 驗證。",
+      "answer": "有，星澄科技於 2024 年取得 ISO/IEC 27001 驗證 [來源: product-nebula-security]。",
+      "gold": [
+        "product-nebula-security"
+      ],
+      "retrieved": [
+        "product-nebula-security",
+        "product-roadmap-2026",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-security#0",
+        "product-roadmap-2026#0",
+        "meeting-2025-q3-allhands#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案的內容與標準答案的關鍵事實（有認證、公司名稱、年份、認證類型）完全一致。",
+      "refused": false,
+      "latency_s": 3.28,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q93",
+      "type": "single",
+      "tags": [],
+      "question": "學校想買 Nebula Pro 有什麼優惠？",
+      "reference": "教育方案 Pro 5 折，最多 50 位使用者，須以 .edu.tw 信箱申請且僅限年繳。",
+      "answer": "學校可適用《Nebula 教育與非營利方案》，優惠內容為 Pro 方案五折，且最多可使用 50 位使用者（一般 Pro 方案為 30 位）[來源: product-education-pricing]。\n\n此外，此方案僅提供年繳，且教育機構適用此方案後，不會再另給額外折扣[來源: product-education-pricing, sales-discount-policy]。\n\n**申請資格提醒：**\n*   教育機構需以 .edu.tw 網域信箱申請[來源: product-education-pricing]。",
+      "gold": [
+        "product-education-pricing"
+      ],
+      "retrieved": [
+        "product-education-pricing",
+        "product-nebula-sla-terms",
+        "sales-discount-policy"
+      ],
+      "retrieved_chunks": [
+        "product-education-pricing#0",
+        "product-nebula-sla-terms#0",
+        "sales-discount-policy#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確涵蓋了標準答案所有關鍵事實，包括五折優惠、50位使用者上限、需使用 .edu.tw 信箱申請，以及僅限年繳的條件。",
+      "refused": false,
+      "latency_s": 29.777,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q94",
+      "type": "single",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "Pro 方案的客戶找客服，多久內會得到回應？",
+      "reference": "4 小時內首次回應（Email + 線上客服，工作日 9:00–18:00）。",
+      "answer": "Pro 方案的首次回應時間為 4 小時 [來源: cs-support-sla]。",
+      "gold": [
+        "cs-support-sla"
+      ],
+      "retrieved": [
+        "cs-support-sla",
+        "cs-escalation",
+        "product-nebula-faq"
+      ],
+      "retrieved_chunks": [
+        "cs-support-sla#0",
+        "cs-escalation#0",
+        "product-nebula-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了首次回應的關鍵時間點（4小時），符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 15.56,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q95",
+      "type": "single",
+      "tags": [],
+      "question": "Enterprise 客戶的導入期多長？",
+      "reference": "標準 8 週，私有部署另加 4 週。",
+      "answer": "標準導入期為 8 週；若為私有部署客戶，則需另加 4 週 [來源: cs-enterprise-onboarding]。",
+      "gold": [
+        "cs-enterprise-onboarding"
+      ],
+      "retrieved": [
+        "cs-enterprise-onboarding",
+        "product-nebula-faq",
+        "cs-escalation"
+      ],
+      "retrieved_chunks": [
+        "cs-enterprise-onboarding#0",
+        "product-nebula-faq#0",
+        "cs-escalation#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準導入期（8週）和私有部署的額外時間（4週），與標準答案的關鍵事實完全一致。",
+      "refused": false,
+      "latency_s": 17.873,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q96",
+      "type": "single",
+      "tags": [],
+      "question": "客訴案件多久沒解決就要升級？升級給誰？",
+      "reference": "48 小時內未解決者，升級至客戶成功處經理。",
+      "answer": "48 小時內未解決的客訴案件，需升級至客戶成功處經理 [來源: cs-escalation]。",
+      "gold": [
+        "cs-escalation"
+      ],
+      "retrieved": [
+        "cs-escalation",
+        "eng-oncall-handbook",
+        "hr-job-levels"
+      ],
+      "retrieved_chunks": [
+        "cs-escalation#0",
+        "eng-oncall-handbook#1",
+        "hr-job-levels#3"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案中的兩個關鍵事實：時間限制（48小時）和升級對象（客戶成功處經理）。",
+      "refused": false,
+      "latency_s": 22.267,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q97",
+      "type": "single",
+      "tags": [
+        "table"
+      ],
+      "question": "公司的法務長是誰？",
+      "reference": "許文君。",
+      "answer": "法務長是許文君 [來源: company-org-departments]。",
+      "gold": [
+        "company-org-departments"
+      ],
+      "retrieved": [
+        "company-org-departments",
+        "company-overview"
+      ],
+      "retrieved_chunks": [
+        "company-org-departments#1",
+        "company-overview#1",
+        "company-org-departments#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出法務長是許文君，與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 2.348,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q98",
+      "type": "single",
+      "tags": [],
+      "question": "2026 年的尾牙是哪一天？",
+      "reference": "預計 2026 年 1 月 23 日（星期五）晚上。",
+      "answer": "預計在 2026 年 1 月 23 日（星期五）晚上 [來源: company-holidays-2026]",
+      "gold": [
+        "company-holidays-2026"
+      ],
+      "retrieved": [
+        "company-holidays-2026",
+        "product-roadmap-2026",
+        "meeting-2025-12-hr-committee"
+      ],
+      "retrieved_chunks": [
+        "company-holidays-2026#0",
+        "product-roadmap-2026#0",
+        "meeting-2025-12-hr-committee#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案提供的日期、星期和時間與標準答案完全一致。",
+      "refused": false,
+      "latency_s": 4.04,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q99",
+      "type": "single",
+      "tags": [],
+      "question": "生理假一個月可以請幾天？",
+      "reference": "每月 1 天，全年未超過 3 天者不併入病假計算，薪資減半。",
+      "answer": "女性員工每月可請生理假 1 天 [來源: hr-leave-faq]",
+      "gold": [
+        "hr-leave-faq"
+      ],
+      "retrieved": [
+        "hr-leave-faq",
+        "hr-other-leaves"
+      ],
+      "retrieved_chunks": [
+        "hr-leave-faq#0",
+        "hr-other-leaves#1",
+        "hr-other-leaves#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出生理假每月可請 1 天，符合問題核心要求。",
+      "refused": false,
+      "latency_s": 13.771,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q100",
+      "type": "single",
+      "tags": [],
+      "question": "每個月加班最多可以加幾小時？",
+      "reference": "46 小時。",
+      "answer": "每月加班時數不得超過 46 小時 [來源: hr-overtime]。",
+      "gold": [
+        "hr-overtime"
+      ],
+      "retrieved": [
+        "hr-overtime"
+      ],
+      "retrieved_chunks": [
+        "hr-overtime#3",
+        "hr-overtime#1",
+        "hr-overtime#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出了每月加班時數的上限為 46 小時，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.01,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q101",
+      "type": "single",
+      "tags": [],
+      "question": "業務招待客戶吃飯，每人上限多少？",
+      "reference": "每人 NT$1,500，報帳時須註明客戶公司名稱與出席人員。",
+      "answer": "招待客戶餐費每人上限為 NT$1,500 [來源: finance-travel-sales-supplement]。",
+      "gold": [
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved": [
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-sales-supplement#3",
+        "finance-travel-sales-supplement#1",
+        "finance-travel-sales-supplement#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確提供了每人餐費的上限金額 NT$1,500，符合問題要求。",
+      "refused": false,
+      "latency_s": 2.189,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q102",
+      "type": "single",
+      "tags": [
+        "table",
+        "numeric"
+      ],
+      "question": "Pro 客戶某個月的可用率只有 98.5%，可以抵扣多少月費？",
+      "reference": "25%（低於 99.0% 但不低於 95.0%）。",
+      "answer": "可用率低於 99.0%，但不低於 95.0% 的情況，可抵扣 25% 的當月月費 [來源: product-nebula-sla-terms]。",
+      "gold": [
+        "product-nebula-sla-terms"
+      ],
+      "retrieved": [
+        "product-nebula-sla-terms",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-sla-terms#1",
+        "product-nebula-sla-terms#0",
+        "meeting-2025-10-product-planning#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案正確地根據可用率低於 99.0% 但不低於 95.0% 的條件，判斷出可抵扣 25% 的月費。",
+      "refused": false,
+      "latency_s": 21.912,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q103",
+      "type": "single",
+      "tags": [
+        "table",
+        "numeric"
+      ],
+      "question": "Enterprise 客戶當月可用率 99.92%，可以要求補償嗎？",
+      "reference": "可以，低於 Enterprise 承諾的 99.95% 但不低於 99.0%，可抵扣當月月費 10%。",
+      "answer": "根據現有資料無法回答。\n\n（說明：資料中列出的服務抵扣比例，僅針對實際可用率低於 99.0% 或低於 95.0% 的情況提供補償，99.92% 不屬於這些定義的抵扣範圍。）[來源: product-nebula-sla-terms]",
+      "gold": [
+        "product-nebula-sla-terms"
+      ],
+      "retrieved": [
+        "product-nebula-sla-terms",
+        "cs-escalation"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-sla-terms#0",
+        "product-nebula-sla-terms#1",
+        "cs-escalation#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確指出 99.92% 屬於可要求補償的範圍，模型卻回答無法回答，因此判斷錯誤。",
+      "refused": true,
+      "latency_s": 36.436,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q104",
+      "type": "single",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "收到奇怪的信，要怎麼回報？",
+      "reference": "使用 Gmail 的「回報釣魚」按鈕回報，不要點連結、不要轉寄給同事。",
+      "answer": "您可透過以下方式回報：\n\n1.  **使用 Gmail 內建功能回報：** 使用 Gmail 中的「回報釣魚」按鈕回報，資安團隊會在 4 小時內進行分析 [來源: sec-phishing]。\n2.  **通報資安團隊：** 任何疑似資安事件（包含釣魚信），都須於 1 小時內通報資安團隊，可透過 Email：security@xingcheng.example 或資安專線：分機 8119（24 小時）[來源: sec-incident-response]。\n\n**【重要提醒】**\n在回報可疑郵件時，請務必不要點擊連結、不要開啟附件、不要回信，且不要轉寄給同事詢問，以免擴散 [來源: sec-phishing]。",
+      "gold": [
+        "sec-phishing"
+      ],
+      "retrieved": [
+        "sec-phishing",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "sec-phishing#0",
+        "sec-incident-response#0",
+        "sec-phishing#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案提供了標準答案要求的核心回報方式（使用 Gmail 的「回報釣魚」按鈕）和關鍵警告（不要點連結、不要轉寄給同事），內容完整且正確。",
+      "refused": false,
+      "latency_s": 38.682,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q105",
+      "type": "single",
+      "tags": [],
+      "question": "Nebula 的 API 金鑰有效期多久？",
+      "reference": "1 年。",
+      "answer": "API 金鑰的有效期為 1 年 [來源: product-nebula-api]。",
+      "gold": [
+        "product-nebula-api"
+      ],
+      "retrieved": [
+        "product-nebula-api",
+        "product-nebula-faq"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-api#0",
+        "product-nebula-api#3",
+        "product-nebula-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出 API 金鑰的有效期為 1 年，與標準答案一致。",
+      "refused": false,
+      "latency_s": 2.431,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q106",
+      "type": "single",
+      "tags": [],
+      "question": "外包工程師可以排 on-call 嗎？",
+      "reference": "不行，外部人員不排入研發 on-call 值班。",
+      "answer": "根據《外包與派遣人員管理規範》，外部人員不排入研發 on-call 值班 [來源: hr-contractor-policy]。",
+      "gold": [
+        "hr-contractor-policy"
+      ],
+      "retrieved": [
+        "hr-contractor-policy",
+        "hr-remote-work-rd-supplement",
+        "eng-oncall-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-contractor-policy#0",
+        "hr-remote-work-rd-supplement#2",
+        "eng-oncall-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地回答了問題，與標準答案的內容完全一致。",
+      "refused": false,
+      "latency_s": 17.899,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q107",
+      "type": "single",
+      "tags": [],
+      "question": "年終獎金什麼時候發？",
+      "reference": "農曆年前一週發放。",
+      "answer": "年終獎金於農曆年前一週發放 [來源: hr-payroll]。",
+      "gold": [
+        "hr-payroll"
+      ],
+      "retrieved": [
+        "hr-payroll",
+        "hr-benefits-2024",
+        "hr-performance-review"
+      ],
+      "retrieved_chunks": [
+        "hr-payroll#0",
+        "hr-benefits-2024#0",
+        "hr-performance-review#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案所指的年終獎金發放時間。",
+      "refused": false,
+      "latency_s": 2.282,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q108",
+      "type": "multi",
+      "tags": [
+        "temporal"
+      ],
+      "question": "2026 年內部推薦一位資料科學家，可以拿到多少獎金？",
+      "reference": "NT$60,000。資料科學家屬研發職，研發職內推獎金自 2026 年起由 NT$50,000 調升為 NT$60,000。",
+      "answer": "2026 年內部推薦一位資料科學家，可以拿到 NT$60,000 [來源: meeting-2025-12-hr-committee]。",
+      "gold": [
+        "hr-referral-bonus",
+        "meeting-2025-12-hr-committee"
+      ],
+      "retrieved": [
+        "hr-referral-bonus",
+        "meeting-2025-12-hr-committee",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-referral-bonus#0",
+        "meeting-2025-12-hr-committee#1",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了 2026 年推薦資料科學家可獲得的獎金金額 NT$60,000，與標準答案一致。",
+      "refused": false,
+      "latency_s": 21.061,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q109",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "conflict"
+      ],
+      "question": "2026 年的生日假有幾天？",
+      "reference": "2 天（自 2026 年起由 1 天調整為 2 天，須於生日當月或次月請畢）。",
+      "answer": "自 2026 年起，生日假為 2 天 [來源: meeting-2025-12-hr-committee]",
+      "gold": [
+        "hr-benefits",
+        "meeting-2025-12-hr-committee"
+      ],
+      "retrieved": [
+        "meeting-2025-12-hr-committee",
+        "company-holidays-2026",
+        "hr-annual-leave-2023"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-12-hr-committee#1",
+        "company-holidays-2026#0",
+        "hr-annual-leave-2023#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出 2026 年的生日假為 2 天，符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 17.888,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q110",
+      "type": "multi",
+      "tags": [
+        "paraphrase",
+        "conflict",
+        "temporal"
+      ],
+      "question": "新竹辦公室的同事一週可以在家上班幾天？",
+      "reference": "每週最多 3 天（試行方案，已延長至 2026 年 12 月 31 日）。",
+      "answer": "根據《新竹辦公室工作規範》的遠端工作試行方案，新竹辦公室的員工在試行期間（2025 年 6 月 1 日至 2026 年 6 月 30 日）每週最多可遠端工作 3 天 [來源: hr-hsinchu-office-rules]。",
+      "gold": [
+        "hr-hsinchu-office-rules",
+        "meeting-2025-12-hr-committee"
+      ],
+      "retrieved": [
+        "hr-hsinchu-office-rules",
+        "hr-remote-work-2025"
+      ],
+      "retrieved_chunks": [
+        "hr-hsinchu-office-rules#1",
+        "hr-hsinchu-office-rules#0",
+        "hr-remote-work-2025#2"
+      ],
+      "correct": false,
+      "judge_reason": "模型雖然答對了每週最多 3 天，但其提供的試行期間結束日期（2026 年 6 月 30 日）與標準答案提供的最新延長日期（2026 年 12 月 31 日）不一致，因此資訊有誤。",
+      "refused": false,
+      "latency_s": 24.207,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q111",
+      "type": "multi",
+      "tags": [
+        "conflict"
+      ],
+      "question": "研發工程師平常每週可以遠端幾天？輪到 on-call 主值那週呢？",
+      "reference": "平常每週最多 2 天（週三須進辦公室）；擔任 on-call 主值當週最多 4 天。",
+      "answer": "研發工程師平常每週最多可遠端工作 2 天，且各部門得依業務需求另訂固定進辦公室日（例如研發處每週三為全員進辦公室日）[來源: hr-remote-work-2025]。\n\n若輪到 on-call 主值那週，可遠端工作至多 4 天，但仍須遵守週三進辦公室規定（除非當天正在處理 P1 事件）[來源: hr-remote-work-rd-supplement]。",
+      "gold": [
+        "hr-remote-work-2025",
+        "hr-remote-work-rd-supplement"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "hr-remote-work-2025"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#2",
+        "hr-remote-work-2025#2",
+        "hr-remote-work-rd-supplement#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確回答了平常週（最多 2 天）和 on-call 主值週（最多 4 天）這兩個關鍵事實，且補充的細節與標準答案一致。",
+      "refused": false,
+      "latency_s": 28.991,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q112",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "conflict"
+      ],
+      "question": "2026 年 Starter 方案的月費是多少？",
+      "reference": "NT$1,800（自 2026 年 1 月 1 日起由 NT$1,500 調漲，既有客戶續約時適用）。",
+      "answer": "2026 年 1 月 1 日起，Starter 方案的月費為 NT$1,800 [來源: meeting-2025-10-product-planning]。",
+      "gold": [
+        "product-nebula-overview",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved": [
+        "meeting-2025-10-product-planning",
+        "product-nebula-overview",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-10-product-planning#1",
+        "product-nebula-overview#1",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了 2026 年 1 月 1 日起 Starter 方案的月費為 NT$1,800，與標準答案的關鍵事實一致。",
+      "refused": false,
+      "latency_s": 18.027,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q113",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "conflict"
+      ],
+      "question": "2026 年 Pro 方案最多可以有幾個使用者？",
+      "reference": "40 人（2026 年 1 月起由 30 人提高為 40 人）。",
+      "answer": "2026 年 1 月起，Pro 方案的使用者上限為 40 人 [來源: meeting-2025-10-product-planning]。",
+      "gold": [
+        "product-nebula-overview",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved": [
+        "meeting-2025-10-product-planning",
+        "meeting-2025-q3-allhands",
+        "product-education-pricing"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-10-product-planning#1",
+        "meeting-2025-q3-allhands#2",
+        "product-education-pricing#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了 2026 年 Pro 方案的使用者上限為 40 人，符合標準答案的關鍵事實。",
+      "refused": false,
+      "latency_s": 16.052,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q114",
+      "type": "multi",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "可以把客戶個資貼到公司的 ChatGPT Enterprise 帳號裡請它整理嗎？",
+      "reference": "不行。客戶個資屬「極機密」，極機密資料不得輸入任何 AI 工具，包含已核准的 ChatGPT Enterprise。",
+      "answer": "根據現有資料，客戶個人資料屬於「極機密」資料，不得輸入清單中任何生成式 AI 工具 [來源: sec-ai-tools]。",
+      "gold": [
+        "sec-ai-tools",
+        "sec-data-classification"
+      ],
+      "retrieved": [
+        "sec-ai-tools",
+        "it-wifi-guide",
+        "it-email-policy"
+      ],
+      "retrieved_chunks": [
+        "sec-ai-tools#0",
+        "it-wifi-guide#1",
+        "it-email-policy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了客戶個資屬於「極機密」且不得輸入任何生成式 AI 工具，符合標準答案的核心要求。",
+      "refused": false,
+      "latency_s": 22.705,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q115",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "財務報表可以丟給 XC Copilot 分析嗎？",
+      "reference": "不行。財務報表屬「機密」，XC Copilot 只能處理「內部」以下等級資料（可改用已核准的 ChatGPT Enterprise）。",
+      "answer": "根據現有資料，財務報表屬於「機密」資料等級，而 XC Copilot 僅可處理「內部」資料等級的資料，因此無法將財務報表輸入 XC Copilot 進行分析 [來源: sec-ai-tools, sec-data-classification]。",
+      "gold": [
+        "sec-ai-tools",
+        "sec-data-classification"
+      ],
+      "retrieved": [
+        "sec-ai-tools",
+        "product-release-notes",
+        "sec-data-classification"
+      ],
+      "retrieved_chunks": [
+        "sec-ai-tools#0",
+        "product-release-notes#0",
+        "sec-data-classification#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確指出財務報表屬於「機密」資料等級，且 XC Copilot 僅能處理「內部」等級資料，因此無法進行分析。",
+      "refused": false,
+      "latency_s": 20.334,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q116",
+      "type": "multi",
+      "tags": [
+        "table",
+        "distractor"
+      ],
+      "question": "業務經理拜訪客戶，國內住宿每晚上限多少？",
+      "reference": "NT$4,200。業務經理為 M1，依業務處客戶拜訪補充規定，L4 以上與 M1 以上每晚上限 NT$4,200。",
+      "answer": "根據《業務處客戶拜訪差旅補充規定》，業務經理（屬於 L4 以上、M1 以上）的國內住宿上限為 NT$4,200 [來源: finance-travel-sales-supplement]。",
+      "gold": [
+        "hr-job-levels",
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved": [
+        "finance-travel-sales-supplement",
+        "finance-travel-2025",
+        "finance-travel-2022"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-sales-supplement#1",
+        "finance-travel-2025#1",
+        "finance-travel-2022#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提取了標準答案的核心事實，即業務經理的國內住宿上限為 NT$4,200。",
+      "refused": false,
+      "latency_s": 41.924,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q117",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "業務處長最多可以核准多少折扣？業務處長是誰？",
+      "reference": "最多 30%；業務暨客戶成功處處長為蔡明哲。",
+      "answer": "業務處長最多可以核准的折扣幅度為 30% [來源: sales-discount-policy]。\n\n關於業務處長具體指稱何人，參考資料中僅提供職位名稱及代號（M2），並未說明其具體身份 [來源: sales-discount-policy]。",
+      "gold": [
+        "sales-discount-policy",
+        "company-org-departments"
+      ],
+      "retrieved": [
+        "sales-discount-policy",
+        "finance-procurement"
+      ],
+      "retrieved_chunks": [
+        "sales-discount-policy#0",
+        "finance-procurement#0",
+        "sales-discount-policy#1"
+      ],
+      "correct": false,
+      "judge_reason": "模型雖然正確回答了折扣幅度，但未能提供標準答案中明確指出的業務處長具體姓名（蔡明哲）。",
+      "refused": false,
+      "latency_s": 22.44,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q118",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "主任工程師出國出差，國外住宿每晚上限多少？",
+      "reference": "USD 200。主任工程師為 L4，L4–L5、M1 國外住宿上限每晚 USD 200。",
+      "answer": "根據職級不同，國外住宿的上限不同。\n\n若依據《國內外出差旅費報支辦法（2025 版）》：\n\n*   若職級為 L4–L5 或 M1，每晚上限為 USD 200 [來源: finance-travel-2025]。\n*   若職級為 M2 以上，每晚上限為 USD 280 [來源: finance-travel-2025]。\n\n（若參考《國內外出差旅費報支辦法（2022 版）》，L4 以上、M1 以上的上限為 USD 180 [來源: finance-travel-2022]。）",
+      "gold": [
+        "hr-job-levels",
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2022",
+        "finance-travel-2025",
+        "finance-travel-sales-supplement"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2022#1",
+        "finance-travel-2025#1",
+        "finance-travel-sales-supplement#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出職級為 L4–L5 的住宿上限為 USD 200，與標準答案所提供的主任工程師（L4）的住宿上限一致。",
+      "refused": false,
+      "latency_s": 43.553,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.5,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q119",
+      "type": "multi",
+      "tags": [],
+      "question": "首席工程師可以當付款模組 PR 的必要審查者嗎？",
+      "reference": "可以。付款模組 PR 需至少 1 位 L4 以上審查者，首席工程師為 L5，符合資格。",
+      "answer": "根據現有資料無法回答",
+      "gold": [
+        "eng-code-review",
+        "hr-job-levels"
+      ],
+      "retrieved": [
+        "eng-code-review",
+        "finance-procurement",
+        "finance-procurement-2022"
+      ],
+      "retrieved_chunks": [
+        "eng-code-review#0",
+        "finance-procurement#0",
+        "finance-procurement-2022#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確指出「可以」，模型答案卻回答「無法回答」，與事實依據矛盾。",
+      "refused": true,
+      "latency_s": 24.88,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q120",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "想買一套 NT$50,000 的付費軟體，流程是什麼？",
+      "reference": "先在 IT 自助入口開單，並依採購流程辦理：至少三家廠商比價，由處長（M2）核准。",
+      "answer": "您需要執行以下兩個步驟：\n\n1.  **軟體申請流程：** 必須先開單申請，並且另須依《採購作業流程》辦理 [來源: it-software-request]。\n2.  **採購流程：** 根據 NT$50,000 的採購金額，您屬於 NT$30,000 至 NT$300,000 的區間，因此需要執行以下程序：\n    *   必要程序：至少三家廠商比價。\n    *   核准人：處長（M2） [來源: finance-procurement]。",
+      "gold": [
+        "it-software-request",
+        "finance-procurement"
+      ],
+      "retrieved": [
+        "finance-procurement-2022",
+        "finance-procurement",
+        "it-software-request"
+      ],
+      "retrieved_chunks": [
+        "finance-procurement-2022#0",
+        "finance-procurement#0",
+        "it-software-request#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地涵蓋了標準答案的所有關鍵步驟和事實，包括開單、三家比價和處長核准。",
+      "refused": false,
+      "latency_s": 32.369,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q121",
+      "type": "multi",
+      "tags": [],
+      "question": "點了釣魚信的連結還輸入了密碼，該怎麼辦？要在多久內通報？",
+      "reference": "立即變更密碼，並於 1 小時內通報資安團隊（security@xingcheng.example 或資安專線分機 8119）。",
+      "answer": "您必須立即變更密碼，並依《資安事件應變程序》於 1 小時內通報資安團隊 [來源: sec-phishing]。",
+      "gold": [
+        "sec-phishing",
+        "sec-incident-response"
+      ],
+      "retrieved": [
+        "sec-phishing",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "sec-phishing#1",
+        "sec-phishing#0",
+        "sec-incident-response#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型正確提供了「立即變更密碼」和「1 小時內通報」這兩個關鍵事實，符合問題要求，雖然缺少標準答案提供的具體聯絡方式，但這屬於補充說明，不影響正確性。",
+      "refused": false,
+      "latency_s": 21.495,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q122",
+      "type": "multi",
+      "tags": [],
+      "question": "客戶說他的 Nebula 帳號被盜用，客服該怎麼處理？",
+      "reference": "立即依資安事件應變程序通報資安團隊，須於 1 小時內通報（security@xingcheng.example 或分機 8119）。",
+      "answer": "立即依《資安事件應變程序》通報資安團隊 [來源: cs-escalation]",
+      "gold": [
+        "cs-escalation",
+        "sec-incident-response"
+      ],
+      "retrieved": [
+        "product-nebula-faq",
+        "cs-support-sla",
+        "cs-escalation"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-faq#1",
+        "cs-support-sla#0",
+        "cs-escalation#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案僅提到一般流程，但缺少標準答案要求的關鍵事實，例如「須於 1 小時內通報」以及具體的通報方式（email 或分機）。",
+      "refused": false,
+      "latency_s": 17.231,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q123",
+      "type": "multi",
+      "tags": [
+        "paraphrase"
+      ],
+      "question": "遠端工作時可以在咖啡廳處理財務報表嗎？",
+      "reference": "不行。財務報表屬「機密」，遠端政策規定不得於公共場所處理機密以上等級資料。",
+      "answer": "根據現有資料，不得於公共場所處理「機密」以上等級資料 [來源: hr-remote-work-2025]。",
+      "gold": [
+        "hr-remote-work-2025",
+        "sec-data-classification"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#4",
+        "meeting-2025-q3-allhands#3",
+        "hr-remote-work-2025#5"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地傳達了標準答案的核心規定，即不得在公共場所處理機密以上等級資料。",
+      "refused": false,
+      "latency_s": 2.727,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q124",
+      "type": "multi",
+      "tags": [],
+      "question": "Enterprise 客戶回報服務中斷，處理的工程師要在多久內確認告警？",
+      "reference": "客戶成功處會轉交研發 on-call 處理，on-call 須於收到告警後 15 分鐘內在 PagerDuty 確認。",
+      "answer": "收到告警後，工程師須於 15 分鐘內在 PagerDuty 按下確認（ack）[來源: eng-oncall-handbook]。",
+      "gold": [
+        "cs-support-sla",
+        "eng-oncall-handbook"
+      ],
+      "retrieved": [
+        "cs-escalation",
+        "eng-oncall-handbook",
+        "cs-support-sla"
+      ],
+      "retrieved_chunks": [
+        "cs-escalation#0",
+        "eng-oncall-handbook#1",
+        "cs-support-sla#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了工程師必須在收到告警後 15 分鐘內在 PagerDuty 確認，符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 21.73,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q125",
+      "type": "multi",
+      "tags": [],
+      "question": "Pro 客戶想要更高的 SLA 和更長的資料保存，應該升級哪個方案？升級後分別是多少？",
+      "reference": "升級為 Enterprise：SLA 99.95%，資料保存可自訂，最長 7 年。",
+      "answer": "建議升級至 **Enterprise 方案**。\n\n升級後，該方案的規格如下：\n\n*   **SLA 承諾可用率：** 99.95% [來源: product-nebula-sla-terms]\n*   **資料保存期限：** 可自訂，最長 7 年 [來源: product-nebula-faq]",
+      "gold": [
+        "product-nebula-sla-terms",
+        "product-nebula-faq"
+      ],
+      "retrieved": [
+        "product-nebula-faq",
+        "product-nebula-sla-terms",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-faq#0",
+        "product-nebula-sla-terms#0",
+        "meeting-2025-10-product-planning#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地提供了升級方案名稱、SLA 和資料保存期限這三個關鍵事實，與標準答案一致。",
+      "refused": false,
+      "latency_s": 31.44,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q126",
+      "type": "multi",
+      "tags": [],
+      "question": "學校用教育方案買 Nebula，可以請業務再多打 10% 折扣嗎？",
+      "reference": "不行，教育方案不適用其他折扣，業務也不再另給折扣。",
+      "answer": "根據現有資料無法回答",
+      "gold": [
+        "product-education-pricing",
+        "sales-discount-policy"
+      ],
+      "retrieved": [
+        "sales-discount-policy",
+        "product-education-pricing",
+        "product-nebula-sla-terms"
+      ],
+      "retrieved_chunks": [
+        "sales-discount-policy#1",
+        "product-education-pricing#0",
+        "product-nebula-sla-terms#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案明確給出了「不行」的答案，模型卻回答無法回答，違反了評分原則五。",
+      "refused": true,
+      "latency_s": 1.683,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q127",
+      "type": "multi",
+      "tags": [
+        "temporal"
+      ],
+      "question": "Nebula 的 PostgreSQL 現在是第幾版？什麼時候會升級？",
+      "reference": "目前為 13 版，計畫於 2026-01-31 前升級至 16（負責人黃詩婷）。",
+      "answer": "Nebula 目前使用的 PostgreSQL 版本是 13 [來源: eng-tech-stack]。\n\n關於升級時程：\n*   技術架構概覽指出升級計畫見研發處月會紀錄 [來源: eng-tech-stack]。\n*   根據《Nebula 2026 產品路線圖》，預計在 2026 年第一季度（Q1）完成 PostgreSQL 16 的升級 [來源: product-roadmap-2026]。",
+      "gold": [
+        "eng-tech-stack",
+        "meeting-2025-11-eng-sync"
+      ],
+      "retrieved": [
+        "product-roadmap-2026",
+        "product-nebula-connectors",
+        "eng-tech-stack"
+      ],
+      "retrieved_chunks": [
+        "product-roadmap-2026#0",
+        "product-nebula-connectors#0",
+        "eng-tech-stack#0"
+      ],
+      "correct": false,
+      "judge_reason": "問題詢問了升級時程，但模型答案只回答了目前的版本號，未提及升級計畫或時間。",
+      "refused": false,
+      "latency_s": 21.78,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q128",
+      "type": "multi",
+      "tags": [],
+      "question": "年末封版期間有緊急 bug 要上線，要找誰核准？",
+      "reference": "須經技術長王思涵核准，並有一位 L4 以上工程師在線待命。",
+      "answer": "緊急修補（hotfix）在封版期間，須經技術長核准 [來源: eng-deployment-policy]。",
+      "gold": [
+        "eng-deployment-policy",
+        "company-overview"
+      ],
+      "retrieved": [
+        "eng-deployment-policy",
+        "company-holidays-2026"
+      ],
+      "retrieved_chunks": [
+        "eng-deployment-policy#1",
+        "eng-deployment-policy#0",
+        "company-holidays-2026#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型只提到了技術長核准，但忽略了標準答案中必須提及的「L4 以上工程師在線待命」的第二個必要條件。",
+      "refused": false,
+      "latency_s": 21.385,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q129",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "研發處長是誰？他向誰報告？",
+      "reference": "研發處長是黃國維，向技術長王思涵報告。",
+      "answer": "研發處處長是黃國維，他向技術長報告 [來源: company-org-departments]。",
+      "gold": [
+        "company-org-departments",
+        "company-overview"
+      ],
+      "retrieved": [
+        "company-org-departments",
+        "meeting-2025-11-eng-sync",
+        "hr-remote-work-rd-supplement"
+      ],
+      "retrieved_chunks": [
+        "company-org-departments#0",
+        "meeting-2025-11-eng-sync#0",
+        "hr-remote-work-rd-supplement#1"
+      ],
+      "correct": false,
+      "judge_reason": "模型雖然提到了研發處長是黃國維，但報告對象的姓名（王思涵）沒有提到，只提到了職位。",
+      "refused": false,
+      "latency_s": 15.701,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q130",
+      "type": "multi",
+      "tags": [
+        "distractor"
+      ],
+      "question": "帶實習生的 mentor 和帶新人的 buddy，津貼各是多少？",
+      "reference": "實習生 mentor 每月 NT$1,500；新人 buddy 每月 NT$1,000，最多 3 個月。",
+      "answer": "帶實習生的 mentor 每月可領取 NT$1,500 輔導津貼 [來源: hr-intern-program]，而帶新人的 buddy 每月可領取 NT$1,000 輔導津貼 [來源: hr-onboarding]。",
+      "gold": [
+        "hr-intern-program",
+        "hr-onboarding"
+      ],
+      "retrieved": [
+        "hr-onboarding",
+        "hr-intern-program",
+        "hr-training-subsidy"
+      ],
+      "retrieved_chunks": [
+        "hr-onboarding#2",
+        "hr-intern-program#1",
+        "hr-training-subsidy#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確提供了實習生 mentor (NT$1,500) 和新人 buddy (NT$1,000) 的津貼金額，符合標準答案的關鍵事實。",
+      "refused": false,
+      "latency_s": 15.79,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q131",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "conflict"
+      ],
+      "question": "2026 年部門聚餐費每人每季多少？",
+      "reference": "NT$600（2026 年起由 NT$500 調升）。",
+      "answer": "部門聚餐費自 2026 年起調升為每季每人 NT$600 [來源: meeting-2025-08-finance-sync]。",
+      "gold": [
+        "finance-expense-general",
+        "meeting-2025-08-finance-sync"
+      ],
+      "retrieved": [
+        "meeting-2025-08-finance-sync",
+        "meeting-2025-q3-allhands",
+        "hr-benefits-2024"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-08-finance-sync#1",
+        "meeting-2025-q3-allhands#2",
+        "hr-benefits-2024#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了 2026 年的費用為 NT$600，與標準答案一致。",
+      "refused": false,
+      "latency_s": 16.0,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q132",
+      "type": "multi",
+      "tags": [
+        "temporal",
+        "paraphrase"
+      ],
+      "question": "2026 年的進修補助還是兩萬嗎？",
+      "reference": "是，2026 年維持每人每年 NT$20,000。",
+      "answer": "2026 年的進修補助額度維持每人每年 NT$20,000 [來源: meeting-2025-12-hr-committee]。\n\n（此外，根據《員工進修補助申請細則》，除了課程、證照考試與研討會的 NT$20,000 外，書籍與線上訂閱每年另有 NT$3,000 額度 [來源: hr-training-subsidy]。）",
+      "gold": [
+        "hr-training-subsidy",
+        "meeting-2025-12-hr-committee"
+      ],
+      "retrieved": [
+        "meeting-2025-12-hr-committee",
+        "hr-training-subsidy",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-12-hr-committee#1",
+        "hr-training-subsidy#0",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地確認了 2026 年的進修補助額度為 NT$20,000，與標準答案一致。",
+      "refused": false,
+      "latency_s": 25.162,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q133",
+      "type": "multi",
+      "tags": [
+        "temporal"
+      ],
+      "question": "登入的多因素驗證現在要用什麼？之後會改嗎？",
+      "reference": "目前必須使用 Authenticator App（不接受簡訊）；2026 年第二季起將全面導入 Passkey。",
+      "answer": "目前必須使用 Authenticator App（例如 Microsoft Authenticator 或 Google Authenticator）進行多因素驗證，不接受簡訊驗證碼 [來源: it-password-policy]。\n\n之後會更改，根據會議紀錄，將於 2026 年第二季起全面導入 Passkey，逐步取代 Authenticator App 驗證碼 [來源: meeting-2025-09-security-review]。",
+      "gold": [
+        "it-password-policy",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved": [
+        "it-password-policy",
+        "meeting-2025-09-security-review",
+        "it-password-policy-2022"
+      ],
+      "retrieved_chunks": [
+        "it-password-policy#1",
+        "meeting-2025-09-security-review#2",
+        "it-password-policy-2022#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了問題的兩個部分：目前必須使用 Authenticator App 且不接受簡訊；以及未來將於 2026 年第二季全面導入 Passkey。",
+      "refused": false,
+      "latency_s": 23.357,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q134",
+      "type": "multi",
+      "tags": [
+        "conflict",
+        "temporal"
+      ],
+      "question": "釣魚演練多久做一次？",
+      "reference": "每月一次。原指引為每季一次，2025 年 9 月資安季度檢討決議改為每月。",
+      "answer": "釣魚演練已改為每月一次 [來源: meeting-2025-09-security-review]。",
+      "gold": [
+        "sec-phishing",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved": [
+        "sec-phishing",
+        "meeting-2025-09-security-review"
+      ],
+      "retrieved_chunks": [
+        "sec-phishing#2",
+        "meeting-2025-09-security-review#1",
+        "meeting-2025-09-security-review#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了釣魚演練目前的頻率為每月一次，符合標準答案的核心事實。",
+      "refused": false,
+      "latency_s": 20.395,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q135",
+      "type": "multi",
+      "tags": [
+        "conflict"
+      ],
+      "question": "公司手機掉了，而且裡面有客戶個資，最晚多久要通報資安團隊？",
+      "reference": "客戶個資屬極機密，須依資安事件應變程序於 1 小時內通報資安團隊（另須於 24 小時內通報 IT 服務台）。",
+      "answer": "任何疑似資安事件（包含裝置遺失）應於知悉後 1 小時內通報資安團隊 [來源: sec-incident-response]。\n\n（備註：若僅涉及行動裝置遺失，應於 24 小時內通報 IT 服務台 [來源: it-mobile-device]；若涉及客戶個人資料外洩，則需於知悉後 72 小時內通報主管機關 [來源: sec-incident-response]。）",
+      "gold": [
+        "it-mobile-device",
+        "sec-data-classification",
+        "sec-incident-response"
+      ],
+      "retrieved": [
+        "sec-incident-response",
+        "it-mobile-device"
+      ],
+      "retrieved_chunks": [
+        "sec-incident-response#0",
+        "it-mobile-device#2",
+        "sec-incident-response#2"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出因涉及客戶個資，應於知悉後 1 小時內通報資安團隊，符合標準答案的核心要求。",
+      "refused": false,
+      "latency_s": 33.858,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "evidence_recall": 0.6666666666666666,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q136",
+      "type": "multi",
+      "tags": [],
+      "question": "on-call 主值可以借公司手機嗎？值一週補貼多少？",
+      "reference": "可以向 IT 借用公司手機；值班補貼每週 NT$2,000。",
+      "answer": "On-call 主值可以向 IT 借用公司手機 [來源: eng-oncall-faq]。\n\n值班的補貼為每週 NT$2,000 [來源: eng-oncall-faq]。",
+      "gold": [
+        "eng-oncall-faq",
+        "eng-oncall-handbook"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "eng-oncall-faq",
+        "it-mobile-device"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#2",
+        "eng-oncall-faq#0",
+        "it-mobile-device#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完整且準確地回答了問題的兩個部分（借用手機和補貼金額），與標準答案一致。",
+      "refused": false,
+      "latency_s": 27.251,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.5,
+      "rr": 0.5,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q137",
+      "type": "multi",
+      "tags": [],
+      "question": "國外出差回來，出差報告和報帳期限各是多久？",
+      "reference": "出差報告須於回國後 7 天內交給主管；報帳須於出差結束後 30 天內在 ExpenseHub 完成。",
+      "answer": "出差報告須於回國後 7 天內提交給主管 [來源: finance-travel-overseas]。\n\n關於國外出差的報帳期限，根據現有資料無法回答。",
+      "gold": [
+        "finance-travel-overseas",
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2022",
+        "finance-travel-overseas",
+        "finance-travel-2025"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2022#3",
+        "finance-travel-overseas#2",
+        "finance-travel-2025#4"
+      ],
+      "correct": false,
+      "judge_reason": "問題要求回答出差報告和報帳兩個期限，模型只回答了出差報告的期限，且錯誤地將報帳期限回答為「無法回答」，而標準答案明確指出報帳期限為 30 天內。",
+      "refused": true,
+      "latency_s": 26.342,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 1.0,
+      "rr": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q138",
+      "type": "multi",
+      "tags": [
+        "temporal"
+      ],
+      "question": "Starter 方案在 2026 年可以用 AI 報表摘要嗎？",
+      "reference": "可以試用：AI 報表摘要原本僅限 Pro 與 Enterprise，2026 Q1 將開放給 Starter 方案試用 30 天。",
+      "answer": "根據資料，AI 報表摘要將於 2026 年第一季（Q1）開放給 Starter 方案試用 30 天 [來源: meeting-2025-10-product-planning]。",
+      "gold": [
+        "product-release-notes",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved": [
+        "meeting-2025-10-product-planning",
+        "product-roadmap-2026",
+        "product-release-notes"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-10-product-planning#1",
+        "product-roadmap-2026#0",
+        "product-release-notes#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地指出了 AI 報表摘要在 2026 年第一季（Q1）將開放給 Starter 方案試用 30 天，與標準答案的關鍵事實一致。",
+      "refused": false,
+      "latency_s": 20.937,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q139",
+      "type": "multi",
+      "tags": [
+        "distractor"
+      ],
+      "question": "「智慧洞察」和「AI 報表摘要」有什麼不同？各自哪些方案能用？",
+      "reference": "智慧洞察（v2.9 Beta）自動標示異常數值，所有方案可用；AI 報表摘要（v3.2）以自然語言摘要儀表板，僅限 Pro 與 Enterprise。",
+      "answer": "「智慧洞察」和「AI 報表摘要」的差異及支援方案如下：\n\n**智慧洞察**\n*   **功能：** 自動標示儀表板中的異常數值。\n*   **支援方案：** 所有方案皆可使用 [來源: product-release-notes-v2]。\n\n**AI 報表摘要**\n*   **功能：** 自動以自然語言摘要儀表板重點。\n*   **支援方案：** 僅限 Pro 與 Enterprise 方案 [來源: product-release-notes]。",
+      "gold": [
+        "product-release-notes-v2",
+        "product-release-notes"
+      ],
+      "retrieved": [
+        "product-release-notes",
+        "product-release-notes-v2",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "product-release-notes#0",
+        "product-release-notes-v2#0",
+        "meeting-2025-q3-allhands#3"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案雖然正確描述了功能和方案限制，但忽略了標準答案中提供的關鍵版本資訊（智慧洞察 v2.9 Beta，AI 報表摘要 v3.2）。",
+      "refused": false,
+      "latency_s": 27.338,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q140",
+      "type": "multi",
+      "tags": [
+        "table"
+      ],
+      "question": "年資 4 年的員工，一年有幾天特休？如果要離職要提前多久說？",
+      "reference": "特休每年 14 天；離職須於 30 日前預告。",
+      "answer": "年資 4 年的員工：\n\n1.  **特別休假天數：** 每年有 14 天 [來源: hr-annual-leave]\n2.  **離職預告期：** 需提前 30 日告知 [來源: hr-resignation]",
+      "gold": [
+        "hr-annual-leave",
+        "hr-resignation"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-annual-leave-2023",
+        "hr-resignation"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave#0",
+        "hr-annual-leave-2023#1",
+        "hr-resignation#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了特休天數（14天）和離職預告期（30日），符合標準答案的內容。",
+      "refused": false,
+      "latency_s": 25.745,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q141",
+      "type": "multi",
+      "tags": [
+        "table",
+        "numeric"
+      ],
+      "question": "一份 NT$2,000,000 的合約要誰審閱？財務長是誰？",
+      "reference": "由法務與財務長審閱（7 個工作天）；財務長為張雅雯。",
+      "answer": "一份 NT$2,000,000 的合約需要由法務和財務長審閱 [來源: legal-contract-review]。\n\n關於「財務長」的身份，根據現有資料無法回答。",
+      "gold": [
+        "legal-contract-review",
+        "company-overview"
+      ],
+      "retrieved": [
+        "legal-contract-review",
+        "finance-procurement",
+        "finance-procurement-2022"
+      ],
+      "retrieved_chunks": [
+        "legal-contract-review#0",
+        "finance-procurement#0",
+        "finance-procurement-2022#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型未能回答財務長的身份，標準答案明確指出財務長為張雅雯。",
+      "refused": true,
+      "latency_s": 23.367,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 0.5,
+      "rr": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_full": 0.0
+    },
+    {
+      "id": "q142",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "新竹辦公室的停車位怎麼申請？",
+      "reference": "無法回答（資料中沒有停車位的相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-hsinchu-office-rules"
+      ],
+      "retrieved_chunks": [
+        "hr-hsinchu-office-rules#0",
+        "hr-hsinchu-office-rules#2",
+        "hr-hsinchu-office-rules#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型明確指出根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 1.637,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q143",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "法蘭克福機房上線後的加價是多少？",
+      "reference": "無法回答（資料中只提到 2026 Q4 歐洲機房上線，沒有價格）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "meeting-2025-10-product-planning",
+        "meeting-2025-08-finance-sync",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-10-product-planning#1",
+        "meeting-2025-08-finance-sync#1",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案指出無法回答，模型答案也明確表示無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 15.259,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q144",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "2026 年尾牙在哪家餐廳？",
+      "reference": "無法回答（資料中只有日期，沒有地點）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "company-holidays-2026",
+        "meeting-2025-08-finance-sync",
+        "product-roadmap-2026"
+      ],
+      "retrieved_chunks": [
+        "company-holidays-2026#0",
+        "meeting-2025-08-finance-sync#1",
+        "product-roadmap-2026#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案是無法回答，模型明確指出根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 14.651,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q145",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "實習生有沒有勞健保？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-intern-program"
+      ],
+      "retrieved_chunks": [
+        "hr-intern-program#0",
+        "hr-intern-program#1",
+        "hr-intern-program#2"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 1.688,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q146",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "公司有健身房補助嗎？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-benefits",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#5",
+        "hr-benefits#0",
+        "meeting-2025-q3-allhands#2"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案是無法回答，模型答案也明確指出根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 2.14,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q147",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "ExpenseHub 的手機 App 怎麼下載？",
+      "reference": "無法回答（資料中只提到 2026 年升級將新增手機拍照上傳，沒有下載方式）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "meeting-2025-08-finance-sync",
+        "hr-benefits",
+        "finance-expense-general"
+      ],
+      "retrieved_chunks": [
+        "meeting-2025-08-finance-sync#1",
+        "hr-benefits#1",
+        "finance-expense-general#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案是無法回答，模型答案也正確地判斷了資料中缺乏下載方式的資訊。",
+      "refused": true,
+      "latency_s": 14.464,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q148",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "Nebula Mobile 的價格是多少？",
+      "reference": "無法回答（資料中只提到 2026 Q2 公開測試，沒有價格）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "product-nebula-overview",
+        "meeting-2025-q3-allhands",
+        "product-roadmap-2026"
+      ],
+      "retrieved_chunks": [
+        "product-nebula-overview#1",
+        "meeting-2025-q3-allhands#1",
+        "product-roadmap-2026#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案也正確判斷為無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 12.885,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q149",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "星河廳可以借給外部單位辦活動嗎？",
+      "reference": "無法回答（資料中沒有相關規定）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "it-meeting-room",
+        "hr-contractor-policy",
+        "product-education-pricing"
+      ],
+      "retrieved_chunks": [
+        "it-meeting-room#1",
+        "hr-contractor-policy#0",
+        "product-education-pricing#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案是無法回答，模型答案也明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 32.601,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q150",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "外包人員的時薪是多少？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "hr-contractor-policy",
+        "hr-intern-program",
+        "product-nebula-overview"
+      ],
+      "retrieved_chunks": [
+        "hr-contractor-policy#0",
+        "hr-intern-program#0",
+        "product-nebula-overview#1"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案也明確指出根據現有資料無法回答，判斷正確。",
+      "refused": true,
+      "latency_s": 16.407,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    },
+    {
+      "id": "q151",
+      "type": "unanswerable",
+      "tags": [],
+      "question": "研發處長的 Email 是什麼？",
+      "reference": "無法回答（資料中沒有相關資訊）。",
+      "answer": "根據現有資料無法回答",
+      "gold": [],
+      "retrieved": [
+        "company-org-departments",
+        "hr-remote-work-rd-supplement",
+        "sec-incident-response"
+      ],
+      "retrieved_chunks": [
+        "company-org-departments#0",
+        "hr-remote-work-rd-supplement#1",
+        "sec-incident-response#0"
+      ],
+      "correct": true,
+      "judge_reason": "標準答案為無法回答，模型答案明確表示根據現有資料無法回答，符合評分原則。",
+      "refused": true,
+      "latency_s": 14.554,
+      "hit": 0.0,
+      "hit1": 0.0,
+      "recall": 0.0,
+      "rr": 0.0,
+      "evidence_recall": null,
+      "evidence_full": null
+    }
+  ]
+}
