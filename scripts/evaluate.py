@@ -32,12 +32,23 @@ def judge(client: OllamaClient, model: str, question: str, reference: str, answe
     return parse_judge(raw)
 
 
+def select_items(items, args):
+    """--tags / --ids 只跑部分題目；--limit 最後再截斷。"""
+    if args.tags:
+        want = set(args.tags.split(","))
+        items = [q for q in items if want & set(q.tags) or q.type in want]
+    if args.ids:
+        want = set(args.ids.split(","))
+        items = [q for q in items if q.id in want]
+    return items[: args.limit]
+
+
 def run_eval(args, cfg: Config, client: OllamaClient) -> tuple[list[dict], dict]:
     store = VectorStore.load(cfg.index_dir)
     cfg.embed_model = store.meta.get("embed_model", cfg.embed_model)
     rag = NaiveRAG(cfg, client, store)
 
-    items = load_qa(cfg.eval_file)[: args.limit]
+    items = select_items(load_qa(cfg.eval_file), args)
     rows = []
     for n, item in enumerate(items, 1):
         t0 = time.perf_counter()
@@ -95,6 +106,8 @@ def main() -> None:
                    help="已廢止文件的處理方式：off / exclude（檢索排除）/ annotate（prompt 標示）")
     p.add_argument("--name", default="baseline", help="實驗名稱（結果檔名）")
     p.add_argument("--limit", type=int, help="只跑前 N 題（快速檢查用）")
+    p.add_argument("--tags", help="只跑含這些標籤或題型的題目，逗號分隔，例如 version 或 multi,table")
+    p.add_argument("--ids", help="只跑指定題號，逗號分隔，例如 q01,q17")
     p.add_argument("--retrieval-only", action="store_true", help="只評估檢索，不呼叫 LLM 生成")
     p.add_argument("--rejudge", metavar="RESULT_JSON", help="沿用既有結果的答案，只重新評分")
     args = p.parse_args()
