@@ -334,3 +334,42 @@ def test_streamlit_app(ollama, tmp_path, monkeypatch):
     at.sidebar.radio[0].set_value("📚 文件庫").run()
     assert not at.exception
     assert len(at.code) >= 1  # Chunk 分頁
+
+
+# ---------- 2.2 已廢止文件 ----------
+def test_vector_store_prefilter():
+    import numpy as np
+    from rag.chunker import Chunk
+    from rag.vector_store import VectorStore
+    chunks = [Chunk("a#0", "a", "舊", {"status": "deprecated"}),
+              Chunk("b#0", "b", "新", {"status": "active"}),
+              Chunk("c#0", "c", "其他", {})]
+    vecs = np.array([[1.0, 0.0], [0.9, 0.1], [0.0, 1.0]])
+    store = VectorStore(chunks, vecs)
+    assert store.search([1, 0], 2)[0][0].doc_id == "a"
+    from rag.pipeline import is_active
+    got = [c.doc_id for c, _ in store.search([1, 0], 2, where=is_active)]
+    assert got == ["b", "c"]  # 前過濾：仍拿滿 k 筆
+    assert store.search([1, 0], 5, where=lambda c: False) == []
+
+
+def test_build_prompt_annotate():
+    from rag.chunker import Chunk
+    from rag.pipeline import build_prompt
+    hits = [(Chunk("x#0", "x", "內容", {"status": "deprecated", "effective_date": "2023-01-01"}), 0.9)]
+    plain = build_prompt("問", hits)
+    ann = build_prompt("問", hits, "annotate")
+    assert "已廢止" not in plain[1]["content"] and "現行" not in plain[0]["content"]
+    assert "【狀態: 已廢止】【生效日: 2023-01-01】" in ann[1]["content"]
+    assert "現行" in ann[0]["content"]
+
+
+def test_deprecated_docs_never_gold():
+    """評估集沒有任何題目以已廢止文件為正確來源，所以 exclude 不會誤刪答案。"""
+    import json
+    from rag.config import ROOT
+    from rag.loader import load_documents
+    dep = {d.doc_id for d in load_documents(ROOT / "data" / "docs") if d.metadata.get("status") == "deprecated"}
+    assert len(dep) == 8
+    for line in open(ROOT / "data" / "eval" / "qa_v2.jsonl", encoding="utf-8"):
+        assert not set(json.loads(line)["sources"]) & dep

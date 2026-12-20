@@ -20,7 +20,7 @@ import streamlit as st
 from rag.config import Config
 from rag.llm import OllamaClient, OllamaError
 from rag.loader import load_documents
-from rag.pipeline import NaiveRAG, build_index, build_prompt
+from rag.pipeline import VERSION_FILTERS, NaiveRAG, build_index, build_prompt
 from rag.vector_store import VectorStore
 
 st.set_page_config(page_title="星澄知識助理", page_icon="✨", layout="wide", initial_sidebar_state="expanded")
@@ -213,6 +213,10 @@ with st.sidebar:
         top_k = st.slider("檢索片段數（Top-k）", 1, 10, cfg.top_k)
         temperature = st.slider("Temperature", 0.0, 1.0, float(cfg.temperature), 0.1,
                                 help="0 = 每次回答一致（評估用）；越高越有變化")
+        vf_labels = {"off": "不處理", "exclude": "檢索時排除", "annotate": "標示版本，以現行為準"}
+        version_filter = st.selectbox(
+            "已廢止文件", VERSION_FILTERS, index=VERSION_FILTERS.index(cfg.version_filter),
+            format_func=vf_labels.get, help="第 2.2 步：預設值在 .env 的 RAG_VERSION_FILTER")
         show_sources = st.toggle("顯示參考來源", value=True)
 
     store = load_store(str(cfg.index_dir), index_mtime(cfg)) if index_mtime(cfg) else None
@@ -247,7 +251,7 @@ with st.sidebar:
 # ================================================================ 頁面：知識問答
 def answer(question: str) -> None:
     with st.chat_message("assistant", avatar=":material/auto_awesome:"):
-        run_cfg = Config(chat_model=chat_model, top_k=top_k, temperature=temperature,
+        run_cfg = Config(chat_model=chat_model, top_k=top_k, temperature=temperature, version_filter=version_filter,
                          embed_model=store.meta.get("embed_model", cfg.embed_model))
         try:
             with st.status("🔎 檢索相關文件…", expanded=False) as status:
@@ -261,7 +265,7 @@ def answer(question: str) -> None:
             placeholder = st.empty()
             text, t_first = "", None
             t1 = time.perf_counter()
-            for piece in client.chat_stream(chat_model, build_prompt(question, hits), temperature):
+            for piece in client.chat_stream(chat_model, build_prompt(question, hits, version_filter), temperature):
                 t_first = t_first or time.perf_counter() - t1
                 text += piece
                 placeholder.markdown(prettify(text) + " ▌", unsafe_allow_html=True)
@@ -367,6 +371,7 @@ def eval_page() -> None:
         f'<span class="badge">{esc(cfg_r.get("chat_model", "?"))}</span>'
         f'<span class="badge gray">切塊 {esc(cfg_r.get("index", {}).get("chunker", "fixed"))}</span>'
         f'<span class="badge gray">top-k {esc(cfg_r.get("top_k", "?"))}</span>'
+        f'<span class="badge gray">廢止文件 {esc(cfg_r.get("version_filter", "off"))}</span>'
         f'<span class="badge gray">評審 {esc(cfg_r.get("judge_model", "?"))} · {esc(cfg_r.get("judge_version", "v1"))}</span>'
         f'<span class="badge gray">{esc(run.get("timestamp", ""))}</span>',
         unsafe_allow_html=True,
@@ -376,6 +381,7 @@ def eval_page() -> None:
     table = pd.DataFrame([{
         "實驗": n, "評審": r["config"].get("judge_version", "v1"),
         "切塊": r["config"].get("index", {}).get("chunker", "fixed"),
+        "廢止文件": r["config"].get("version_filter", "off"),
         "正確率": r["summary"].get("accuracy"), "單跳": r["summary"].get("accuracy_single"),
         "多跳": r["summary"].get("accuracy_multi"), "Hit@1": r["summary"].get("hit@1"),
         "證據召回": r["summary"].get("evidence_recall"), "Recall@k": r["summary"].get("recall@k"),

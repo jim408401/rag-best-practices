@@ -76,6 +76,11 @@ class Config:
 
     # --- 檢索 ---
     top_k: int = _env("RAG_TOP_K", 3, int)
+    # 第 2.2 步：如何處理 status: deprecated（已廢止）的文件
+    #   off      = 不處理（baseline）
+    #   exclude  = 檢索時直接排除（metadata 過濾，檢索端解法）
+    #   annotate = 照常檢索，但在 prompt 標示版本狀態並要求以現行版為準（生成端解法）
+    version_filter: str = _env("RAG_VERSION_FILTER", "off")
 
     def to_dict(self) -> dict:
         return {k: str(v) if isinstance(v, Path) else v for k, v in asdict(self).items()}
