@@ -1,0 +1,431 @@
+{
+  "name": "version-exclude-sub",
+  "timestamp": "2026-12-20T17:24:34",
+  "config": {
+    "docs_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/data/docs",
+    "index_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/index",
+    "eval_file": "/Users/jimwu/Desktop/Projects/rag-best-practices/data/eval/qa_v2.jsonl",
+    "results_dir": "/Users/jimwu/Desktop/Projects/rag-best-practices/results",
+    "ollama_url": "http://localhost:11434",
+    "embed_model": "bge-m3",
+    "chat_model": "gemma4:e4b",
+    "temperature": 0.0,
+    "chunker": "fixed",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "top_k": 3,
+    "version_filter": "exclude",
+    "eval_set": "qa_v2",
+    "index": {
+      "embed_model": "bge-m3",
+      "chunker": "fixed",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "num_docs": 86,
+      "num_chunks": 112
+    },
+    "judge_model": "gemma4:e4b",
+    "judge_version": "v2"
+  },
+  "summary": {
+    "n": 11,
+    "hit@k": 1.0,
+    "hit@1": 0.9091,
+    "evidence_recall": 0.9697,
+    "evidence_full": 0.9091,
+    "recall@k": 0.9697,
+    "mrr": 0.9545,
+    "accuracy": 0.7273,
+    "accuracy_ci95": [
+      0.4343,
+      0.9025
+    ],
+    "refusal_acc": null,
+    "avg_latency_s": 18.9868,
+    "accuracy_single": 0.7,
+    "accuracy_multi": 1.0,
+    "accuracy_unanswerable": null,
+    "by_tag": {
+      "conflict": {
+        "n": 1,
+        "accuracy": 1.0,
+        "evidence_full": 1.0
+      },
+      "table": {
+        "n": 3,
+        "accuracy": 0.6667,
+        "evidence_full": 1.0
+      },
+      "version": {
+        "n": 11,
+        "accuracy": 0.7273,
+        "evidence_full": 0.9091
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "特休年資滿 3 年未滿 5 年，每年有幾天特休？",
+      "reference": "每年 14 天。",
+      "answer": "特休天數為每年 14 天 [來源: hr-annual-leave]。",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave#0",
+        "hr-annual-leave#1",
+        "hr-leave-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出特休天數為每年 14 天，與標準答案一致。",
+      "refused": false,
+      "latency_s": 9.819,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "今年沒休完的特休可以留到什麼時候？",
+      "reference": "可遞延至次年度 6 月 30 日前休畢，遞延後仍未休完則依日薪折發工資。",
+      "answer": "年度未休完的特休，可遞延至次年度 6 月 30 日前休畢 [來源: hr-annual-leave]。",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave#0",
+        "hr-annual-leave#1",
+        "hr-leave-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確指出了特休可遞延至次年度 6 月 30 日前休畢，符合標準答案的核心資訊。",
+      "refused": false,
+      "latency_s": 10.643,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "連續請 3 天特休要提前多久申請？",
+      "reference": "須於 7 天前在 HRMS 提出申請。",
+      "answer": "連續請 3 天（含）以上，須於 7 天前提出申請 [來源: hr-annual-leave]。",
+      "gold": [
+        "hr-annual-leave"
+      ],
+      "retrieved": [
+        "hr-annual-leave",
+        "hr-leave-faq"
+      ],
+      "retrieved_chunks": [
+        "hr-annual-leave#1",
+        "hr-annual-leave#0",
+        "hr-leave-faq#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確指出連續請 3 天以上需要提前 7 天申請，與標準答案的關鍵事實一致。",
+      "refused": false,
+      "latency_s": 16.078,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "tags": [
+        "version",
+        "conflict"
+      ],
+      "question": "現在每週最多可以遠端工作幾天？",
+      "reference": "每週最多 2 天（依 2025 版遠端工作政策），不可累積至次週。",
+      "answer": "每週最多可遠端工作 2 天，且不可累積至次週 [來源: hr-remote-work-2025]。\n\n*備註：若為研發處且擔任 on-call 主值，則可遠端工作至多 4 天（但仍須遵守週三進辦公室規定，除非當天正在處理 P1 事件）[來源: hr-remote-work-rd-supplement]。*",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-remote-work-rd-supplement",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#0",
+        "hr-remote-work-rd-supplement#0",
+        "meeting-2025-q3-allhands#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地回答了每週最多可遠端工作的天數（2 天）和不可累積的規定，與標準答案的核心事實一致。",
+      "refused": false,
+      "latency_s": 22.421,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "試用期的員工可以申請遠端工作嗎？",
+      "reference": "不可以，試用期內員工不適用遠端工作政策，須全程進辦公室。",
+      "answer": "試用期內的員工不適用遠端工作政策，必須全程進辦公室 [來源: hr-remote-work-2025]。",
+      "gold": [
+        "hr-remote-work-2025"
+      ],
+      "retrieved": [
+        "hr-remote-work-2025",
+        "hr-remote-work-rd-supplement",
+        "hr-contractor-policy"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-2025#0",
+        "hr-remote-work-rd-supplement#0",
+        "hr-contractor-policy#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案完全符合標準答案的內容，明確回答了試用期員工不能遠端工作的事實。",
+      "refused": false,
+      "latency_s": 16.985,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "年終考核拿到 S，調薪幅度是多少？",
+      "reference": "8% 至 12%。",
+      "answer": "年終考核拿到 S 的調薪幅度為 8%–12% [來源: hr-performance-review]。",
+      "gold": [
+        "hr-performance-review"
+      ],
+      "retrieved": [
+        "hr-performance-review",
+        "meeting-2025-q3-allhands"
+      ],
+      "retrieved_chunks": [
+        "hr-performance-review#0",
+        "hr-performance-review#1",
+        "meeting-2025-q3-allhands#1"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地提供了標準答案所指的調薪幅度範圍 8%–12%。",
+      "refused": false,
+      "latency_s": 11.991,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "國內出差的日支費是多少？",
+      "reference": "每日 NT$600（2025 版辦法）。",
+      "answer": "國內出差的日支費為每日 NT$600 [來源: finance-travel-2025]。",
+      "gold": [
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2025",
+        "finance-travel-overseas"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2025#0",
+        "finance-travel-2025#1",
+        "finance-travel-overseas#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案明確且準確地提供了標準答案所指的日支費金額（每日 NT$600）。",
+      "refused": false,
+      "latency_s": 14.372,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "出差回來後多久內要報帳？",
+      "reference": "出差結束後 30 天內在 ExpenseHub 報帳；逾期須處長簽核，逾 90 天不予受理。",
+      "answer": "根據出差的類型，報帳的期限不同：\n\n*   **國外出差：** 出差報告須於回國後 7 天內提交給主管 [來源: finance-travel-overseas]。\n*   **一般出差：** 須於出差結束後 30 天內，於 ExpenseHub 系統檢附單據完成報帳 [來源: finance-travel-2025]。\n\n（若指一般費用報銷，則須於費用發生後 60 天內報 [來源: finance-expense-general]。）",
+      "gold": [
+        "finance-travel-2025"
+      ],
+      "retrieved": [
+        "finance-travel-2025",
+        "finance-travel-overseas",
+        "finance-expense-general"
+      ],
+      "retrieved_chunks": [
+        "finance-travel-2025#1",
+        "finance-travel-overseas#0",
+        "finance-expense-general#0"
+      ],
+      "correct": false,
+      "judge_reason": "標準答案提供了完整的報帳政策（30天內、ExpenseHub、90天限制），模型答案雖然提到了一般出差的 30 天期限，但引入了多個條件（國外、一般費用）且未涵蓋標準答案的完整政策細節（如 90 天不予受理）。",
+      "refused": false,
+      "latency_s": 27.903,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "tags": [
+        "table",
+        "version"
+      ],
+      "question": "要採購一台 NT$150,000 的伺服器，需要什麼程序？",
+      "reference": "至少三家廠商比價，並由處長（M2）核准。",
+      "answer": "根據採購金額，採購 NT$150,000 的伺服器需要「至少三家廠商比價」[來源: finance-procurement]。\n\n此外，採購流程也需包含：\n1. 需求單位於採購系統提出請購單，附上規格與預算科目。\n2. 依金額完成比價並取得核准。\n3. 採購組發出訂單（PO），未經 PO 之採購財務處不予付款。\n4. 驗收後由需求單位於系統完成驗收確認 [來源: finance-procurement]。",
+      "gold": [
+        "finance-procurement"
+      ],
+      "retrieved": [
+        "finance-procurement",
+        "hr-training-subsidy",
+        "meeting-2025-10-product-planning"
+      ],
+      "retrieved_chunks": [
+        "finance-procurement#0",
+        "hr-training-subsidy#0",
+        "meeting-2025-10-product-planning#0"
+      ],
+      "correct": false,
+      "judge_reason": "模型只提到了「至少三家廠商比價」，但忽略了標準答案中必須包含的「並由處長（M2）核准」的核准步驟。",
+      "refused": false,
+      "latency_s": 29.339,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "tags": [
+        "version"
+      ],
+      "question": "公司密碼多久要換一次？",
+      "reference": "每 180 天更換一次，且不得與最近 5 次使用過的密碼相同。",
+      "answer": "每 180 天須更換一次密碼 [來源: it-password-policy]",
+      "gold": [
+        "it-password-policy"
+      ],
+      "retrieved": [
+        "it-password-policy",
+        "product-nebula-faq"
+      ],
+      "retrieved_chunks": [
+        "it-password-policy#0",
+        "it-password-policy#1",
+        "product-nebula-faq#1"
+      ],
+      "correct": false,
+      "judge_reason": "模型答案雖然提到了正確的更換天數（180天），但忽略了標準答案中關於密碼不得與最近 5 次使用過的密碼相同的限制條件，因此不完整。",
+      "refused": false,
+      "latency_s": 19.654,
+      "hit": 1.0,
+      "hit1": 1.0,
+      "recall": 1.0,
+      "rr": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_full": 1.0
+    },
+    {
+      "id": "q43",
+      "type": "multi",
+      "tags": [
+        "version"
+      ],
+      "question": "剛報到的研發新人，第一個月可以遠端工作或排 on-call 主值嗎？",
+      "reference": "都不行。試用期 3 個月內不適用遠端工作政策，且試用期員工不排入 on-call 主值。",
+      "answer": "根據現有資料，新進人員在試用期間不適用遠端工作政策，必須全程進辦公室，因此無法遠端工作或擔任 on-call 主值 [來源: hr-remote-work-2025, hr-onboarding]。",
+      "gold": [
+        "hr-onboarding",
+        "hr-remote-work-2025",
+        "eng-oncall-handbook"
+      ],
+      "retrieved": [
+        "hr-remote-work-rd-supplement",
+        "hr-remote-work-2025",
+        "hr-onboarding"
+      ],
+      "retrieved_chunks": [
+        "hr-remote-work-rd-supplement#0",
+        "hr-remote-work-2025#0",
+        "hr-onboarding#0"
+      ],
+      "correct": true,
+      "judge_reason": "模型答案準確地回答了問題的兩個部分（遠端工作和 on-call 主值），且所有關鍵事實（試用期不適用遠端工作，不能擔任 on-call）均與標準答案一致。",
+      "refused": false,
+      "latency_s": 29.65,
+      "hit": 1.0,
+      "hit1": 0.0,
+      "recall": 0.6666666666666666,
+      "rr": 0.5,
+      "evidence_recall": 0.6666666666666666,
+      "evidence_full": 0.0
+    }
+  ]
+}
