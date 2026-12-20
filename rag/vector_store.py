@@ -31,9 +31,21 @@ class VectorStore:
         self.vectors = _normalize(np.asarray(vectors, dtype=np.float32))
         self.meta = meta or {}
 
-    def search(self, query_vector, k: int) -> list[tuple[Chunk, float]]:
+    def search(self, query_vector, k: int, where=None) -> list[tuple[Chunk, float]]:
+        """回傳最相似的 k 個 chunk。
+
+        where：可選的過濾條件 (Chunk -> bool)。這是「前過濾」（pre-filter）：
+        先把不符合條件的 chunk 分數設成 -inf 再取 top-k，所以一定能拿滿 k 筆合格結果。
+        若改成「先取 top-k 再過濾」（post-filter），被濾掉幾筆就少幾筆，k 會不穩定。
+        """
         q = _normalize(np.asarray(query_vector, dtype=np.float32))
         scores = self.vectors @ q
+        if where is not None:
+            mask = np.fromiter((bool(where(c)) for c in self.chunks), dtype=bool, count=len(self.chunks))
+            scores = np.where(mask, scores, -np.inf)
+            k = min(k, int(mask.sum()))
+            if k == 0:
+                return []
         k = min(k, len(scores))
         top = np.argpartition(-scores, k - 1)[:k]
         top = top[np.argsort(-scores[top])]

@@ -22,7 +22,7 @@ from rag.config import Config
 from rag.evaluation import (JUDGE_PROMPT, JUDGE_VERSION, evidence_metrics, is_refusal, load_qa, parse_judge,
                             retrieval_metrics, summarize)
 from rag.llm import OllamaClient
-from rag.pipeline import NaiveRAG
+from rag.pipeline import VERSION_FILTERS, NaiveRAG
 from rag.vector_store import VectorStore
 
 
@@ -91,6 +91,8 @@ def main() -> None:
     p.add_argument("--model", default=cfg.chat_model, help="被評估的對話模型")
     p.add_argument("--judge-model", help="評審模型，預設與 --model 相同")
     p.add_argument("--top-k", type=int, default=cfg.top_k)
+    p.add_argument("--version-filter", choices=VERSION_FILTERS, default=cfg.version_filter,
+                   help="已廢止文件的處理方式：off / exclude（檢索排除）/ annotate（prompt 標示）")
     p.add_argument("--name", default="baseline", help="實驗名稱（結果檔名）")
     p.add_argument("--limit", type=int, help="只跑前 N 題（快速檢查用）")
     p.add_argument("--retrieval-only", action="store_true", help="只評估檢索，不呼叫 LLM 生成")
@@ -98,7 +100,7 @@ def main() -> None:
     args = p.parse_args()
 
     client = OllamaClient(cfg.ollama_url)
-    cfg.chat_model, cfg.top_k = args.model, args.top_k
+    cfg.chat_model, cfg.top_k, cfg.version_filter = args.model, args.top_k, args.version_filter
 
     if args.rejudge:
         old_model = json.loads(Path(args.rejudge).read_text(encoding="utf-8"))["config"].get("chat_model")

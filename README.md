@@ -77,6 +77,8 @@ results/            每次實驗的完整結果（JSON）
 |---|---|---|---|---|---|---|---|
 | baseline | 固定 300 字切塊 / overlap 50 / top-3 向量檢索 | 0.857 | 0.767 | 0.854（0.789–0.902） | 0.682 | 0.944 | 21.6 |
 | markdown-chunking | 結構化切塊（[說明](docs/02-structured-chunking.md)） | 0.842 | 0.820 | 0.848 | 0.659 | 1.000 | 16.2 |
+| version-exclude | baseline + 檢索時排除已廢止文件（[說明](docs/04-version-filter.md)） | 待跑 | | | | | |
+| version-annotate | baseline + prompt 標示版本、以現行為準 | 待跑 | | | | | |
 
 **結構化切塊的結論**：檢索變好（證據完整率 +5.3 分，表格題、時間題提升最多），但 McNemar 檢定不顯著（p = 0.092）；正確率沒有變化（11 題變好、12 題變差，p = 1.0）。版本題證據完整率高達 0.909，正確率卻只有 0.636，代表瓶頸在模型把廢止版和現行版混在一起回答，所以下一步做「過濾已廢止文件」。預設切塊暫時維持 fixed。
 
@@ -99,5 +101,6 @@ results/            每次實驗的完整結果（JSON）
 - [第 1 步：Naive RAG 基準線](docs/01-naive-rag.md)
 - [第 2.1 步：結構化切塊](docs/02-structured-chunking.md)
 - [評估集 v2：先把量尺做好](docs/03-evaluation-v2.md)
+- [第 2.2 步：處理已廢止文件](docs/04-version-filter.md)
 
 > 資料集中的公司、人名、Email 與數字皆為虛構。
