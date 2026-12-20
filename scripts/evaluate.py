@@ -22,7 +22,7 @@ from rag.config import Config
 from rag.evaluation import (JUDGE_PROMPT, JUDGE_VERSION, evidence_metrics, is_refusal, load_qa, parse_judge,
                             retrieval_metrics, summarize)
 from rag.llm import OllamaClient
-from rag.pipeline import VERSION_FILTERS, NaiveRAG
+from rag.pipeline import MULTI_HOP_MODES, VERSION_FILTERS, NaiveRAG
 from rag.vector_store import VectorStore
 
 
@@ -70,6 +70,7 @@ def run_eval(args, cfg: Config, client: OllamaClient) -> tuple[list[dict], dict]
             "id": item.id, "type": item.type, "tags": item.tags, "question": item.question,
             "reference": item.answer, "answer": answer, "gold": item.sources,
             "retrieved": retrieved, "retrieved_chunks": [c.chunk_id for c, _ in hits],
+            "queries": list(rag.last_queries),
             "correct": verdict, "judge_reason": reason,
             "refused": is_refusal(answer), "latency_s": round(latency, 3),
             **retrieval_metrics(retrieved, item.sources),
@@ -105,6 +106,9 @@ def main() -> None:
     p.add_argument("--version-filter", choices=VERSION_FILTERS, default=cfg.version_filter,
                    help="已廢止文件的處理方式：off / exclude（檢索排除）/ annotate（prompt 標示）")
     p.add_argument("--name", default="baseline", help="實驗名稱（結果檔名）")
+    p.add_argument("--multi-hop", choices=MULTI_HOP_MODES, default=cfg.multi_hop,
+                   help="多跳檢索：off / decompose（LLM 拆子問題、分別檢索、RRF 合併）")
+    p.add_argument("--multi-hop-k", type=int, default=cfg.multi_hop_k, help="多跳合併後送給模型的段數")
     p.add_argument("--limit", type=int, help="只跑前 N 題（快速檢查用）")
     p.add_argument("--tags", help="只跑含這些標籤或題型的題目，逗號分隔，例如 version 或 multi,table")
     p.add_argument("--ids", help="只跑指定題號，逗號分隔，例如 q01,q17")
@@ -114,6 +118,7 @@ def main() -> None:
 
     client = OllamaClient(cfg.ollama_url)
     cfg.chat_model, cfg.top_k, cfg.version_filter = args.model, args.top_k, args.version_filter
+    cfg.multi_hop, cfg.multi_hop_k = args.multi_hop, args.multi_hop_k
 
     if args.rejudge:
         old_model = json.loads(Path(args.rejudge).read_text(encoding="utf-8"))["config"].get("chat_model")

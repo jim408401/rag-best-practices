@@ -385,3 +385,43 @@ def test_select_items_tags_and_ids():
     assert v and all("version" in q.tags for q in v)
     assert len(select_items(items, Namespace(tags="multi", ids=None, limit=None))) == 44
     assert [q.id for q in select_items(items, Namespace(tags=None, ids="q01,q17", limit=None))] == ["q01", "q17"]
+
+
+# ---------- 2.3 多跳檢索 ----------
+def test_parse_subqueries():
+    from rag.pipeline import parse_subqueries
+    q = "資深工程師國內出差住宿上限？"
+    assert parse_subqueries('好的：["資深工程師是什麼職級", "住宿上限"]', q) == [q, "資深工程師是什麼職級", "住宿上限"]
+    assert parse_subqueries("看不懂", q) == [q]                       # 解析失敗退回原問題
+    assert parse_subqueries(f'["{q}"]', q) == [q]                     # 單跳不重複
+    assert len(parse_subqueries('["a","b","c","d","e"]', q)) == 4     # 原問題 + 最多 3 個
+
+
+def test_rrf_merge():
+    from rag.chunker import Chunk
+    from rag.pipeline import rrf_merge
+    a, b, c, d = (Chunk(f"{x}#0", x, x) for x in "abcd")
+    merged = rrf_merge([[(a, .9), (b, .8)], [(c, .7), (a, .6)], [(d, .5)]], k=3)
+    ids = [ch.doc_id for ch, _ in merged]
+    assert ids[0] == "a"                     # 在兩份清單都出現 → 分數最高
+    assert len(ids) == 3 and len(set(ids)) == 3
+    assert merged[0][1] == .9                # 顯示的分數保留最高相似度
+
+
+def test_evaluate_multi_hop(tmp_path, monkeypatch):
+    import json
+    import subprocess
+    import sys
+    from tests import fake_ollama
+    from rag.config import ROOT
+    server, url = fake_ollama.start()
+    env = {**__import__("os").environ, "OLLAMA_URL": url, "RAG_EMBED_MODEL": "fake-embed",
+           "RAG_INDEX_DIR": str(tmp_path / "idx"), "RAG_RESULTS_DIR": str(tmp_path / "res")}
+    subprocess.run([sys.executable, "-m", "scripts.build_index"], cwd=ROOT, env=env, check=True, capture_output=True)
+    subprocess.run([sys.executable, "-m", "scripts.evaluate", "--model", "fake-chat", "--multi-hop", "decompose",
+                    "--tags", "multi", "--limit", "3", "--name", "mh"], cwd=ROOT, env=env, check=True, capture_output=True)
+    out = json.loads((tmp_path / "res" / "mh.json").read_text(encoding="utf-8"))
+    assert out["config"]["multi_hop"] == "decompose"
+    assert all(len(r["queries"]) == 3 for r in out["rows"])
+    assert all(len(r["retrieved_chunks"]) <= 5 for r in out["rows"])
+    server.shutdown()

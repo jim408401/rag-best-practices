@@ -79,6 +79,8 @@ results/            每次實驗的完整結果（JSON）
 | markdown-chunking | 結構化切塊（[說明](docs/02-structured-chunking.md)） | 0.842 | 0.820 | 0.848 | 0.659 | 1.000 | 16.2 |
 | version-exclude | baseline + 檢索時排除已廢止文件（[說明](docs/04-version-filter.md)） | 0.910 | 0.789 | 0.868（0.804–0.913） | 0.705 | 0.944 | 20.2 |
 | version-annotate | baseline + prompt 標示版本、以現行為準 | 選做 | | | | | |
+| topk5（對照組） | exclude + top-k 改成 5，不拆解 | 待跑 | | | | | |
+| multi-hop | exclude + 問題拆解 + RRF 合併、送 5 段（[說明](docs/05-multi-hop.md)） | 待跑 | | | | | |
 
 **排除已廢止文件的結論**：Hit@1 0.857 → 0.910，證據完整率 3 題變好、0 題變差；正確率 7 題變好、5 題變差（p = 0.774，不顯著）。5 題退步中，q37 的答案與 baseline 幾乎一字不差卻被判錯（評審雜訊），q35、q118 兩次都沒撈到職級表（多跳問題），都不是排除舊版造成的。因為檢索指標全面改善、沒有任何證據退步，而且這是一條確定性的業務規則，**之後的實驗都以 exclude 為基礎疊加**。
 
@@ -104,5 +106,6 @@ results/            每次實驗的完整結果（JSON）
 - [第 2.1 步：結構化切塊](docs/02-structured-chunking.md)
 - [評估集 v2：先把量尺做好](docs/03-evaluation-v2.md)
 - [第 2.2 步：處理已廢止文件](docs/04-version-filter.md)
+- [第 2.3 步：多跳檢索](docs/05-multi-hop.md)
 
 > 資料集中的公司、人名、Email 與數字皆為虛構。

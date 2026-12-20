@@ -46,7 +46,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send({"embeddings": [bigram_vector(t) for t in texts]})
         elif self.path == "/api/chat":
             content = data["messages"][-1]["content"]
-            if "閱卷老師" in content:
+            if "拆成「可以各自單獨查詢」的子問題" in content:
+                q = content.rsplit("問題：", 1)[-1].strip()
+                reply = json.dumps([q[: len(q) // 2], q[len(q) // 2:]], ensure_ascii=False)
+            elif "閱卷老師" in content:
                 reply = '好的。{"correct": true, "reason": "fake"}'
             else:
                 ctx = content.split("【參考資料】", 1)[-1].split("【問題】", 1)[0]

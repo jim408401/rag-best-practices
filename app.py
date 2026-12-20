@@ -20,7 +20,7 @@ import streamlit as st
 from rag.config import Config
 from rag.llm import OllamaClient, OllamaError
 from rag.loader import load_documents
-from rag.pipeline import VERSION_FILTERS, NaiveRAG, build_index, build_prompt
+from rag.pipeline import MULTI_HOP_MODES, VERSION_FILTERS, NaiveRAG, build_index, build_prompt
 from rag.vector_store import VectorStore
 
 st.set_page_config(page_title="星澄知識助理", page_icon="✨", layout="wide", initial_sidebar_state="expanded")
@@ -217,6 +217,10 @@ with st.sidebar:
         version_filter = st.selectbox(
             "已廢止文件", VERSION_FILTERS, index=VERSION_FILTERS.index(cfg.version_filter),
             format_func=vf_labels.get, help="第 2.2 步：預設值在 .env 的 RAG_VERSION_FILTER")
+        mh_labels = {"off": "關閉", "decompose": "問題拆解（多跳）"}
+        multi_hop = st.selectbox(
+            "多跳檢索", MULTI_HOP_MODES, index=MULTI_HOP_MODES.index(cfg.multi_hop),
+            format_func=mh_labels.get, help="第 2.3 步：先把問題拆成子問題再分別檢索；預設值在 .env 的 RAG_MULTI_HOP")
         show_sources = st.toggle("顯示參考來源", value=True)
 
     store = load_store(str(cfg.index_dir), index_mtime(cfg)) if index_mtime(cfg) else None
@@ -252,11 +256,15 @@ with st.sidebar:
 def answer(question: str) -> None:
     with st.chat_message("assistant", avatar=":material/auto_awesome:"):
         run_cfg = Config(chat_model=chat_model, top_k=top_k, temperature=temperature, version_filter=version_filter,
+                         multi_hop=multi_hop, multi_hop_k=cfg.multi_hop_k,
                          embed_model=store.meta.get("embed_model", cfg.embed_model))
         try:
             with st.status("🔎 檢索相關文件…", expanded=False) as status:
                 t0 = time.perf_counter()
-                hits = NaiveRAG(run_cfg, client, store).retrieve(question)
+                rag = NaiveRAG(run_cfg, client, store)
+                hits = rag.retrieve(question)
+                if len(rag.last_queries) > 1:
+                    st.markdown("**拆解出的子問題**\n" + "\n".join(f"- {esc(q)}" for q in rag.last_queries[1:]))
                 t_retrieve = time.perf_counter() - t0
                 found = "、".join(dict.fromkeys(titles.get(c.doc_id, c.doc_id) for c, _ in hits))
                 status.update(label=f"找到 {len(hits)} 段相關內容：{found}", state="complete")
@@ -372,6 +380,7 @@ def eval_page() -> None:
         f'<span class="badge gray">切塊 {esc(cfg_r.get("index", {}).get("chunker", "fixed"))}</span>'
         f'<span class="badge gray">top-k {esc(cfg_r.get("top_k", "?"))}</span>'
         f'<span class="badge gray">廢止文件 {esc(cfg_r.get("version_filter", "off"))}</span>'
+        f'<span class="badge gray">多跳 {esc(cfg_r.get("multi_hop", "off"))}</span>'
         f'<span class="badge gray">評審 {esc(cfg_r.get("judge_model", "?"))} · {esc(cfg_r.get("judge_version", "v1"))}</span>'
         f'<span class="badge gray">{esc(run.get("timestamp", ""))}</span>',
         unsafe_allow_html=True,
@@ -382,6 +391,7 @@ def eval_page() -> None:
         "實驗": n, "評審": r["config"].get("judge_version", "v1"),
         "切塊": r["config"].get("index", {}).get("chunker", "fixed"),
         "廢止文件": r["config"].get("version_filter", "off"),
+        "多跳": r["config"].get("multi_hop", "off"),
         "正確率": r["summary"].get("accuracy"), "單跳": r["summary"].get("accuracy_single"),
         "多跳": r["summary"].get("accuracy_multi"), "Hit@1": r["summary"].get("hit@1"),
         "證據召回": r["summary"].get("evidence_recall"), "Recall@k": r["summary"].get("recall@k"),
@@ -410,11 +420,13 @@ def eval_page() -> None:
                 for d in r["retrieved"])
             missing = "".join(f'<span class="badge red">缺：{esc(titles.get(d, d))}</span>'
                               for d in r["gold"] if d not in r["retrieved"])
+            subs = r.get("queries", [])[1:]
+            subs_html = (f'<div class="qa-label">子問題</div>' + "<br>".join(f"• {esc(q)}" for q in subs)) if subs else ""
             st.markdown(
                 f'<div class="qa-row"><div class="qa-label">模型答案</div>{prettify(nl2br(r["answer"])) or "–"}'
                 f'<div class="qa-label">標準答案</div>{nl2br(r["reference"])}'
                 f'<div class="qa-label">評審理由</div>{esc(r["judge_reason"])}'
-                f'<div class="qa-label">檢索到的文件（綠色 = 正確文件，紅色 = 沒撈到）</div>{retrieved}{missing}</div>',
+                f'<div class="qa-label">檢索到的文件（綠色 = 正確文件，紅色 = 沒撈到）</div>{retrieved}{missing}{subs_html}</div>',
                 unsafe_allow_html=True,
             )
 
